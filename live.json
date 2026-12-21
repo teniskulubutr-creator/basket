@@ -1,0 +1,125 @@
+{
+  "updatedAt": "2026-12-21T01:52:54.808Z",
+  "events": [
+    {
+      "id": "401910149",
+      "state": "post",
+      "detail": "Final",
+      "homeTeam": "Brooklyn Nets",
+      "awayTeam": "Washington Wizards",
+      "scoreH": 105,
+      "scoreA": 102,
+      "period": 4,
+      "remMin": 12,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910150",
+      "state": "post",
+      "detail": "Final",
+      "homeTeam": "Toronto Raptors",
+      "awayTeam": "Houston Rockets",
+      "scoreH": 108,
+      "scoreA": 106,
+      "period": 4,
+      "remMin": 12,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910151",
+      "state": "post",
+      "detail": "Final",
+      "homeTeam": "Memphis Grizzlies",
+      "awayTeam": "Phoenix Suns",
+      "scoreH": 96,
+      "scoreA": 105,
+      "period": 4,
+      "remMin": 12,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910152",
+      "state": "post",
+      "detail": "Final",
+      "homeTeam": "Cleveland Cavaliers",
+      "awayTeam": "Utah Jazz",
+      "scoreH": 119,
+      "scoreA": 115,
+      "period": 4,
+      "remMin": 12,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910153",
+      "state": "post",
+      "detail": "Final",
+      "homeTeam": "Miami Heat",
+      "awayTeam": "Sacramento Kings",
+      "scoreH": 119,
+      "scoreA": 107,
+      "period": 4,
+      "remMin": 12,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910154",
+      "state": "in",
+      "detail": "End of 3rd",
+      "homeTeam": "Atlanta Hawks",
+      "awayTeam": "Oklahoma City Thunder",
+      "scoreH": 83,
+      "scoreA": 91,
+      "period": 3,
+      "remMin": 12,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910155",
+      "state": "in",
+      "detail": "2:11 - 3rd",
+      "homeTeam": "New Orleans Pelicans",
+      "awayTeam": "San Antonio Spurs",
+      "scoreH": 63,
+      "scoreA": 80,
+      "period": 3,
+      "remMin": 2.2,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910156",
+      "state": "in",
+      "detail": "7:39 - 2nd",
+      "homeTeam": "Boston Celtics",
+      "awayTeam": "Detroit Pistons",
+      "scoreH": 45,
+      "scoreA": 46,
+      "period": 2,
+      "remMin": 7.7,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910157",
+      "state": "in",
+      "detail": "5:04 - 2nd",
+      "homeTeam": "Milwaukee Bucks",
+      "awayTeam": "Golden State Warriors",
+      "scoreH": 37,
+      "scoreA": 38,
+      "period": 2,
+      "remMin": 5.1,
+      "totalLine": 224.5
+    },
+    {
+      "id": "401910158",
+      "state": "pre",
+      "detail": "12/20 - 10:00 PM EST",
+      "homeTeam": "LA Clippers",
+      "awayTeam": "Indiana Pacers",
+      "scoreH": 0,
+      "scoreA": 0,
+      "period": 1,
+      "remMin": 12,
+      "totalLine": 225.5
+    }
+  ]
+}
