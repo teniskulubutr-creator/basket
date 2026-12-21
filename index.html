@@ -103,7 +103,7 @@
         <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 border border-slate-800 rounded-xl p-2">
           <button type="button" id="btn-espn-live" class="flex-1 py-1.5 px-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-[10px] font-black transition">⚡ ESPN Canlı NBA Çek</button>
           <label class="flex items-center gap-1 text-[10px] text-slate-300 font-semibold px-1.5 cursor-pointer select-none">
-            <input type="checkbox" id="ip-auto-refresh" class="accent-sky-500" /> Oto (30sn)
+            <input type="checkbox" id="ip-auto-refresh" class="accent-sky-500" /> Oto (10sn)
           </label>
         </div>
         <select id="ip-espn-sel" class="hidden w-full bg-slate-950 border border-sky-500/40 rounded-xl px-2.5 py-2 text-[11px] text-sky-200 font-semibold"></select>
@@ -947,35 +947,85 @@
       } catch (e) {}
     }
 
-    // ---------- ESPN ÜCRETSİZ CANLI NBA SKOR & İSTATİSTİK ENTEGRASYONU (live.json ÖNCELİKLİ) ----------
+    // ---------- ESPN DOĞRUDAN CANLI NBA SKOR (ANLIK • live.json YEDEK) ----------
     let espnEvents = [];
     let espnTimer = null;
 
+    function normalizeEspnEvent(e) {
+      const comp = e.competitions && e.competitions[0];
+      if (!comp || !Array.isArray(comp.competitors)) return null;
+      const home = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[0];
+      const away = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[1];
+      const status = e.status || {};
+      const type = status.type || {};
+      const clock = status.displayClock || '0:00';
+      const [mm, ss] = clock.includes(':') ? clock.split(':').map(Number) : [0, parseFloat(clock) || 0];
+      const odds = comp.odds && comp.odds[0];
+      return {
+        id: String(e.id),
+        state: type.state || 'pre',
+        detail: type.shortDetail || type.detail || '',
+        period: Math.min(4, Math.max(1, Number(status.period) || 1)),
+        remMin: Number(((mm || 0) + (ss || 0) / 60).toFixed(1)),
+        homeTeam: home.team ? home.team.displayName : 'Ev',
+        awayTeam: away.team ? away.team.displayName : 'Dep',
+        scoreH: Number(home.score) || 0,
+        scoreA: Number(away.score) || 0,
+        totalLine: Number(odds && odds.overUnder) || 224.5
+      };
+    }
+
     async function fetchEspnLiveNba(silent = false) {
-      let data = null;
-      // Önce aynı domaindeki live.json (CORS engeli %0)
+      let events = null;
+      let sourceLabel = '';
+      const targetUrl = `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?_=${Date.now()}`;
+
+      // 1) ÖNCELİK: Doğrudan ESPN (en hızlı, ~3-5 sn gecikme)
       try {
-        const res = await fetch(`./live.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) data = await res.json();
+        const res = await fetch(targetUrl, { cache: 'no-store' });
+        if (res.ok) {
+          const raw = await res.json();
+          if (raw && Array.isArray(raw.events) && raw.events.length) {
+            events = raw.events.map(normalizeEspnEvent).filter(Boolean);
+            sourceLabel = 'ESPN Anlık';
+          }
+        }
       } catch (e) {}
 
-      // live.json henüz yoksa ESPN doğrudan / proxy dene
-      if (!data || !Array.isArray(data.events)) {
-        const targetUrl = `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?_=${Date.now()}`;
-        for (const u of [targetUrl, `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`]) {
-          try {
-            const res = await fetch(u, { cache: 'no-store' });
-            if (res.ok) { data = await res.json(); if (data && Array.isArray(data.events)) break; }
-          } catch (e) {}
-        }
+      // 2) CORS engeli olursa proxy üzerinden anlık ESPN
+      if (!events) {
+        try {
+          const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, { cache: 'no-store' });
+          if (res.ok) {
+            const raw = await res.json();
+            if (raw && Array.isArray(raw.events) && raw.events.length) {
+              events = raw.events.map(normalizeEspnEvent).filter(Boolean);
+              sourceLabel = 'ESPN Proxy';
+            }
+          }
+        } catch (e) {}
       }
 
-      if (!data || !Array.isArray(data.events) || !data.events.length) {
-        if (!silent) showToast('live.json bulunamadı. GitHub Actions iş akışını 1 kez çalıştırın.');
+      // 3) SON YEDEK: live.json (GitHub Actions)
+      if (!events) {
+        try {
+          const res = await fetch(`./live.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.events) && data.events.length) {
+              events = data.events;
+              sourceLabel = 'live.json (yedek)';
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!events || !events.length) {
+        if (!silent) showToast('Canlı veri alınamadı. İnternet veya ESPN erişimini kontrol edin.');
         return;
       }
 
-      espnEvents = data.events;
+      espnEvents = events;
       const sel = document.getElementById('ip-espn-sel');
       const prevVal = sel.value;
       sel.innerHTML = espnEvents.map(ev => {
@@ -986,7 +1036,7 @@
       if (prevVal && espnEvents.some(x => x.id === prevVal)) sel.value = prevVal;
       else sel.value = (espnEvents.find(x => x.state === 'in') || espnEvents[0]).id;
       applyEspnMatchToInplay();
-      if (!silent) showToast(`${espnEvents.length} NBA maçı canlı yüklendi.`);
+      if (!silent) showToast(`${espnEvents.length} maç yüklendi (${sourceLabel}).`);
     }
 
     function applyEspnMatchToInplay() {
@@ -1029,8 +1079,8 @@
       if (espnTimer) { clearInterval(espnTimer); espnTimer = null; }
       if (e.target.checked) {
         fetchEspnLiveNba(true);
-        espnTimer = setInterval(() => fetchEspnLiveNba(true), 30000);
-        showToast('Otomatik canlı yenileme açıldı (30 sn).');
+        espnTimer = setInterval(() => fetchEspnLiveNba(true), 10000);
+        showToast('Otomatik canlı yenileme açıldı (10 sn).');
       } else {
         showToast('Otomatik yenileme kapatıldı.');
       }
