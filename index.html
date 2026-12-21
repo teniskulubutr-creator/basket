@@ -36,7 +36,7 @@
 
   <main class="max-w-2xl mx-auto px-3 pt-3 space-y-3">
     <!-- Toast -->
-    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-amber-500/50 text-amber-200 px-4 py-2 rounded-xl text-xs font-bold shadow-2xl"></div>
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-amber-500/50 text-amber-200 px-4 py-2 rounded-xl text-xs font-bold shadow-2xl max-w-[90vw] text-center"></div>
 
     <!-- TAB 1: TAHMİN (MAÇ ÖNÜ) -->
     <section id="tab-live" class="space-y-3">
@@ -403,6 +403,14 @@
       BSL:        { pace: 72.2, eff: 112.5, hca: 3.3, sigMargin: 10.9, sigTotal: 14.8, qLen: 10 },
       Avrupa:     { pace: 71.8, eff: 111.5, hca: 3.2, sigMargin: 11.0, sigTotal: 15.0, qLen: 10 }
     };
+    const Q_NOTES = {
+      q1: '1.Ç: As beşlerin dengeli açılış temposu (%24.8 NBA / %24.2 EuroLeague).',
+      q2: '2.Ç: Benç rotasyonlarının devreye girdiği ve şut yüzdesinin dalgalandığı periyot.',
+      q3: '3.Ç: Devre arası ayarlamaları sonrası savunma sertliğinin arttığı bölüm.',
+      q4: '4.Ç: Yakın skorlu maçlarda taktik faul bonusu (+1.8 sayı) hesaba katılır.',
+      h1: 'İY (1. Yarı): İlk iki çeyreğin toplam projeksiyonu (%49.5 NBA / %48.8 EuroLeague).',
+      h2: '2.Y (2. Yarı): Kritik an ve son dakika taktik faulleriyle yüksek skorlu yarı.'
+    };
     function getLeagueCfg(lg) {
       const s = String(lg || '').toLowerCase();
       if (s.includes('nba')) return LEAGUE_CFG.NBA;
@@ -504,7 +512,7 @@
     const showToast = msg => {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(window._tTimer); window._tTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      clearTimeout(window._tTimer); window._tTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     };
     const saveJournal = () => localStorage.setItem('bb_journal_v1', JSON.stringify(state.journal));
     const saveSettings = () => { modelCache.clear(); localStorage.setItem('bb_settings_v1', JSON.stringify(state.settings)); };
@@ -533,7 +541,13 @@
         if (state.league !== 'all' && m.league !== state.league) return false;
         if (q && !`${m.homeTeam} ${m.awayTeam} ${m.league}`.toLowerCase().includes(q)) return false;
         return true;
-      }).sort((a, b) => state.sort==='ev' ? b.mod.best.ev-a.mod.best.ev : state.sort==='total' ? b.mod.total-a.mod.total : state.sort==='margin' ? Math.abs(b.mod.margin)-Math.abs(a.mod.margin) : b.mod.topConf.prob-a.mod.topConf.prob);
+      }).sort((a, b) => {
+        if (state.sort === 'ev') return b.mod.best.ev - a.mod.best.ev;
+        if (state.sort === 'total') return b.mod.total - a.mod.total;
+        if (state.sort === 'margin') return Math.abs(b.mod.margin) - Math.abs(a.mod.margin);
+        if (state.sort === 'time') return new Date(a.m.commenceTime || 0) - new Date(b.m.commenceTime || 0);
+        return b.mod.topConf.prob - a.mod.topConf.prob;
+      });
 
       listEl.innerHTML = filtered.length ? filtered.map(({ m, mod }) => {
         const tm = m.commenceTime ? new Date(m.commenceTime).toLocaleString('tr-TR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '--:--';
@@ -570,8 +584,9 @@
     // ---------- RENDER: CANLI (IN-PLAY) & SAKATLIK ----------
     function populateInplaySelect(selectedId) {
       const sel = document.getElementById('ip-match-sel');
+      const prev = selectedId || sel.value;
       sel.innerHTML = state.matches.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.homeTeam)} - ${escapeHtml(m.awayTeam)} (${escapeHtml(m.league)})</option>`).join('');
-      if (selectedId) sel.value = selectedId;
+      if (prev && state.matches.some(m => m.id === prev)) sel.value = prev;
       syncInplayFromMatch();
     }
 
@@ -582,6 +597,7 @@
       document.getElementById('ip-home-name').textContent = m.homeTeam;
       document.getElementById('ip-away-name').textContent = m.awayTeam;
       document.getElementById('ip-live-tot').value = mod.totalLine.toFixed(1);
+      document.getElementById('ip-rem-min').max = String(mod.cfg.qLen);
       updateInplay();
     }
 
@@ -660,6 +676,7 @@
     // ---------- RENDER: ÇEYREK ----------
     function renderQuarters() {
       const listEl = document.getElementById('quarters-list');
+      document.getElementById('q-summary-note').textContent = Q_NOTES[state.qMode] || '';
       document.querySelectorAll('.qmode-btn').forEach(b => {
         const act = b.getAttribute('data-qmode') === state.qMode;
         b.className = act ? 'qmode-btn py-1.5 rounded-lg bg-amber-500 text-slate-950 transition' : 'qmode-btn py-1.5 rounded-lg text-slate-400 hover:text-white transition';
@@ -680,15 +697,52 @@
     }
 
     // ---------- RENDER: SIM ----------
+    function applySimPreset() {
+      const p = document.getElementById('sim-preset').value;
+      if (p === 'euroleague') {
+        document.getElementById('sim-h-pace').value = '71.5';
+        document.getElementById('sim-a-pace').value = '70.2';
+        document.getElementById('sim-line-tot').value = '163.5';
+      } else if (p === 'bsl') {
+        document.getElementById('sim-h-pace').value = '73.0';
+        document.getElementById('sim-a-pace').value = '71.5';
+        document.getElementById('sim-line-tot').value = '164.5';
+      } else {
+        document.getElementById('sim-h-pace').value = '100.5';
+        document.getElementById('sim-a-pace').value = '98.5';
+        document.getElementById('sim-line-tot').value = '224.5';
+      }
+      updateSim();
+    }
+
     function updateSim() {
-      const cfg = LEAGUE_CFG[document.getElementById('sim-preset').value==='euroleague'?'EuroLeague':document.getElementById('sim-preset').value==='bsl'?'BSL':'NBA'];
+      const pKey = document.getElementById('sim-preset').value;
+      const cfg = LEAGUE_CFG[pKey === 'euroleague' ? 'EuroLeague' : pKey === 'bsl' ? 'BSL' : 'NBA'];
       const v = id => Number(document.getElementById(id).value) || 0;
       const comp = calcFourFactorsScore({ eFG:v('sim-h-efg'), TOV:v('sim-h-tov'), ORB:v('sim-h-orb'), FTR:v('sim-h-ftr') }) - calcFourFactorsScore({ eFG:v('sim-a-efg'), TOV:v('sim-a-tov'), ORB:v('sim-a-orb'), FTR:v('sim-a-ftr') });
       const pace = (v('sim-h-pace') * v('sim-a-pace')) / cfg.pace;
-      const rawMar = (comp * 1.6) * (pace / 100) + cfg.hca + (document.getElementById('sim-h-b2b').checked?-2.2:0) - (document.getElementById('sim-a-b2b').checked?-2.2:0);
-      const tot = pace * ((cfg.eff + ((v('sim-h-efg')+v('sim-a-efg'))/2-54)*1.45) * 2 / 100) + (Math.abs(rawMar)<=6.5?1.8:0);
+      const rawMar = (comp * 1.6) * (pace / 100) + cfg.hca + (document.getElementById('sim-h-b2b').checked ? -2.2 : 0) - (document.getElementById('sim-a-b2b').checked ? -2.2 : 0);
+      const tot = pace * ((cfg.eff + ((v('sim-h-efg') + v('sim-a-efg')) / 2 - 54) * 1.45) * 2 / 100) + (Math.abs(rawMar) <= 6.5 ? 1.8 : 0);
+      const lineSp = v('sim-line-sp');
+      const lineTot = v('sim-line-tot');
       const pH = normCdf(rawMar / cfg.sigMargin) * 100;
-      document.getElementById('sim-output').innerHTML = `<div class="flex justify-between items-center"><div class="text-lg font-black text-white">${((tot+rawMar)/2).toFixed(1)} - ${((tot-rawMar)/2).toFixed(1)}</div><div class="text-xs font-bold text-amber-300">MS1 %${pH.toFixed(1)} • Top ${tot.toFixed(1)}</div></div>`;
+      const pCovH = normCdf((rawMar + lineSp) / cfg.sigMargin) * 100;
+      const pOver = normCdf((tot - lineTot) / cfg.sigTotal) * 100;
+
+      document.getElementById('sim-output').innerHTML = `
+        <div class="flex justify-between items-center">
+          <div>
+            <div class="text-[10px] text-slate-400">Tahmini Skor</div>
+            <div class="text-lg font-black text-white">${((tot + rawMar) / 2).toFixed(1)} - ${((tot - rawMar) / 2).toFixed(1)}</div>
+          </div>
+          <div class="text-right text-xs font-bold text-amber-300">
+            MS1 %${pH.toFixed(1)} • Top ${tot.toFixed(1)}
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 text-[10px] text-center pt-1">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-2"><div class="text-slate-400">Ev ${lineSp>0?'+':''}${lineSp} Cover</div><div class="font-bold text-sky-300">%${pCovH.toFixed(1)}</div></div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-2"><div class="text-slate-400">${lineTot} Üst / Alt</div><div class="font-bold text-emerald-300">%${pOver.toFixed(1)} / %${(100-pOver).toFixed(1)}</div></div>
+        </div>`;
     }
 
     // ---------- RENDER: JOURNAL ----------
@@ -723,6 +777,48 @@
             <button data-jd="${escapeHtml(j.id)}" class="px-2 py-1 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">Sil</button>
           </div>
         </div>`).join('') : `<div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Kayıt yok.</div>`;
+    }
+
+    // ---------- 0-KREDİ FİKSTÜR ÇEK (THE ODDS API) ----------
+    async function fetchZeroCreditFixtures() {
+      const st = document.getElementById('fix-status');
+      const key = (state.settings.apiKey || '').trim();
+      st.classList.remove('hidden');
+      if (!key) {
+        st.textContent = 'Önce Ayar sekmesinden The Odds API anahtarını girip kaydet.';
+        return;
+      }
+      st.textContent = 'Aktif basketbol fikstürü çekiliyor...';
+      try {
+        const spRes = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(key)}`);
+        if (!spRes.ok) throw new Error(`HTTP ${spRes.status}`);
+        const sports = (await spRes.json()).filter(s => String(s.group || '').toLowerCase() === 'basketball' && s.active);
+        const picks = sports.filter(s => ['basketball_nba','basketball_euroleague','basketball_eurocup','basketball_nbl'].includes(s.key)).slice(0, 4);
+        const added = [];
+        for (const sp of (picks.length ? picks : sports.slice(0, 2))) {
+          const evRes = await fetch(`https://api.the-odds-api.com/v4/sports/${sp.key}/events/?apiKey=${encodeURIComponent(key)}`);
+          if (!evRes.ok) continue;
+          const evs = await evRes.json();
+          const cfg = getLeagueCfg(sp.title);
+          evs.slice(0, 12).forEach(ev => {
+            if (!state.matches.some(m => m.id === `ev-${ev.id}`)) {
+              added.push({
+                id: `ev-${ev.id}`, league: sp.title, homeTeam: ev.home_team, awayTeam: ev.away_team,
+                commenceTime: ev.commence_time, adjOH: cfg.eff, adjDH: cfg.eff, adjOA: cfg.eff, adjDA: cfg.eff,
+                paceH: cfg.pace, paceA: cfg.pace, isSynthetic: true
+              });
+            }
+          });
+        }
+        if (added.length) {
+          state.matches = [...added, ...state.matches];
+          modelCache.clear();
+          renderLive();
+        }
+        st.textContent = added.length ? `${added.length} yeni maç fikstüre eklendi.` : 'Yeni maç bulunamadı (hepsi zaten listede).';
+      } catch (e) {
+        st.textContent = `Fikstür hatası: ${e.message}`;
+      }
     }
 
     // ---------- EVENTS ----------
@@ -775,7 +871,8 @@
       const b = e.target.closest('.qmode-btn'); if (!b) return;
       state.qMode = b.getAttribute('data-qmode'); renderQuarters();
     });
-    ['sim-preset','sim-h-efg','sim-h-tov','sim-h-orb','sim-h-ftr','sim-h-pace','sim-h-b2b','sim-a-efg','sim-a-tov','sim-a-orb','sim-a-ftr','sim-a-pace','sim-a-b2b','sim-line-sp','sim-line-tot'].forEach(id => {
+    document.getElementById('sim-preset').addEventListener('change', applySimPreset);
+    ['sim-h-efg','sim-h-tov','sim-h-orb','sim-h-ftr','sim-h-pace','sim-h-b2b','sim-a-efg','sim-a-tov','sim-a-orb','sim-a-ftr','sim-a-pace','sim-a-b2b','sim-line-sp','sim-line-tot'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateSim);
       document.getElementById(id).addEventListener('change', updateSim);
     });
@@ -805,6 +902,7 @@
       saveJournal(); renderJournal();
     });
 
+    document.getElementById('btn-fetch-fix').addEventListener('click', fetchZeroCreditFixtures);
     document.getElementById('btn-bulk-add').addEventListener('click', () => {
       const raw = document.getElementById('bulk-paste').value.trim(); if (!raw) return;
       raw.split('\n').forEach((line, i) => {
