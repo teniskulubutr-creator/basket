@@ -1,9 +1,9 @@
 name: Basketbol Stats & Fixtures Guncelle
 
 on:
-  schedule:
-    - cron: '0 6,12 * * *' # Her gün TSİ 09:00 ve 15:00
   workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
 
 permissions:
   contents: write
@@ -12,7 +12,7 @@ jobs:
   update-stats:
     runs-on: ubuntu-latest
     steps:
-      - name: Depoyu al
+      - name: Repoyu indir
         uses: actions/checkout@v4
 
       - name: Node.js kur
@@ -21,12 +21,13 @@ jobs:
           node-version: '20'
 
       - name: Veriyi guncelle (stats.json)
-        run: |
-          node scripts/fetch-basket-stats.js
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: node scripts/fetch-basket-stats.js
 
-      - name: Degisiklikleri kaydet ve pushla
+      - name: stats.json commit & push
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add stats.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Otomatik basketbol veri guncellemesi" && git push)
+          git diff --cached --quiet || (git commit -m "chore: update basket stats.json" && git push)
