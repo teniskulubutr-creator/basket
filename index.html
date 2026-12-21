@@ -25,7 +25,7 @@
         </div>
         <div class="min-w-0">
           <div class="text-sm font-black text-white tracking-tight truncate">Pro Basketbol Tahmin Botu</div>
-          <div class="text-[10px] text-amber-300/90 font-semibold truncate">Four Factors (40/25/20/15) • Pace/Eff • ¼ Kelly</div>
+          <div class="text-[10px] text-amber-300/90 font-semibold truncate">Four Factors (40/25/20/15) • Dinamik σ • ¼ Kelly</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -152,7 +152,7 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
         <div>
           <h2 class="text-sm font-bold text-white">Yarı &amp; Periyot Bahisleri (1.Ç – 4.Ç • İY / 2.Y)</h2>
-          <p class="text-[11px] text-slate-400">Her periyodun tempo, rotasyon ve 4.Ç faul etkisiyle hesaplanan skor, handikap, alt/üst ve taraf olasılıkları.</p>
+          <p class="text-[11px] text-slate-400">Her periyodun tempo, rotasyon ve yakın maçlarda 4.Ç taktik faul (+1.8 sayı) etkisiyle hesaplanan projeksiyonlar.</p>
         </div>
         <div id="q-mode-bar" class="grid grid-cols-6 gap-1 bg-slate-950 border border-slate-800 rounded-xl p-1 text-[10px] font-bold">
           <button type="button" data-qmode="q1" class="qmode-btn py-1.5 rounded-lg bg-amber-500 text-slate-950 transition">1.Ç</button>
@@ -303,6 +303,7 @@
             <p class="text-[11px] text-slate-400">Kazanç, Brier skoru ve pazar/gün bazlı performans takibi</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-seed-journal" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/35 text-[10px] font-bold">Örnek Yükle</button>
             <button type="button" id="btn-export-csv" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold">CSV İndir</button>
             <button type="button" id="btn-clear-journal" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-bold">Temizle</button>
           </div>
@@ -346,7 +347,7 @@
           </label>
         </div>
         <button type="button" id="btn-save-settings" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Ayarları Kaydet</button>
-        <p class="text-[10px] text-slate-500">Model Parametreleri: NBA (σ<sub>fark</sub>=12.2, σ<sub>top</sub>=17.5, HCA=+2.8), EuroLeague/BSL (σ<sub>fark</sub>=10.6, σ<sub>top</sub>=14.5, HCA=+3.4). B2B yorgunluk düzeltmesi -2.2 sayı olarak uygulanır.</p>
+        <p class="text-[10px] text-slate-500">Model Parametreleri: Dinamik σ (tempoya/toplam skora göre ölçeklenir). Yakın maçlarda (|fark| ≤ 6.5) 4.Ç taktik faul bonusu +1.8 sayı olarak uygulanır. B2B yorgunluk düzeltmesi -2.2 sayıdır.</p>
       </div>
     </section>
   </main>
@@ -386,12 +387,85 @@
   </nav>
 
   <script>
-    // ---------- MATH HELPERS (NORMAL CDF Φ(z)) ----------
+    // ---------- 1. GELİŞMİŞ NORMAL DAĞILIM CDF (Abramowitz & Stegun) ----------
+    function normalCDF(x, mean, stdDev) {
+      const z = (x - mean) / (stdDev * Math.SQRT2);
+      const t = 1 / (1 + 0.3275911 * Math.abs(z));
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429;
+      const erf = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-z * z);
+      return 0.5 * (1 + (z >= 0 ? erf : -erf));
+    }
+
     function normCdf(x) {
-      const t = 1 / (1 + 0.2316419 * Math.abs(x));
-      const d = 0.3989422804 * Math.exp(-0.5 * x * x);
-      const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
-      return x >= 0 ? 1 - p : p;
+      return normalCDF(x, 0, 1);
+    }
+
+    // ---------- 2. DEAN OLIVER FOUR FACTORS (40/25/20/15) KOMPOZİT GÜÇ SKORU ----------
+    function calcFourFactorsScore(t) {
+      return (0.40 * t.eFG) - (0.25 * t.TOV) + (0.20 * t.ORB) + (0.15 * t.FTR);
+    }
+
+    // ---------- 3. DİNAMİK PERİYOT & YARI TAHMİN MOTORU (6 Pazar: 1Ç-4Ç, İY, 2Y) ----------
+    function buildPeriodProjections(homeExp, awayExp, pace = 74) {
+      const expectedTotal = homeExp + awayExp;
+      const margin = homeExp - awayExp;
+      const isCloseGame = Math.abs(margin) <= 6.5;
+
+      const foulBonus = isCloseGame ? 1.8 : 0;
+      const weights = {
+        Q1: 0.242, Q2: 0.254, Q3: 0.246, Q4: 0.258
+      };
+
+      const sigmaTotal = 16.5 * Math.sqrt(expectedTotal / 165);
+      const sigmaMargin = 11.2 * Math.sqrt(pace / 74);
+
+      const periods = ['Q1', 'Q2', 'Q3', 'Q4'].map(q => {
+        const bonus = q === 'Q4' ? foulBonus : 0;
+        const h = homeExp * weights[q] + bonus / 2;
+        const a = awayExp * weights[q] + bonus / 2;
+        return {
+          period: q,
+          home: Number(h.toFixed(1)),
+          away: Number(a.toFixed(1)),
+          total: Number((h + a).toFixed(1)),
+          margin: Number((h - a).toFixed(1)),
+          sigmaTot: Number((sigmaTotal * Math.sqrt(weights[q])).toFixed(2)),
+          sigmaMar: Number((sigmaMargin * Math.sqrt(weights[q])).toFixed(2))
+        };
+      });
+
+      const h1 = periods[0].home + periods[1].home;
+      const a1 = periods[0].away + periods[1].away;
+      const h2 = periods[2].home + periods[3].home;
+      const a2 = periods[2].away + periods[3].away;
+
+      return {
+        quarters: periods,
+        HT: { period: 'İY', home: +h1.toFixed(1), away: +a1.toFixed(1), total: +(h1 + a1).toFixed(1), margin: +(h1 - a1).toFixed(1) },
+        H2: { period: '2.Y', home: +h2.toFixed(1), away: +a2.toFixed(1), total: +(h2 + a2).toFixed(1), margin: +(h2 - a2).toFixed(1) },
+        FT: { period: 'MS', home: +homeExp.toFixed(1), away: +awayExp.toFixed(1), total: +(expectedTotal + foulBonus).toFixed(1), margin: +margin.toFixed(1) }
+      };
+    }
+
+    // ---------- 4. BRIER SCORE GÜNLÜĞÜ + CSV DIŞA AKTARIM ----------
+    function calculateBrierScore(logs) {
+      if (!logs.length) return null;
+      const sum = logs.reduce((acc, row) => acc + Math.pow(row.prob - row.outcome, 2), 0);
+      return Number((sum / logs.length).toFixed(4));
+    }
+
+    function exportBrierCSV(logs) {
+      const headers = ['Tarih', 'Lig', 'Mac', 'Pazar', 'ModelOlasilik', 'Sonuc(0/1)', 'BrierKatki'];
+      const rows = logs.map(r => [
+        r.date, r.league, `"${r.match}"`, r.market,
+        r.prob.toFixed(3), r.outcome, Math.pow(r.prob - r.outcome, 2).toFixed(4)
+      ].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `basketbol_brier_log_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
     }
 
     const LEAGUE_CFG = {
@@ -439,14 +513,13 @@
       return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
 
-    // ---------- CORE MODEL: DEAN OLIVER FOUR FACTORS + PACE/EFFICIENCY ----------
+    // ---------- CORE MODEL: DEAN OLIVER FOUR FACTORS + DİNAMİK σ + FOUL-GAME ----------
     function computeBasketModel(m) {
       const cfg = getLeagueCfg(m.league);
       const paceH = Number(m.paceH || cfg.pace);
       const paceA = Number(m.paceA || cfg.pace);
       const expPace = (paceH * paceA) / cfg.pace;
 
-      // Net Four-Factor proxy OR base AdjO / AdjD
       const adjOH = Number(m.adjOH || cfg.eff);
       const adjDH = Number(m.adjDH || cfg.eff);
       const adjOA = Number(m.adjOA || cfg.eff);
@@ -458,38 +531,41 @@
       let expH = expPace * ((adjOH * adjDA) / (100 * cfg.eff)) + (cfg.hca + restAdj) / 2 + totalFatigue / 2;
       let expA = expPace * ((adjOA * adjDH) / (100 * cfg.eff)) - (cfg.hca + restAdj) / 2 + totalFatigue / 2;
 
-      // Blend gently with real bookmaker odds when available (Empirical Bayes market anchor)
+      const baseTotal = expH + expA;
+      const sigMarginDyn = cfg.sigMargin * Math.sqrt(expPace / cfg.pace);
+      const sigTotalDyn = cfg.sigTotal * Math.sqrt(baseTotal / (cfg.pace * cfg.eff * 2 / 100));
+
       const hasRealOdds = Number(m.ml1) > 1.01 && Number(m.ml2) > 1.01;
       if (hasRealOdds) {
         const ip1 = 1 / Number(m.ml1);
         const ip2 = 1 / Number(m.ml2);
         const mktP1 = ip1 / (ip1 + ip2);
-        // Solve implied margin from normal inverse approx
         const zMkt = Math.log(mktP1 / Math.max(1e-4, 1 - mktP1)) / 1.702;
-        const mktMargin = zMkt * cfg.sigMargin;
+        const mktMargin = zMkt * sigMarginDyn;
         const curMargin = expH - expA;
         const blendMargin = m.isSynthetic ? mktMargin : (curMargin * 0.62 + mktMargin * 0.38);
-        const mktTotal = Number(m.totalLine) > 100 ? Number(m.totalLine) : (expH + expA);
-        const blendTotal = m.isSynthetic ? mktTotal : ((expH + expA) * 0.55 + mktTotal * 0.45);
+        const mktTotal = Number(m.totalLine) > 100 ? Number(m.totalLine) : baseTotal;
+        const blendTotal = m.isSynthetic ? mktTotal : (baseTotal * 0.55 + mktTotal * 0.45);
         expH = (blendTotal + blendMargin) / 2;
         expA = (blendTotal - blendMargin) / 2;
       }
 
       const margin = expH - expA;
-      const total = expH + expA;
-      const pHome = normCdf(margin / cfg.sigMargin) * 100;
+      const isCloseGame = Math.abs(margin) <= 6.5;
+      const foulBonus = isCloseGame ? 1.8 : 0;
+      const total = expH + expA + foulBonus;
+
+      const pHome = normCdf(margin / sigMarginDyn) * 100;
       const pAway = 100 - pHome;
 
       const spreadLine = Number.isFinite(Number(m.spreadLine)) ? Number(m.spreadLine) : -Math.round(margin * 2) / 2;
-      // Home covers if actualMargin > -spreadLine
-      const pCoverHome = normCdf((margin + spreadLine) / cfg.sigMargin) * 100;
+      const pCoverHome = normCdf((margin + spreadLine) / sigMarginDyn) * 100;
       const pCoverAway = 100 - pCoverHome;
 
       const totalLine = Number(m.totalLine) > 100 ? Number(m.totalLine) : Math.round(total * 2) / 2;
-      const pOver = normCdf((total - totalLine) / cfg.sigTotal) * 100;
+      const pOver = normCdf((total - totalLine) / sigTotalDyn) * 100;
       const pUnder = 100 - pOver;
 
-      // Best pick & EV%
       const fairOdds = p => Math.max(1.02, 100 / Math.max(1, p));
       const picks = [
         { key: 'ml1', label: `MS 1 (${m.homeTeam})`, market: 'Maç Sonu', prob: pHome, bookOdds: Number(m.ml1) || fairOdds(pHome) * 0.95 },
@@ -509,36 +585,40 @@
       const best = picks.slice().sort((a, b) => (hasRealOdds ? b.ev - a.ev : b.prob - a.prob))[0];
       const topConf = picks.slice().sort((a, b) => b.prob - a.prob)[0];
 
-      // Full Period Projections (1.Ç, 2.Ç, 3.Ç, 4.Ç, İY, 2.Y)
       const isNba = String(m.league || '').toLowerCase().includes('nba');
       const shares = isNba
         ? { q1: 0.248, q2: 0.247, q3: 0.250, q4: 0.255 }
         : { q1: 0.242, q2: 0.246, q3: 0.250, q4: 0.262 };
-      const buildPeriod = (sh, sigMF, sigTF, lbl) => {
-        const ph = expH * sh, pa = expA * sh;
+
+      const buildPeriod = (sh, sigMF, sigTF, lbl, extraBonus = 0) => {
+        const ph = expH * sh + extraBonus / 2;
+        const pa = expA * sh + extraBonus / 2;
         const totL = Math.round((ph + pa) * 2) / 2;
         const spL = -Math.round((ph - pa) * 2) / 2;
-        const pH = normCdf((ph - pa) / (cfg.sigMargin * sigMF)) * 100;
-        const pOver = normCdf((ph + pa - totL) / (cfg.sigTotal * sigTF)) * 100;
-        const pCovH = normCdf((ph - pa + spL) / (cfg.sigMargin * sigMF)) * 100;
-        return { lbl, h: ph, a: pa, tot: totL, sp: spL, pH, pA: 100 - pH, pOver, pUnder: 100 - pOver, pCovH, fair1: Math.max(1.03, 100 / Math.max(2, pH)), fair2: Math.max(1.03, 100 / Math.max(2, 100 - pH)) };
+        const pH = normCdf((ph - pa) / (sigMarginDyn * sigMF)) * 100;
+        const pOv = normCdf((ph + pa - totL) / (sigTotalDyn * sigTF)) * 100;
+        const pCovH = normCdf((ph - pa + spL) / (sigMarginDyn * sigMF)) * 100;
+        return { lbl, h: ph, a: pa, tot: totL, sp: spL, pH, pA: 100 - pH, pOver: pOv, pUnder: 100 - pOv, pCovH, bonus: extraBonus, fair1: Math.max(1.03, 100 / Math.max(2, pH)), fair2: Math.max(1.03, 100 / Math.max(2, 100 - pH)) };
       };
+
       const periods = {
-        q1: buildPeriod(shares.q1, 0.52, 0.48, '1. Çeyrek'),
-        q2: buildPeriod(shares.q2, 0.52, 0.49, '2. Çeyrek'),
-        q3: buildPeriod(shares.q3, 0.53, 0.50, '3. Çeyrek'),
-        q4: buildPeriod(shares.q4, 0.56, 0.55, '4. Çeyrek'),
-        h1: buildPeriod(shares.q1 + shares.q2, 0.72, 0.68, '1. Yarı (İY)'),
-        h2: buildPeriod(shares.q3 + shares.q4, 0.74, 0.72, '2. Yarı (2.Y)')
+        q1: buildPeriod(shares.q1, 0.52, 0.48, '1. Çeyrek', 0),
+        q2: buildPeriod(shares.q2, 0.52, 0.49, '2. Çeyrek', 0),
+        q3: buildPeriod(shares.q3, 0.53, 0.50, '3. Çeyrek', 0),
+        q4: buildPeriod(shares.q4, 0.56, 0.55, '4. Çeyrek', foulBonus),
+        h1: buildPeriod(shares.q1 + shares.q2, 0.72, 0.68, '1. Yarı (İY)', 0),
+        h2: buildPeriod(shares.q3 + shares.q4, 0.74, 0.72, '2. Yarı (2.Y)', foulBonus)
       };
 
       return {
-        cfg, expPace, expH, expA, margin, total,
+        cfg, expPace, expH, expA, margin, total, foulBonus,
+        sigMarginDyn, sigTotalDyn,
         pHome, pAway, spreadLine, pCoverHome, pCoverAway, totalLine, pOver, pUnder,
         hasRealOdds, picks, best, topConf,
         periods,
         h1: periods.h1,
-        q1: periods.q1
+        q1: periods.q1,
+        proj: buildPeriodProjections(expH, expA, expPace)
       };
     }
 
@@ -630,13 +710,14 @@
           ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 text-[9px] font-bold">Gerçek Oran</span>'
           : '<span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/25 text-[9px] font-bold">Tahmini</span>';
         const b2bTag = (m.b2bH || m.b2bA) ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 text-[9px] font-bold">B2B: ${m.b2bH ? 'Ev' : 'Dep'}</span>` : '';
+        const foulTag = mod.foulBonus > 0 ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[9px] font-bold">Faul+${mod.foulBonus}</span>` : '';
         const evCls = mod.best.ev >= 2 ? 'text-emerald-300 border-emerald-500/35 bg-emerald-500/10' : (mod.best.ev > 0 ? 'text-amber-300 border-amber-500/30 bg-amber-500/10' : 'text-slate-300 border-slate-700 bg-slate-800/60');
 
         return `<div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 min-w-0">
               <span class="text-[10px] font-semibold text-slate-400 truncate">${escapeHtml(m.league)}</span>
-              ${srcBadge} ${b2bTag}
+              ${srcBadge} ${b2bTag} ${foulTag}
             </div>
             <span class="text-[10px] text-slate-400 shrink-0">${tm}</span>
           </div>
@@ -644,7 +725,7 @@
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-white truncate">${escapeHtml(m.homeTeam)} - ${escapeHtml(m.awayTeam)}</div>
-              <div class="text-[10px] text-slate-400 mt-0.5">Tahmini Skor: <strong class="text-amber-300">${mod.expH.toFixed(1)} - ${mod.expA.toFixed(1)}</strong> • Toplam: <strong class="text-white">${mod.total.toFixed(1)}</strong> • Tempo: <strong class="text-sky-300">${mod.expPace.toFixed(1)}</strong></div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Skor: <strong class="text-amber-300">${mod.expH.toFixed(1)} - ${mod.expA.toFixed(1)}</strong> • Toplam: <strong class="text-white">${mod.total.toFixed(1)}</strong> • Tempo: <strong class="text-sky-300">${mod.expPace.toFixed(1)}</strong></div>
             </div>
             <button type="button" data-log-id="${escapeHtml(m.id)}" class="btn-log-pick shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold transition">+ Günlük</button>
           </div>
@@ -679,7 +760,7 @@
       q1: '1.Ç: As beşlerin dengeli açılış temposu (%24.8 NBA / %24.2 EuroLeague).',
       q2: '2.Ç: Rotasyon/bench dakikaları — savunma disiplini ve top kaybı belirleyici (%24.7 / %24.6).',
       q3: '3.Ç: Devre arası taktik ayarı ve seri (run) ihtimali en yüksek periyot (%25.0).',
-      q4: '4.Ç: Son 2 dakika taktik faulleri toplam sayıyı ve varyansı yukarı çeker (%25.5 / %26.2).',
+      q4: '4.Ç: Yakın maçlarda (|fark| ≤ 6.5) taktik faul etkisi (+1.8 sayı) otomatik eklenir.',
       h1: 'İY (1.Y): 1.Ç + 2.Ç toplamı (~%49.5 NBA / ~%48.8 EuroLeague).',
       h2: '2.Y: 3.Ç + 4.Ç toplamı — faul etkisiyle maçın genelde daha skorer yarısı (~%50.5 / ~%51.2).'
     };
@@ -702,10 +783,14 @@
         const bestOu = q.pOver >= q.pUnder ? `${q.tot} Üst` : `${q.tot} Alt`;
         const bestOuProb = Math.max(q.pOver, q.pUnder);
         const hiQ = ['q1','q2','q3','q4'].map(k => ({ k: k.toUpperCase().replace('Q','')+'.Ç', t: mod.periods[k].h + mod.periods[k].a })).sort((a,b) => b.t - a.t)[0];
+        const bTag = q.bonus > 0 ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[9px] font-bold">Faul+${q.bonus}</span>` : '';
 
         return `<div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 space-y-2.5">
           <div class="flex items-center justify-between text-[10px] gap-2">
-            <span class="text-slate-400 font-semibold truncate">${escapeHtml(m.league)}</span>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-slate-400 font-semibold truncate">${escapeHtml(m.league)}</span>
+              ${bTag}
+            </div>
             <span class="text-amber-300 font-bold shrink-0">${q.lbl}: ${q.h.toFixed(1)} - ${q.a.toFixed(1)}</span>
           </div>
           <div class="flex items-center justify-between gap-2">
@@ -846,31 +931,33 @@
       const hB2b = document.getElementById('sim-h-b2b').checked;
       const aB2b = document.getElementById('sim-a-b2b').checked;
 
-      // Oliver 40/25/20/15 weighted net composite
       const netEfg = (hEfg - aEfg) * 0.40;
       const netTov = (aTov - hTov) * 0.25;
       const netOrb = (hOrb - aOrb) * 0.20;
       const netFtr = (hFtr - aFtr) * 0.15;
-      const composite = (netEfg + netTov + netOrb + netFtr);
+      const composite = calcFourFactorsScore({ eFG: hEfg, TOV: hTov, ORB: hOrb, FTR: hFtr }) - calcFourFactorsScore({ eFG: aEfg, TOV: aTov, ORB: aOrb, FTR: aFtr });
 
-      // Map net factor score to expected point differential per 100 possessions (~1.6 pts per composite unit)
       const pace = (hPace * aPace) / cfg.pace;
       const rawMargin = (composite * 1.6) * (pace / 100) + cfg.hca + (hB2b ? -2.2 : 0) - (aB2b ? -2.2 : 0);
       const effAdj = ((hEfg + aEfg) / 2 - 54.0) * 1.45 - ((hTov + aTov) / 2 - 13.5) * 0.9;
-      const expTotal = pace * ((cfg.eff + effAdj) * 2 / 100) + (hB2b ? -1.4 : 0) + (aB2b ? -1.4 : 0);
+      const foulBonus = Math.abs(rawMargin) <= 6.5 ? 1.8 : 0;
+      const expTotal = pace * ((cfg.eff + effAdj) * 2 / 100) + (hB2b ? -1.4 : 0) + (aB2b ? -1.4 : 0) + foulBonus;
       const expH = (expTotal + rawMargin) / 2;
       const expA = (expTotal - rawMargin) / 2;
 
-      const pHome = normCdf(rawMargin / cfg.sigMargin) * 100;
+      const sigMarginDyn = cfg.sigMargin * Math.sqrt(pace / cfg.pace);
+      const sigTotalDyn = cfg.sigTotal * Math.sqrt(expTotal / (cfg.pace * cfg.eff * 2 / 100));
+
+      const pHome = normCdf(rawMargin / sigMarginDyn) * 100;
       const spLine = v('sim-line-sp');
       const totLine = v('sim-line-tot');
-      const pCovH = normCdf((rawMargin + spLine) / cfg.sigMargin) * 100;
-      const pOver = normCdf((expTotal - totLine) / cfg.sigTotal) * 100;
+      const pCovH = normCdf((rawMargin + spLine) / sigMarginDyn) * 100;
+      const pOver = normCdf((expTotal - totLine) / sigTotalDyn) * 100;
 
       document.getElementById('sim-output').innerHTML = `
         <div class="flex items-center justify-between">
           <div>
-            <div class="text-[10px] text-slate-400">Tahmini Skor</div>
+            <div class="text-[10px] text-slate-400">Tahmini Skor ${foulBonus ? '<span class="text-sky-300 font-bold">(Faul+1.8 dahil)</span>' : ''}</div>
             <div class="text-lg font-black text-white">${expH.toFixed(1)} - ${expA.toFixed(1)}</div>
           </div>
           <div class="text-right">
@@ -897,7 +984,7 @@
       const total = state.journal.length;
       const settled = state.journal.filter(j => j.status === 'won' || j.status === 'lost');
       const wins = settled.filter(j => j.status === 'won').length;
-      const brier = settled.length ? settled.reduce((s, j) => s + Math.pow((j.prob / 100) - (j.status === 'won' ? 1 : 0), 2), 0) / settled.length : null;
+      const brier = calculateBrierScore(settled.map(j => ({ prob: j.prob / 100, outcome: j.status === 'won' ? 1 : 0 })));
       const net = settled.reduce((s, j) => s + (j.status === 'won' ? (j.odds - 1) : -1), 0);
 
       document.getElementById('j-total').textContent = String(total);
@@ -1155,15 +1242,44 @@
       saveJournal(); renderJournal();
     });
 
+    document.getElementById('btn-seed-journal').addEventListener('click', () => {
+      const now = Date.now();
+      const samples = [
+        { id: `demo-j1-${now}`, league: 'EuroLeague', title: 'Fenerbahçe Beko - Anadolu Efes', market: 'Maç Sonu', pick: 'MS 1 (Fenerbahçe Beko)', prob: 64.5, odds: 1.58, status: 'won', savedAt: new Date(now - 86400000 * 3).toISOString() },
+        { id: `demo-j2-${now}`, league: 'EuroLeague', title: 'Olympiacos - Real Madrid', market: 'Toplam Sayı', pick: '161.5 Alt', prob: 57.2, odds: 1.84, status: 'won', savedAt: new Date(now - 86400000 * 2).toISOString() },
+        { id: `demo-j3-${now}`, league: 'NBA', title: 'Boston Celtics - Denver Nuggets', market: 'Handikap', pick: 'Ev -5.0', prob: 54.0, odds: 1.88, status: 'lost', savedAt: new Date(now - 86400000 * 2).toISOString() },
+        { id: `demo-j4-${now}`, league: 'NBA', title: 'Los Angeles Lakers - Milwaukee Bucks', market: 'Toplam Sayı', pick: '231.5 Üst', prob: 61.8, odds: 1.86, status: 'won', savedAt: new Date(now - 86400000).toISOString() },
+        { id: `demo-j5-${now}`, league: 'BSL', title: 'Beşiktaş Fibabanka - Türk Telekom', market: '1. Çeyrek', pick: '1. Çeyrek 1', prob: 59.4, odds: 1.72, status: 'won', savedAt: new Date(now - 43200000).toISOString() },
+        { id: `demo-j6-${now}`, league: 'İspanya ACB', title: 'Real Madrid - Baskonia', market: 'Handikap', pick: 'Ev -7.5', prob: 52.5, odds: 1.89, status: 'lost', savedAt: new Date(now - 14400000).toISOString() }
+      ];
+      state.journal = [...samples, ...state.journal];
+      saveJournal();
+      renderJournal();
+      showToast('6 örnek sonuçlanmış maç eklendi.');
+    });
+
     document.getElementById('btn-clear-journal').addEventListener('click', () => { state.journal = []; saveJournal(); renderJournal(); showToast('Günlük temizlendi.'); });
     document.getElementById('btn-export-csv').addEventListener('click', () => {
-      if (!state.journal.length) { showToast('İndirilecek kayıt yok.'); return; }
-      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const rows = [['Tarih','Lig','Maç','Pazar','Tahmin','Model %','Oran','Sonuç'].map(esc).join(',')];
-      state.journal.forEach(j => rows.push([j.savedAt, j.league, j.title, j.market, j.pick, j.prob, j.odds, j.status].map(esc).join(',')));
-      const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'basketbol-gunluk.csv'; a.click();
-      showToast('CSV indirildi.');
+      const settled = state.journal.filter(j => j.status === 'won' || j.status === 'lost');
+      if (!settled.length) {
+        if (!state.journal.length) { showToast('İndirilecek kayıt yok.'); return; }
+        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = [['Tarih','Lig','Maç','Pazar','Tahmin','Model %','Oran','Sonuç','Brier Katkısı'].map(esc).join(',')];
+        state.journal.forEach(j => rows.push([j.savedAt, j.league, j.title, j.market, j.pick, j.prob, j.odds, j.status, ''].map(esc).join(',')));
+        const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'basketbol-gunluk.csv'; a.click();
+        showToast('CSV indirildi.');
+        return;
+      }
+      exportBrierCSV(settled.map(j => ({
+        date: j.savedAt,
+        league: j.league,
+        match: `${j.title} (${j.pick})`,
+        market: j.market,
+        prob: j.prob / 100,
+        outcome: j.status === 'won' ? 1 : 0
+      })));
+      showToast('Brier CSV indirildi.');
     });
 
     document.getElementById('set-apikey').value = state.settings.apiKey || '';
@@ -1207,10 +1323,35 @@
       saveJournal(); showToast(`Günlüğe eklendi: ${mod.best.label}`);
     });
 
+    async function loadAutoStatsJson() {
+      try {
+        const res = await fetch(`./stats.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.matches) && data.matches.length) {
+          const enriched = data.matches.map(m => {
+            const cfg = getLeagueCfg(m.league);
+            return {
+              ...m,
+              adjOH: cfg.eff, adjDH: cfg.eff, adjOA: cfg.eff, adjDA: cfg.eff,
+              paceH: cfg.pace, paceA: cfg.pace
+            };
+          });
+          state.matches = enriched;
+          showToast(`${enriched.length} maç stats.json üzerinden yüklendi.`);
+          renderLive();
+          renderQuarters();
+        }
+      } catch (e) {
+        // Yerelde stats.json yoksa demo maçlarla devam et
+      }
+    }
+
     // Init
     if (window.lucide) lucide.createIcons();
     renderLive();
     updateSim();
+    loadAutoStatsJson();
   </script>
 </body>
 </html>
