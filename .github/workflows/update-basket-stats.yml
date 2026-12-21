@@ -29,5 +29,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add stats.json
+          git add stats.json live.json
           git diff --cached --quiet || (git commit -m "chore: update basket stats.json" && git push)
