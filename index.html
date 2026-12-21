@@ -975,53 +975,48 @@
       };
     }
 
+    async function fetchWithTimeout(url, ms = 4000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+        return res;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fetchEspnLiveNba(silent = false) {
       let events = null;
       let sourceLabel = '';
       const targetUrl = `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?_=${Date.now()}`;
 
-      // 1) ÖNCELİK: Doğrudan ESPN (en hızlı, ~3-5 sn gecikme)
-      try {
-        const res = await fetch(targetUrl, { cache: 'no-store' });
-        if (res.ok) {
-          const raw = await res.json();
-          if (raw && Array.isArray(raw.events) && raw.events.length) {
-            events = raw.events.map(normalizeEspnEvent).filter(Boolean);
-            sourceLabel = 'ESPN Anlık';
-          }
-        }
-      } catch (e) {}
+      const sources = [
+        { label: 'ESPN Anlık', url: targetUrl, isRaw: true },
+        { label: 'CorsProxy', url: `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, isRaw: true },
+        { label: 'AllOrigins', url: `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, isRaw: true },
+        { label: 'live.json (Yedek)', url: `./live.json?t=${Date.now()}`, isRaw: false }
+      ];
 
-      // 2) CORS engeli olursa proxy üzerinden anlık ESPN
-      if (!events) {
+      for (const s of sources) {
         try {
-          const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, { cache: 'no-store' });
-          if (res.ok) {
-            const raw = await res.json();
-            if (raw && Array.isArray(raw.events) && raw.events.length) {
-              events = raw.events.map(normalizeEspnEvent).filter(Boolean);
-              sourceLabel = 'ESPN Proxy';
-            }
-          }
-        } catch (e) {}
-      }
-
-      // 3) SON YEDEK: live.json (GitHub Actions)
-      if (!events) {
-        try {
-          const res = await fetch(`./live.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (res.ok) {
-            const data = await res.json();
-            if (data && Array.isArray(data.events) && data.events.length) {
-              events = data.events;
-              sourceLabel = 'live.json (yedek)';
-            }
+          const res = await fetchWithTimeout(s.url, 4000);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (s.isRaw && data && Array.isArray(data.events) && data.events.length) {
+            events = data.events.map(normalizeEspnEvent).filter(Boolean);
+            sourceLabel = s.label;
+            break;
+          } else if (!s.isRaw && data && Array.isArray(data.events) && data.events.length) {
+            events = data.events;
+            sourceLabel = s.label;
+            break;
           }
         } catch (e) {}
       }
 
       if (!events || !events.length) {
-        if (!silent) showToast('Canlı veri alınamadı. İnternet veya ESPN erişimini kontrol edin.');
+        if (!silent) showToast('Hiçbir kaynaktan canlı veri alınamadı. İnternet bağlantısını kontrol et.');
         return;
       }
 
@@ -1036,7 +1031,7 @@
       if (prevVal && espnEvents.some(x => x.id === prevVal)) sel.value = prevVal;
       else sel.value = (espnEvents.find(x => x.state === 'in') || espnEvents[0]).id;
       applyEspnMatchToInplay();
-      if (!silent) showToast(`${espnEvents.length} maç yüklendi (${sourceLabel}).`);
+      if (!silent) showToast(`${espnEvents.length} maç güncellendi • Kaynak: ${sourceLabel}`);
     }
 
     function applyEspnMatchToInplay() {
