@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pro Basketbol Tahmin Botu • Canlı + Sakatlık + Four Factors</title>
+  <title>Pro Basketbol Tahmin Botu • Canlı + ESPN + Sakatlık + Four Factors</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -25,7 +25,7 @@
         </div>
         <div class="min-w-0">
           <div class="text-sm font-black text-white tracking-tight truncate">Pro Basketbol Botu <span class="text-rose-400">CANLI</span></div>
-          <div class="text-[10px] text-amber-300/90 font-semibold truncate">Four Factors • Anlık Skor • Sakatlık & Rotasyon</div>
+          <div class="text-[10px] text-amber-300/90 font-semibold truncate">Four Factors • ESPN Canlı NBA • Sakatlık & Rotasyon</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -99,6 +99,14 @@
             <p class="text-[11px] text-slate-400 mt-0.5">Anlık skor, kalan süre, tempo sapması, sakatlık ve oyuncu değişimlerini girip anlık barem ve olasılık al.</p>
           </div>
         </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 border border-slate-800 rounded-xl p-2">
+          <button type="button" id="btn-espn-live" class="flex-1 py-1.5 px-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-[10px] font-black transition">⚡ ESPN Canlı NBA Çek</button>
+          <label class="flex items-center gap-1 text-[10px] text-slate-300 font-semibold px-1.5 cursor-pointer select-none">
+            <input type="checkbox" id="ip-auto-refresh" class="accent-sky-500" /> Oto (30sn)
+          </label>
+        </div>
+        <select id="ip-espn-sel" class="hidden w-full bg-slate-950 border border-sky-500/40 rounded-xl px-2.5 py-2 text-[11px] text-sky-200 font-semibold"></select>
 
         <label class="block space-y-1 text-[10px]">
           <span class="text-slate-300 font-semibold">Aktif Maçtan Seç (Otomatik Doldur)</span>
@@ -597,7 +605,6 @@
       const elapsedMin = Math.max(1, totalGameMin - remMin);
       const fracRem = remMin / totalGameMin;
 
-      // Tempo & Sakatlık düzeltmesi
       const curPtsPerMin = (sH + sA) / elapsedMin;
       const prePtsPerMin = mod.total / totalGameMin;
       const tempoRatio = curPtsPerMin / Math.max(1, prePtsPerMin);
@@ -605,7 +612,6 @@
       const remBaseH = mod.expH * fracRem * (0.65 + 0.35 * Math.min(1.25, Math.max(0.75, tempoRatio))) + injH * fracRem;
       const remBaseA = mod.expA * fracRem * (0.65 + 0.35 * Math.min(1.25, Math.max(0.75, tempoRatio))) + injA * fracRem;
 
-      // Takım faul bonusu (4+ faul ise ekstra serbest atış beklentisi)
       const bonusH = fA >= 4 ? 1.2 : 0;
       const bonusA = fH >= 4 ? 1.2 : 0;
 
@@ -842,6 +848,116 @@
         }
       } catch (e) {}
     }
+
+    // ---------- ESPN ÜCRETSİZ CANLI NBA SKOR & İSTATİSTİK ENTEGRASYONU ----------
+    let espnEvents = [];
+    let espnTimer = null;
+
+    async function fetchEspnLiveNba(silent = false) {
+      try {
+        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?_=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const events = Array.isArray(data.events) ? data.events : [];
+        if (!events.length) {
+          if (!silent) showToast('ESPN şu an NBA maçı döndürmedi.');
+          return;
+        }
+
+        espnEvents = events.map(ev => {
+          const comp = ev.competitions && ev.competitions[0];
+          const home = comp?.competitors?.find(c => c.homeAway === 'home') || {};
+          const away = comp?.competitors?.find(c => c.homeAway === 'away') || {};
+          const st = ev.status || {};
+          const oddsTot = comp?.odds?.[0]?.overUnder || 0;
+          const period = Number(st.period || 1);
+          const clockStr = String(st.displayClock || '12:00');
+          let remMin = 12;
+          if (clockStr.includes(':')) {
+            const [mm, ss] = clockStr.split(':').map(Number);
+            remMin = Number(((mm || 0) + (ss || 0) / 60).toFixed(1));
+          }
+          return {
+            id: ev.id,
+            state: st.type?.state || 'pre',
+            detail: st.type?.shortDetail || '',
+            homeTeam: home.team?.displayName || 'Ev Sahibi',
+            awayTeam: away.team?.displayName || 'Deplasman',
+            scoreH: Number(home.score || 0),
+            scoreA: Number(away.score || 0),
+            period: Math.min(4, Math.max(1, period)),
+            remMin: Math.min(12, Math.max(0, remMin)),
+            totalLine: Number(oddsTot || 224.5)
+          };
+        });
+
+        const sel = document.getElementById('ip-espn-sel');
+        const prevVal = sel.value;
+        sel.innerHTML = espnEvents.map(ev => {
+          const tag = ev.state === 'in' ? '🔴 CANLI' : (ev.state === 'post' ? 'BİTTİ' : 'YAKLAŞAN');
+          return `<option value="${escapeHtml(ev.id)}">${tag} | ${escapeHtml(ev.homeTeam)} ${ev.scoreH} - ${ev.scoreA} ${escapeHtml(ev.awayTeam)} (${escapeHtml(ev.detail)})</option>`;
+        }).join('');
+        sel.classList.remove('hidden');
+
+        if (prevVal && espnEvents.some(x => x.id === prevVal)) {
+          sel.value = prevVal;
+        } else {
+          const liveOne = espnEvents.find(x => x.state === 'in') || espnEvents[0];
+          if (liveOne) sel.value = liveOne.id;
+        }
+        applyEspnMatchToInplay();
+        if (!silent) showToast(`${espnEvents.length} NBA maçı ESPN'den yüklendi.`);
+      } catch (err) {
+        if (!silent) showToast(`ESPN bağlantı hatası: ${err.message}`);
+      }
+    }
+
+    function applyEspnMatchToInplay() {
+      const id = document.getElementById('ip-espn-sel').value;
+      const ev = espnEvents.find(x => x.id === id);
+      if (!ev) return;
+
+      document.getElementById('ip-home-name').textContent = ev.homeTeam;
+      document.getElementById('ip-away-name').textContent = ev.awayTeam;
+      document.getElementById('ip-score-h').value = ev.scoreH;
+      document.getElementById('ip-score-a').value = ev.scoreA;
+      document.getElementById('ip-period').value = String(ev.period);
+      document.getElementById('ip-rem-min').value = ev.remMin;
+      document.getElementById('ip-live-tot').value = ev.totalLine;
+
+      const exists = state.matches.find(m => m.id === `espn-${ev.id}`);
+      if (!exists) {
+        const cfg = LEAGUE_CFG.NBA;
+        state.matches.unshift({
+          id: `espn-${ev.id}`, league: 'NBA', homeTeam: ev.homeTeam, awayTeam: ev.awayTeam,
+          adjOH: cfg.eff, adjDH: cfg.eff, adjOA: cfg.eff, adjDA: cfg.eff,
+          paceH: cfg.pace, paceA: cfg.pace, totalLine: ev.totalLine, isSynthetic: true
+        });
+        modelCache.clear();
+      }
+      const mSel = document.getElementById('ip-match-sel');
+      if (![...mSel.options].some(o => o.value === `espn-${ev.id}`)) {
+        const opt = document.createElement('option');
+        opt.value = `espn-${ev.id}`;
+        opt.textContent = `${ev.homeTeam} - ${ev.awayTeam} (NBA)`;
+        mSel.prepend(opt);
+      }
+      mSel.value = `espn-${ev.id}`;
+      updateInplay();
+    }
+
+    document.getElementById('btn-espn-live').addEventListener('click', () => fetchEspnLiveNba(false));
+    document.getElementById('ip-espn-sel').addEventListener('change', applyEspnMatchToInplay);
+    document.getElementById('ip-auto-refresh').addEventListener('change', e => {
+      if (espnTimer) { clearInterval(espnTimer); espnTimer = null; }
+      if (e.target.checked) {
+        fetchEspnLiveNba(true);
+        espnTimer = setInterval(() => fetchEspnLiveNba(true), 30000);
+        showToast('Otomatik canlı yenileme açıldı (30 sn).');
+      } else {
+        showToast('Otomatik yenileme kapatıldı.');
+      }
+    });
 
     if (window.lucide) lucide.createIcons();
     renderLive();
