@@ -1,41 +1,41 @@
 {
-  "updatedAt": "2026-12-21T18:27:01.013Z",
+  "updatedAt": "2026-12-22T00:27:35.847Z",
   "events": [
     {
       "id": "401910159",
-      "state": "pre",
-      "detail": "12/21 - 7:00 PM EST",
+      "state": "in",
+      "detail": "3:05 - 1st",
       "homeTeam": "Charlotte Hornets",
       "awayTeam": "Philadelphia 76ers",
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 22,
+      "scoreA": 27,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 214.5
+      "remMin": 3.1,
+      "totalLine": 224.5
     },
     {
       "id": "401910160",
-      "state": "pre",
-      "detail": "12/21 - 7:00 PM EST",
+      "state": "in",
+      "detail": "4:46 - 1st",
       "homeTeam": "Cleveland Cavaliers",
       "awayTeam": "New York Knicks",
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 23,
+      "scoreA": 12,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 219.5
+      "remMin": 4.8,
+      "totalLine": 224.5
     },
     {
       "id": "401910161",
-      "state": "pre",
-      "detail": "12/21 - 7:00 PM EST",
+      "state": "in",
+      "detail": "3:12 - 1st",
       "homeTeam": "Orlando Magic",
       "awayTeam": "Sacramento Kings",
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 30,
+      "scoreA": 18,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 216.5
+      "remMin": 3.2,
+      "totalLine": 224.5
     },
     {
       "id": "401910162",
@@ -47,7 +47,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 220.5
+      "totalLine": 221.5
     },
     {
       "id": "401910163",
@@ -59,7 +59,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 236.5
+      "totalLine": 234.5
     },
     {
       "id": "401910164",
@@ -71,7 +71,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 221.5
+      "totalLine": 219.5
     },
     {
       "id": "401910165",
@@ -83,7 +83,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 225.5
+      "totalLine": 228.5
     },
     {
       "id": "401910166",
@@ -95,7 +95,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 222.5
+      "totalLine": 223.5
     },
     {
       "id": "401910167",
@@ -107,7 +107,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 230.5
+      "totalLine": 231.5
     },
     {
       "id": "401910168",
@@ -119,7 +119,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 233.5
+      "totalLine": 229.5
     }
   ]
 }
