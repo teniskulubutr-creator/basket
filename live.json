@@ -1,41 +1,41 @@
 {
-  "updatedAt": "2026-12-23T00:25:12.662Z",
+  "updatedAt": "2026-12-23T06:38:50.235Z",
   "events": [
     {
       "id": "401910169",
-      "state": "in",
-      "detail": "5:42 - 1st",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Washington Wizards",
       "awayTeam": "Toronto Raptors",
-      "scoreH": 18,
-      "scoreA": 6,
-      "period": 1,
-      "remMin": 5.7,
+      "scoreH": 109,
+      "scoreA": 102,
+      "period": 4,
+      "remMin": 12,
       "totalLine": 224.5
     },
     {
       "id": "401910170",
-      "state": "pre",
-      "detail": "12/22 - 8:00 PM EST",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Oklahoma City Thunder",
       "awayTeam": "Detroit Pistons",
-      "scoreH": 0,
-      "scoreA": 0,
-      "period": 1,
+      "scoreH": 117,
+      "scoreA": 127,
+      "period": 4,
       "remMin": 12,
-      "totalLine": 217.5
+      "totalLine": 224.5
     },
     {
       "id": "401910171",
-      "state": "pre",
-      "detail": "12/22 - 10:30 PM EST",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Golden State Warriors",
       "awayTeam": "Dallas Mavericks",
-      "scoreH": 0,
-      "scoreA": 0,
-      "period": 1,
+      "scoreH": 118,
+      "scoreA": 128,
+      "period": 4,
       "remMin": 12,
-      "totalLine": 221.5
+      "totalLine": 224.5
     }
   ]
 }
