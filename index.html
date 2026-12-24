@@ -1201,6 +1201,24 @@ window.addEventListener("DOMContentLoaded", () => {
   simSel.innerHTML = Object.keys(LEAGUES).map(c => `<option value="${c}">${c} — ${LEAGUES[c].name}</option>`).join("");
   simSel.value = state.activeLeague;
 
+  // Lig değiştiğinde ortalama tempo, ORtg, DRtg ve baremleri otomatik güncelle
+  simSel.addEventListener("change", () => {
+    const l = LEAGUES[simSel.value];
+    if (!l) return;
+    document.getElementById("inHomePace").value = l.avgPace;
+    document.getElementById("inAwayPace").value = l.avgPace;
+    document.getElementById("inHomeOrtg").value = l.avgOrtg;
+    document.getElementById("inAwayOrtg").value = l.avgOrtg;
+    document.getElementById("inHomeDrtg").value = l.avgOrtg;
+    document.getElementById("inAwayDrtg").value = l.avgOrtg;
+    const estTotal = Math.round((l.avgPace / 100) * (l.avgOrtg * 2)) + 0.5;
+    document.getElementById("inLineFull").value = estTotal;
+    document.getElementById("inLine1H").value = Math.round(estTotal * 0.5) + 0.5;
+    document.getElementById("inLineQ1").value = Math.round(estTotal * 0.25) + 0.5;
+    document.getElementById("inLineQ4").value = Math.round(estTotal * 0.25) + 0.5;
+    showToast(`${l.code} ortalama değerleri otomatik yüklendi.`);
+  });
+
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
