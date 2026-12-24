@@ -1,25 +1,145 @@
-name: Run Patch
+// ==================== 6. ESPN NBA TAKIM VERİLERİ + CANLI FİKSTÜR (CORS & FALLBACK DESTEKLİ) ====================
+async function fetchJsonWithFallback(url, timeoutMs = 6000) {
+  const candidates = [
+    url,
+    `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+  ];
+  for (const target of candidates) {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), timeoutMs);
+      const res = await fetch(target, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (!res.ok) continue;
+      return await res.json();
+    } catch (e) {
+      // Sonraki kaynağa geç
+    }
+  }
+  throw new Error("Tüm kaynaklar başarısız");
+}
 
-on:
-  workflow_dispatch:
+async function fetchEspnNbaStats() {
+  const map = {};
+  try {
+    const data = await fetchJsonWithFallback('https://site.api.espn.com/apis/v2/sports/basketball/nba/standings');
+    const l = LEAGUES.NBA;
 
-permissions:
-  contents: write
+    const parseEntries = (entries = []) => {
+      for (const ent of entries) {
+        const name = ent.team?.displayName || ent.team?.name;
+        if (!name) continue;
+        const stats = ent.stats || [];
+        const getStat = (n) => {
+          const f = stats.find(x => x.name === n);
+          return f ? Number(f.value) : null;
+        };
+        const ppg = getStat('avgPointsFor') ?? getStat('pointsFor');
+        const oppg = getStat('avgPointsAgainst') ?? getStat('pointsAgainst');
+        const gp = getStat('gamesPlayed') || 1;
+        if (ppg != null && oppg != null) {
+          const pFor = ppg > 150 ? ppg / gp : ppg;
+          const pAg = oppg > 150 ? oppg / gp : oppg;
+          const scale = 100 / l.avgPace;
+          const obj = {
+            ortg: Number((pFor * scale).toFixed(1)),
+            drtg: Number((pAg * scale).toFixed(1)),
+            pace: l.avgPace
+          };
+          map[normName(name)] = obj;
+          if (ent.team?.shortDisplayName) map[normName(ent.team.shortDisplayName)] = obj;
+        }
+      }
+    };
 
-jobs:
-  patch:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Apply patch
-        run: python patch.py index.html
-      - name: Commit result
-        run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git add basketbol-botu-v2.html
-          git commit -m "Apply patch.py" || exit 0
-          git push
+    for (const grp of (data.children || [])) {
+      if (grp.standings?.entries) parseEntries(grp.standings.entries);
+      for (const sub of (grp.children || [])) {
+        if (sub.standings?.entries) parseEntries(sub.standings.entries);
+      }
+    }
+  } catch (e) {
+    console.warn('ESPN NBA takım verileri çekilemedi:', e);
+  }
+  return map;
+}
+
+async function fetchLiveEspnScoreboard() {
+  const slugMap = { NBA: "nba", WNBA: "wnba", NCAA_M: "mens-college-basketball", NCAA_W: "womens-college-basketball" };
+  const slug = slugMap[state.activeLeague];
+  if (!slug) {
+    showToast(`${state.activeLeague} için mevcut fikstür kullanılıyor.`);
+    return;
+  }
+  showToast(`${state.activeLeague} canlı fikstür ve takım verileri çekiliyor...`);
+  try {
+    let data = null;
+    let nbaStats = {};
+    try {
+      const results = await Promise.all([
+        fetchJsonWithFallback(`https://site.api.espn.com/apis/site/v2/sports/basketball/${slug}/scoreboard`),
+        state.activeLeague === "NBA" ? fetchEspnNbaStats() : Promise.resolve({})
+      ]);
+      data = results[0];
+      nbaStats = results[1];
+    } catch (e) {
+      // Proxy'ler de engellenirse depondaki ./live.json dosyasına dön
+      const localRes = await fetch(`./live.json?t=${Date.now()}`);
+      if (!localRes.ok) throw new Error("live.json okunamadı");
+      data = await localRes.json();
+    }
+
+    const events = data.events || [];
+    if (events.length === 0) {
+      showToast(`${state.activeLeague} için şu an ek canlı maç yok.`);
+      return;
+    }
+    const l = LEAGUES[state.activeLeague];
+    let matchedCount = 0;
+
+    const parsed = events.slice(0, 12).map((ev, idx) => {
+      const comp = ev.competitions?.[0];
+      const homeC = comp?.competitors?.find(c => c.homeAway === "home");
+      const awayC = comp?.competitors?.find(c => c.homeAway === "away");
+      const hName = homeC?.team?.displayName || "Ev Sahibi";
+      const aName = awayC?.team?.displayName || "Deplasman";
+
+      const hs = nbaStats[normName(hName)];
+      const as = nbaStats[normName(aName)];
+      const hasRealStats = !!(hs && as);
+      if (hasRealStats) matchedCount++;
+
+      const hOrtg = hasRealStats ? hs.ortg : l.avgOrtg;
+      const hDrtg = hasRealStats ? hs.drtg : l.avgOrtg;
+      const aOrtg = hasRealStats ? as.ortg : l.avgOrtg;
+      const aDrtg = hasRealStats ? as.drtg : l.avgOrtg;
+      const hPace = hasRealStats ? hs.pace : l.avgPace;
+      const aPace = hasRealStats ? as.pace : l.avgPace;
+
+      const oddsLine = Number(comp?.odds?.[0]?.overUnder);
+      const lineGuess = (Number.isFinite(oddsLine) && oddsLine > 100)
+        ? oddsLine
+        : Math.round(((hPace + aPace) / 200) * ((hOrtg + aDrtg) / 2 + (aOrtg + hDrtg) / 2)) + 0.5;
+
+      return {
+        id: `live-${ev.id || idx}`,
+        league: state.activeLeague,
+        time: ev.status?.type?.shortDetail || "Güncel Maç",
+        isSynthetic: !hasRealStats,
+        home: { name: hName, seasonPace: hPace, recentPace: hPace, seasonOrtg: hOrtg, recentOrtg: hOrtg, seasonDrtg: hDrtg, recentDrtg: hDrtg, efg: 0.53, oppEfg: 0.52, tov: 0.135, oppTov: 0.138, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.24, rest: 2, g4: 2, tz: 0, alt: 0, injuries: [] },
+        away: { name: aName, seasonPace: aPace, recentPace: aPace, seasonOrtg: aOrtg, recentOrtg: aOrtg, seasonDrtg: aDrtg, recentDrtg: aDrtg, efg: 0.52, oppEfg: 0.53, tov: 0.140, oppTov: 0.136, orb: 0.24, drb: 0.75, ftr: 0.24, oppFtr: 0.25, rest: 1, g4: 2, tz: 0, alt: 0, injuries: [] },
+        markets: [
+          { type: "FULL_TOTAL", line: lineGuess, over: 1.90, under: 1.90 },
+          { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90 }
+        ]
+      };
+    });
+
+    state.matches = [...parsed, ...state.matches.filter(m => m.league !== state.activeLeague)];
+    renderMatchList();
+    showToast(`${parsed.length} ${state.activeLeague} maçı güncellendi${state.activeLeague === 'NBA' ? ` (${matchedCount} takım verisi eşleşti)` : ''}.`);
+  } catch (err) {
+    showToast(`Bağlantı hatası (${err.message}); mevcut fikstür aktif.`);
+  }
+}
