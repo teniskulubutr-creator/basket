@@ -12,9 +12,12 @@ def R(a, b, c=1):
 
 def span(a, b, new):
     global s
-    i = s.index(a)
-    j = s.index(b, i)
-    s = s[:i] + new + s[j:]
+    if a in s and b in s:
+        i = s.index(a)
+        j = s.index(b, i)
+        s = s[:i] + new + s[j:]
+    else:
+        print(f"Atlandı (bulunamadı): {a[:40]}")
 
 R(', maximum-scale=1.0, user-scalable=no', '')
 R('lucide@latest', 'lucide@0.469.0')
