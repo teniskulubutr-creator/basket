@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25T01:40:06.006Z",
-  "count": 18,
+  "updatedAt": "2026-12-25T03:36:51.220Z",
+  "count": 23,
   "matches": [
     {
       "id": "auto-0cda7990f86a6e800ba4b37f779cd4a7",
@@ -15,7 +15,11 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "isSynthetic": true
+      "homeOrtg": 115,
+      "homeDrtg": 111.5,
+      "awayOrtg": 116.2,
+      "awayDrtg": 110.2,
+      "isSynthetic": false
     },
     {
       "id": "auto-8ff0ddaa3bc2eb1acfb6044f4c568595",
@@ -30,7 +34,11 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "isSynthetic": true
+      "homeOrtg": 113.5,
+      "homeDrtg": 109.2,
+      "awayOrtg": 115,
+      "awayDrtg": 115.5,
+      "isSynthetic": false
     },
     {
       "id": "auto-b300497fe14bab13c503f9fd2dab7dc0",
@@ -45,7 +53,11 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "isSynthetic": true
+      "homeOrtg": 114,
+      "homeDrtg": 114.8,
+      "awayOrtg": 114,
+      "awayDrtg": 107.5,
+      "isSynthetic": false
     },
     {
       "id": "auto-884cced3f061e6b9d7e04417b0efb68a",
@@ -60,7 +72,11 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "isSynthetic": true
+      "homeOrtg": 114.2,
+      "homeDrtg": 113.5,
+      "awayOrtg": 112.5,
+      "awayDrtg": 112.8,
+      "isSynthetic": false
     },
     {
       "id": "auto-01a3f57de809ab06bcc617d4ad581ec6",
@@ -75,7 +91,110 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
+      "homeOrtg": 117,
+      "homeDrtg": 110.5,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
+    },
+    {
+      "id": "auto-203d275cfb5d9df0f71128509ef9bef8",
+      "league": "Basketball Euroleague",
+      "homeTeam": "Anadolu Efes",
+      "awayTeam": "FC Barcelona Bàsquet",
+      "commenceTime": "2026-12-30T17:30:00Z",
+      "ml1": 1.6,
+      "ml2": 2.43,
+      "spreadLine": -3.5,
+      "spreadOdds1": 1.88,
+      "spreadOdds2": 1.86,
+      "totalLine": 172.5,
+      "overOdds": 1.89,
+      "underOdds": 1.85,
+      "homeOrtg": 114.5,
+      "homeDrtg": 112.5,
+      "awayOrtg": 115.5,
+      "awayDrtg": 111,
+      "isSynthetic": false
+    },
+    {
+      "id": "auto-4e95ffcf3172f1913a2f19055a53c1a3",
+      "league": "Basketball Euroleague",
+      "homeTeam": "ASVEL Lyon Villeurbanne",
+      "awayTeam": "Olympiacos",
+      "commenceTime": "2026-12-30T19:00:00Z",
+      "ml1": 5.33,
+      "ml2": 1.18,
+      "spreadLine": 11.5,
+      "spreadOdds1": 1.85,
+      "spreadOdds2": 1.89,
+      "totalLine": 172.5,
+      "overOdds": 1.88,
+      "underOdds": 1.86,
+      "homeOrtg": 110.2,
+      "homeDrtg": 115.5,
+      "awayOrtg": 114.8,
+      "awayDrtg": 109.8,
+      "isSynthetic": false
+    },
+    {
+      "id": "auto-1ed684c85a453acdae58f39ac0351b4d",
+      "league": "Basketball Euroleague",
+      "homeTeam": "FC Bayern München",
+      "awayTeam": "Beşiktaş J.K.",
+      "commenceTime": "2026-12-30T19:00:00Z",
+      "ml1": 1.33,
+      "ml2": 2.55,
+      "spreadOdds1": 1.88,
+      "spreadOdds2": 1.88,
+      "totalLine": 0,
+      "overOdds": 1.88,
+      "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
+      "isSynthetic": true
+    },
+    {
+      "id": "auto-ae9418c003f2ef25fca0475d187d4086",
+      "league": "Basketball Euroleague",
+      "homeTeam": "Virtus Segafredo Bologna",
+      "awayTeam": "Pallacanestro Olimpia Milano",
+      "commenceTime": "2026-12-30T19:30:00Z",
+      "ml1": 1.85,
+      "ml2": 2.02,
+      "spreadLine": -2.5,
+      "spreadOdds1": 2.06,
+      "spreadOdds2": 1.69,
+      "totalLine": 172.5,
+      "overOdds": 1.88,
+      "underOdds": 1.86,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": 112.8,
+      "awayDrtg": 112,
+      "isSynthetic": true
+    },
+    {
+      "id": "auto-1a7f36b268c716b94643afcf7c046ce9",
+      "league": "Basketball Euroleague",
+      "homeTeam": "Paris Basketball",
+      "awayTeam": "KK Crvena zvezda",
+      "commenceTime": "2026-12-30T19:45:00Z",
+      "ml1": 1.85,
+      "ml2": 2.02,
+      "spreadLine": -2.5,
+      "spreadOdds1": 2.04,
+      "spreadOdds2": 1.7,
+      "totalLine": 175.5,
+      "overOdds": 1.86,
+      "underOdds": 1.88,
+      "homeOrtg": 114,
+      "homeDrtg": 113.2,
+      "awayOrtg": 113.5,
+      "awayDrtg": 112.2,
+      "isSynthetic": false
     },
     {
       "id": "auto-a6555e8b7252dfb32f1817fc8c59ad83",
@@ -91,6 +210,10 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -107,6 +230,10 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -123,6 +250,10 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -131,14 +262,18 @@
       "homeTeam": "Minnesota Timberwolves",
       "awayTeam": "Oklahoma City Thunder",
       "commenceTime": "2026-12-26T01:00:00Z",
-      "ml1": 1.5,
-      "ml2": 2.7,
-      "spreadLine": -5.5,
-      "spreadOdds1": 1.91,
-      "spreadOdds2": 1.88,
+      "ml1": 1.56,
+      "ml2": 2.55,
+      "spreadLine": -4.5,
+      "spreadOdds1": 1.89,
+      "spreadOdds2": 1.91,
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -155,6 +290,10 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -170,7 +309,11 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "isSynthetic": true
+      "homeOrtg": 115.5,
+      "homeDrtg": 105.9,
+      "awayOrtg": 117.7,
+      "awayDrtg": 122.7,
+      "isSynthetic": false
     },
     {
       "id": "auto-ea4a1b2959185964e3bf3dfac2c09a8b",
@@ -185,6 +328,10 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
+      "homeOrtg": 112.7,
+      "homeDrtg": 110,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -200,7 +347,11 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "isSynthetic": true
+      "homeOrtg": 113.9,
+      "homeDrtg": 120.5,
+      "awayOrtg": 113.8,
+      "awayDrtg": 117.4,
+      "isSynthetic": false
     },
     {
       "id": "auto-a510424cdc0771e98b35466d95527fb2",
@@ -216,6 +367,10 @@
       "totalLine": 139.5,
       "overOdds": 1.76,
       "underOdds": 1.82,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -232,6 +387,10 @@
       "totalLine": 160.5,
       "overOdds": 1.85,
       "underOdds": 1.85,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -248,6 +407,10 @@
       "totalLine": 156.5,
       "overOdds": 1.82,
       "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -264,6 +427,10 @@
       "totalLine": 148.5,
       "overOdds": 1.82,
       "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     },
     {
@@ -279,6 +446,10 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
+      "homeOrtg": null,
+      "homeDrtg": null,
+      "awayOrtg": null,
+      "awayDrtg": null,
       "isSynthetic": true
     }
   ]
