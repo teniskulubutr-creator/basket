@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-25T12:28:12.811Z",
+  "updatedAt": "2026-12-25T18:27:48.292Z",
   "events": [
     {
       "id": "401909097",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/25 - 12:00 PM EST",
+      "state": "in",
+      "detail": "Halftime",
       "homeTeam": "New York Knicks",
       "awayTeam": "San Antonio Spurs",
       "homeOrtg": 110.1,
       "homeDrtg": 108.1,
       "awayOrtg": 116.5,
       "awayDrtg": 106.5,
-      "scoreH": 0,
-      "scoreA": 0,
-      "period": 1,
+      "scoreH": 42,
+      "scoreA": 54,
+      "period": 2,
       "remMin": 12,
-      "totalLine": 213.5
+      "totalLine": 224.5
     },
     {
       "id": "401909098",
@@ -84,7 +84,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 234.5
+      "totalLine": 235.5
     }
   ]
 }
