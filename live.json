@@ -1,12 +1,17 @@
 {
-  "updatedAt": "2026-12-25T00:28:23.528Z",
+  "updatedAt": "2026-12-25T01:40:05.563Z",
   "events": [
     {
       "id": "401909097",
+      "league": "NBA",
       "state": "pre",
       "detail": "12/25 - 12:00 PM EST",
       "homeTeam": "New York Knicks",
       "awayTeam": "San Antonio Spurs",
+      "homeOrtg": 110.1,
+      "homeDrtg": 108.1,
+      "awayOrtg": 116.5,
+      "awayDrtg": 106.5,
       "scoreH": 0,
       "scoreA": 0,
       "period": 1,
@@ -15,10 +20,15 @@
     },
     {
       "id": "401909098",
+      "league": "NBA",
       "state": "pre",
       "detail": "12/25 - 2:30 PM EST",
       "homeTeam": "Boston Celtics",
       "awayTeam": "Miami Heat",
+      "homeOrtg": 114.5,
+      "homeDrtg": 105.3,
+      "awayOrtg": 119.5,
+      "awayDrtg": 117.7,
       "scoreH": 0,
       "scoreA": 0,
       "period": 1,
@@ -27,22 +37,32 @@
     },
     {
       "id": "401909099",
+      "league": "NBA",
       "state": "pre",
       "detail": "12/25 - 5:00 PM EST",
       "homeTeam": "Los Angeles Lakers",
       "awayTeam": "Philadelphia 76ers",
+      "homeOrtg": 118.1,
+      "homeDrtg": 113.3,
+      "awayOrtg": 111.2,
+      "awayDrtg": 113.3,
       "scoreH": 0,
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 223.5
+      "totalLine": 220.5
     },
     {
       "id": "401909100",
+      "league": "NBA",
       "state": "pre",
       "detail": "12/25 - 8:00 PM EST",
       "homeTeam": "Minnesota Timberwolves",
       "awayTeam": "Oklahoma City Thunder",
+      "homeOrtg": 116.5,
+      "homeDrtg": 109.3,
+      "awayOrtg": 114.1,
+      "awayDrtg": 111.7,
       "scoreH": 0,
       "scoreA": 0,
       "period": 1,
@@ -51,15 +71,20 @@
     },
     {
       "id": "401909101",
+      "league": "NBA",
       "state": "pre",
       "detail": "12/25 - 10:30 PM EST",
       "homeTeam": "Golden State Warriors",
       "awayTeam": "Denver Nuggets",
+      "homeOrtg": 114.1,
+      "homeDrtg": 114.7,
+      "awayOrtg": 117,
+      "awayDrtg": 115.8,
       "scoreH": 0,
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 236.5
+      "totalLine": 234.5
     }
   ]
 }
