@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T20:34:50.666Z",
+  "updatedAt": "2026-12-25T20:50:03.922Z",
   "events": [
     {
       "id": "401909097",
@@ -22,17 +22,17 @@
       "id": "401909098",
       "league": "NBA",
       "state": "in",
-      "detail": "4:41 - 2nd",
+      "detail": "Halftime",
       "homeTeam": "Boston Celtics",
       "awayTeam": "Miami Heat",
       "homeOrtg": 114.5,
       "homeDrtg": 105.3,
       "awayOrtg": 119.5,
       "awayDrtg": 117.7,
-      "scoreH": 49,
-      "scoreA": 37,
+      "scoreH": 60,
+      "scoreA": 41,
       "period": 2,
-      "remMin": 4.7,
+      "remMin": 12,
       "totalLine": 224.5
     },
     {
@@ -50,7 +50,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 219.5
+      "totalLine": 218.5
     },
     {
       "id": "401909100",
