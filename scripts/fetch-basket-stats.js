@@ -4,10 +4,62 @@ const fs = require('fs');
 const API_KEY = process.env.ODDS_API_KEY || '';
 const OUT_FILE = 'stats.json';
 const LIVE_FILE = 'live.json';
+const NBA_AVG_PACE = 99.2;
+
+const normName = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+async function fetchEspnNbaStandings() {
+  const map = {};
+  try {
+    const res = await fetch(`https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?_=${Date.now()}`);
+    if (!res.ok) throw new Error(`Standings HTTP ${res.status}`);
+    const data = await res.json();
+
+    const parseEntries = (entries = []) => {
+      for (const ent of entries) {
+        const name = ent.team?.displayName || ent.team?.name;
+        if (!name) continue;
+        const stats = ent.stats || [];
+        const getStat = (n) => {
+          const f = stats.find(x => x.name === n);
+          return f ? Number(f.value) : null;
+        };
+        const ppg = getStat('avgPointsFor') ?? getStat('pointsFor');
+        const oppg = getStat('avgPointsAgainst') ?? getStat('pointsAgainst');
+        const gp = getStat('gamesPlayed') || 1;
+        if (ppg != null && oppg != null) {
+          const pFor = ppg > 150 ? ppg / gp : ppg;
+          const pAg = oppg > 150 ? oppg / gp : oppg;
+          const scale = 100 / NBA_AVG_PACE;
+          const obj = {
+            ortg: Number((pFor * scale).toFixed(1)),
+            drtg: Number((pAg * scale).toFixed(1))
+          };
+          map[normName(name)] = obj;
+          if (ent.team?.shortDisplayName) map[normName(ent.team.shortDisplayName)] = obj;
+        }
+      }
+    };
+
+    for (const grp of (data.children || [])) {
+      if (grp.standings?.entries) parseEntries(grp.standings.entries);
+      for (const sub of (grp.children || [])) {
+        if (sub.standings?.entries) parseEntries(sub.standings.entries);
+      }
+    }
+    console.log(`ESPN Standings: ${Object.keys(map).length} takim anahtari yuklendi.`);
+  } catch (err) {
+    console.error('ESPN Standings hatasi:', err.message);
+  }
+  return map;
+}
 
 async function fetchEspnLive() {
   try {
-    const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?_=${Date.now()}`);
+    const [res, standingsMap] = await Promise.all([
+      fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?_=${Date.now()}`),
+      fetchEspnNbaStandings()
+    ]);
     if (!res.ok) throw new Error(`ESPN HTTP ${res.status}`);
     const data = await res.json();
     const events = (data.events || []).map(ev => {
@@ -23,12 +75,22 @@ async function fetchEspnLive() {
         const [mm, ss] = clockStr.split(':').map(Number);
         remMin = Number(((mm || 0) + (ss || 0) / 60).toFixed(1));
       }
+      const homeTeam = home.team?.displayName || 'Ev Sahibi';
+      const awayTeam = away.team?.displayName || 'Deplasman';
+      const hs = standingsMap[normName(homeTeam)];
+      const as = standingsMap[normName(awayTeam)];
+
       return {
         id: ev.id,
+        league: 'NBA',
         state: st.type?.state || 'pre',
         detail: st.type?.shortDetail || '',
-        homeTeam: home.team?.displayName || 'Ev Sahibi',
-        awayTeam: away.team?.displayName || 'Deplasman',
+        homeTeam,
+        awayTeam,
+        homeOrtg: hs?.ortg ?? null,
+        homeDrtg: hs?.drtg ?? null,
+        awayOrtg: as?.ortg ?? null,
+        awayDrtg: as?.drtg ?? null,
         scoreH: Number(home.score || 0),
         scoreA: Number(away.score || 0),
         period: Math.min(4, Math.max(1, period)),
