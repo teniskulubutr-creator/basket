@@ -475,6 +475,14 @@ const LEAGUES = {
     periodWeights: [0.250, 0.251, 0.249, 0.250],
     baseStd: 15.0, otBaseProb: 0.055, avgOtPts: 19.0,
     b2bOrtg: -1.8, b2bDrtg: 1.2, injurySens: 1.25
+  },
+  CBA: {
+    code: "CBA", name: "Chinese Basketball Association (Çin)",
+    periodType: "quarter", numPeriods: 4, periodMinutes: 12,
+    avgPace: 92.5, avgOrtg: 109.5, hca: 3.1,
+    periodWeights: [0.252, 0.250, 0.249, 0.249],
+    baseStd: 16.5, otBaseProb: 0.052, avgOtPts: 20.0,
+    b2bOrtg: -1.9, b2bDrtg: 1.2, injurySens: 1.20
   }
 };
 
@@ -803,7 +811,8 @@ function renderLeaguePills() {
     ACB: "İspanya ACB",
     NCAA_M: "NCAA Erkek",
     NCAA_W: "NCAA Kadın",
-    NBL: "Avustralya NBL"
+    NBL: "Avustralya NBL",
+    CBA: "Çin CBA"
   };
   container.innerHTML = Object.keys(LEAGUES).map(code => {
     const active = state.activeLeague === code;
