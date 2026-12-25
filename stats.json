@@ -1,6 +1,1542 @@
 {
-  "updatedAt": "2026-12-25T18:27:48.559Z",
-  "count": 22,
+  "updatedAt": "2026-12-25T20:34:51.323Z",
+  "count": 21,
+  "matchedCount": 13,
+  "teams": {
+    "sydneykings": {
+      "name": "sydneykings",
+      "ortg": 115.5,
+      "drtg": 105.9,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "melbourneunited": {
+      "name": "melbourneunited",
+      "ortg": 121,
+      "drtg": 112.7,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "tasmaniajackjumpers": {
+      "name": "Tasmania JackJumpers",
+      "league": "NBL",
+      "ortg": 112.7,
+      "drtg": 110,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "cairnstaipans": {
+      "name": "Cairns Taipans",
+      "league": "NBL",
+      "ortg": 113.8,
+      "drtg": 117.4,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "perthwildcats": {
+      "name": "perthwildcats",
+      "ortg": 117,
+      "drtg": 118.5,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "adelaide36ers": {
+      "name": "adelaide36ers",
+      "ortg": 110.5,
+      "drtg": 111.2,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "illawarrahawks": {
+      "name": "illawarrahawks",
+      "ortg": 117.7,
+      "drtg": 122.7,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "brisbanebullets": {
+      "name": "Brisbane Bullets",
+      "league": "NBL",
+      "ortg": 113.9,
+      "drtg": 120.5,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "newzealandbreakers": {
+      "name": "newzealandbreakers",
+      "ortg": 110.1,
+      "drtg": 111.4,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "southeastmelbournephoenix": {
+      "name": "southeastmelbournephoenix",
+      "ortg": 115.1,
+      "drtg": 116.7,
+      "pace": 82.9,
+      "source": "static"
+    },
+    "fenerbahce": {
+      "name": "fenerbahce",
+      "ortg": 115,
+      "drtg": 111.5,
+      "pace": 71.2,
+      "source": "static"
+    },
+    "anadoluefes": {
+      "name": "Anadolu Efes",
+      "league": "Basketball Euroleague",
+      "ortg": 114.5,
+      "drtg": 112.5,
+      "pace": 71.5,
+      "source": "static"
+    },
+    "realmadrid": {
+      "name": "Real Madrid",
+      "league": "Basketball Euroleague",
+      "ortg": 117,
+      "drtg": 110.5,
+      "pace": 72,
+      "source": "static"
+    },
+    "fcbarcelona": {
+      "name": "fcbarcelona",
+      "ortg": 115.5,
+      "drtg": 111,
+      "pace": 71.2,
+      "source": "static"
+    },
+    "olympiacos": {
+      "name": "Olympiacos",
+      "league": "Basketball Euroleague",
+      "ortg": 114.8,
+      "drtg": 109.8,
+      "pace": 70.5,
+      "source": "static"
+    },
+    "panathinaikos": {
+      "name": "Panathinaikos",
+      "league": "Basketball Euroleague",
+      "ortg": 116.2,
+      "drtg": 110.2,
+      "pace": 71.8,
+      "source": "static"
+    },
+    "monaco": {
+      "name": "monaco",
+      "ortg": 115.2,
+      "drtg": 112,
+      "pace": 72.2,
+      "source": "static"
+    },
+    "olimpiamilano": {
+      "name": "olimpiamilano",
+      "ortg": 112.8,
+      "drtg": 112,
+      "pace": 70,
+      "source": "static"
+    },
+    "baskonia": {
+      "name": "baskonia",
+      "ortg": 114,
+      "drtg": 114.8,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "maccabitelaviv": {
+      "name": "Maccabi Tel Aviv",
+      "league": "Basketball Euroleague",
+      "ortg": 115,
+      "drtg": 115.5,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "zalgiriskaunas": {
+      "name": "zalgiriskaunas",
+      "ortg": 112.5,
+      "drtg": 112.8,
+      "pace": 70.2,
+      "source": "static"
+    },
+    "partizan": {
+      "name": "partizan",
+      "ortg": 114.2,
+      "drtg": 113.5,
+      "pace": 71.4,
+      "source": "static"
+    },
+    "crvenazvezda": {
+      "name": "KK Crvena zvezda",
+      "league": "Basketball Euroleague",
+      "ortg": 113.5,
+      "drtg": 112.2,
+      "pace": 71,
+      "source": "static"
+    },
+    "bayernmunich": {
+      "name": "bayernmunich",
+      "ortg": 112.8,
+      "drtg": 113,
+      "pace": 70.8,
+      "source": "static"
+    },
+    "virtusbologna": {
+      "name": "virtusbologna",
+      "ortg": 112,
+      "drtg": 112.5,
+      "pace": 70.5,
+      "source": "static"
+    },
+    "asvel": {
+      "name": "asvel",
+      "ortg": 110.2,
+      "drtg": 115.5,
+      "pace": 71,
+      "source": "static"
+    },
+    "parisbasketball": {
+      "name": "parisbasketball",
+      "ortg": 114,
+      "drtg": 113.2,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "albaberlin": {
+      "name": "albaberlin",
+      "ortg": 109.5,
+      "drtg": 116.5,
+      "pace": 72,
+      "source": "static"
+    },
+    "besiktas": {
+      "name": "besiktas",
+      "ortg": 111.5,
+      "drtg": 109,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "bahcesehir": {
+      "name": "bahcesehir",
+      "ortg": 112,
+      "drtg": 108.5,
+      "pace": 72,
+      "source": "static"
+    },
+    "turktelekom": {
+      "name": "turktelekom",
+      "ortg": 110.5,
+      "drtg": 110,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "valencia": {
+      "name": "Valencia Basket",
+      "league": "Basketball Euroleague",
+      "ortg": 114,
+      "drtg": 107.5,
+      "pace": 73.2,
+      "source": "static"
+    },
+    "grancanaria": {
+      "name": "grancanaria",
+      "ortg": 112.5,
+      "drtg": 108.8,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "hapoeltelaviv": {
+      "name": "Hapoel Tel Aviv",
+      "league": "Basketball Euroleague",
+      "ortg": 113.5,
+      "drtg": 109.2,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "hapoeljerusalem": {
+      "name": "hapoeljerusalem",
+      "ortg": 111.8,
+      "drtg": 109.5,
+      "pace": 72.2,
+      "source": "static"
+    },
+    "joventutbadalona": {
+      "name": "joventutbadalona",
+      "ortg": 110.8,
+      "drtg": 110.2,
+      "pace": 72.6,
+      "source": "static"
+    },
+    "cedevitaolimpija": {
+      "name": "cedevitaolimpija",
+      "ortg": 110.2,
+      "drtg": 111,
+      "pace": 73,
+      "source": "static"
+    },
+    "buducnost": {
+      "name": "buducnost",
+      "ortg": 111,
+      "drtg": 109.8,
+      "pace": 72.4,
+      "source": "static"
+    },
+    "ulm": {
+      "name": "ulm",
+      "ortg": 112.2,
+      "drtg": 110.5,
+      "pace": 74,
+      "source": "static"
+    },
+    "bourg": {
+      "name": "bourg",
+      "ortg": 111.5,
+      "drtg": 109.2,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "fenerbahcebeko": {
+      "name": "fenerbahcebeko",
+      "ortg": 116,
+      "drtg": 107.5,
+      "pace": 73.2,
+      "source": "static"
+    },
+    "galatasaray": {
+      "name": "galatasaray",
+      "ortg": 112,
+      "drtg": 110.5,
+      "pace": 73.8,
+      "source": "static"
+    },
+    "karsiyaka": {
+      "name": "karsiyaka",
+      "ortg": 113,
+      "drtg": 110,
+      "pace": 74,
+      "source": "static"
+    },
+    "tofas": {
+      "name": "tofas",
+      "ortg": 112.5,
+      "drtg": 111.2,
+      "pace": 74.2,
+      "source": "static"
+    },
+    "darussafaka": {
+      "name": "darussafaka",
+      "ortg": 109.8,
+      "drtg": 112,
+      "pace": 73,
+      "source": "static"
+    },
+    "bursaspor": {
+      "name": "bursaspor",
+      "ortg": 110.5,
+      "drtg": 111.8,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "petkimspor": {
+      "name": "petkimspor",
+      "ortg": 111,
+      "drtg": 110.5,
+      "pace": 73.2,
+      "source": "static"
+    },
+    "manisa": {
+      "name": "manisa",
+      "ortg": 110.2,
+      "drtg": 112.5,
+      "pace": 73.8,
+      "source": "static"
+    },
+    "mersin": {
+      "name": "mersin",
+      "ortg": 109.5,
+      "drtg": 111.5,
+      "pace": 73,
+      "source": "static"
+    },
+    "merkezefendi": {
+      "name": "merkezefendi",
+      "ortg": 108.8,
+      "drtg": 113,
+      "pace": 74,
+      "source": "static"
+    },
+    "buyukcekmece": {
+      "name": "buyukcekmece",
+      "ortg": 109.2,
+      "drtg": 112.8,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "yalovaspor": {
+      "name": "yalovaspor",
+      "ortg": 108,
+      "drtg": 114,
+      "pace": 73,
+      "source": "static"
+    },
+    "unicaja": {
+      "name": "unicaja",
+      "ortg": 116,
+      "drtg": 109,
+      "pace": 74.8,
+      "source": "static"
+    },
+    "tenerife": {
+      "name": "tenerife",
+      "ortg": 115.5,
+      "drtg": 110.5,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "ucammurcia": {
+      "name": "ucammurcia",
+      "ortg": 112.5,
+      "drtg": 109.8,
+      "pace": 73.8,
+      "source": "static"
+    },
+    "manresa": {
+      "name": "manresa",
+      "ortg": 112,
+      "drtg": 111.5,
+      "pace": 75.5,
+      "source": "static"
+    },
+    "zaragoza": {
+      "name": "zaragoza",
+      "ortg": 111.8,
+      "drtg": 113,
+      "pace": 74.5,
+      "source": "static"
+    },
+    "bilbao": {
+      "name": "bilbao",
+      "ortg": 110.5,
+      "drtg": 112.2,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "breogan": {
+      "name": "breogan",
+      "ortg": 109,
+      "drtg": 113.5,
+      "pace": 73.2,
+      "source": "static"
+    },
+    "girona": {
+      "name": "girona",
+      "ortg": 109.5,
+      "drtg": 114,
+      "pace": 74,
+      "source": "static"
+    },
+    "granada": {
+      "name": "granada",
+      "ortg": 108.8,
+      "drtg": 114.5,
+      "pace": 73.8,
+      "source": "static"
+    },
+    "leymacoruna": {
+      "name": "leymacoruna",
+      "ortg": 108.5,
+      "drtg": 115,
+      "pace": 74.2,
+      "source": "static"
+    },
+    "bayernmunchen": {
+      "name": "bayernmunchen",
+      "ortg": 116,
+      "drtg": 108,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "ratiopharmulm": {
+      "name": "ratiopharmulm",
+      "ortg": 114.5,
+      "drtg": 109.8,
+      "pace": 75,
+      "source": "static"
+    },
+    "telekombasketsbonn": {
+      "name": "telekombasketsbonn",
+      "ortg": 113,
+      "drtg": 111,
+      "pace": 74.8,
+      "source": "static"
+    },
+    "chemnitz": {
+      "name": "chemnitz",
+      "ortg": 112.5,
+      "drtg": 110.5,
+      "pace": 73.8,
+      "source": "static"
+    },
+    "mhpriesen": {
+      "name": "mhpriesen",
+      "ortg": 111.8,
+      "drtg": 111.2,
+      "pace": 74.2,
+      "source": "static"
+    },
+    "ludwigsburg": {
+      "name": "ludwigsburg",
+      "ortg": 111.5,
+      "drtg": 111.5,
+      "pace": 74,
+      "source": "static"
+    },
+    "oldenburg": {
+      "name": "oldenburg",
+      "ortg": 112,
+      "drtg": 112.5,
+      "pace": 74.5,
+      "source": "static"
+    },
+    "vechta": {
+      "name": "vechta",
+      "ortg": 111.2,
+      "drtg": 112,
+      "pace": 74,
+      "source": "static"
+    },
+    "bamberg": {
+      "name": "bamberg",
+      "ortg": 110.5,
+      "drtg": 112.8,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "wurzburg": {
+      "name": "wurzburg",
+      "ortg": 111,
+      "drtg": 111.8,
+      "pace": 73.2,
+      "source": "static"
+    },
+    "braunschweig": {
+      "name": "braunschweig",
+      "ortg": 110.2,
+      "drtg": 112.5,
+      "pace": 74.2,
+      "source": "static"
+    },
+    "rostock": {
+      "name": "rostock",
+      "ortg": 109.8,
+      "drtg": 113,
+      "pace": 74.8,
+      "source": "static"
+    },
+    "heidelberg": {
+      "name": "heidelberg",
+      "ortg": 109.5,
+      "drtg": 113.5,
+      "pace": 74,
+      "source": "static"
+    },
+    "hamburgtowers": {
+      "name": "hamburgtowers",
+      "ortg": 109,
+      "drtg": 114,
+      "pace": 75.2,
+      "source": "static"
+    },
+    "frankfurt": {
+      "name": "frankfurt",
+      "ortg": 108.5,
+      "drtg": 113.2,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "gottingen": {
+      "name": "gottingen",
+      "ortg": 108,
+      "drtg": 115,
+      "pace": 74.5,
+      "source": "static"
+    },
+    "germani": {
+      "name": "germani",
+      "ortg": 114,
+      "drtg": 109,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "brescia": {
+      "name": "brescia",
+      "ortg": 114,
+      "drtg": 109,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "trapani": {
+      "name": "trapani",
+      "ortg": 115,
+      "drtg": 110,
+      "pace": 74,
+      "source": "static"
+    },
+    "trento": {
+      "name": "trento",
+      "ortg": 113.2,
+      "drtg": 109.5,
+      "pace": 73.2,
+      "source": "static"
+    },
+    "reyervenezia": {
+      "name": "reyervenezia",
+      "ortg": 112,
+      "drtg": 110.2,
+      "pace": 72,
+      "source": "static"
+    },
+    "venezia": {
+      "name": "venezia",
+      "ortg": 112,
+      "drtg": 110.2,
+      "pace": 72,
+      "source": "static"
+    },
+    "derthona": {
+      "name": "derthona",
+      "ortg": 111.5,
+      "drtg": 110.5,
+      "pace": 72.2,
+      "source": "static"
+    },
+    "tortona": {
+      "name": "tortona",
+      "ortg": 111.5,
+      "drtg": 110.5,
+      "pace": 72.2,
+      "source": "static"
+    },
+    "reggiana": {
+      "name": "reggiana",
+      "ortg": 111,
+      "drtg": 111,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "trieste": {
+      "name": "trieste",
+      "ortg": 112.5,
+      "drtg": 112,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "sassari": {
+      "name": "sassari",
+      "ortg": 110.5,
+      "drtg": 112.5,
+      "pace": 73,
+      "source": "static"
+    },
+    "treviso": {
+      "name": "treviso",
+      "ortg": 110,
+      "drtg": 113,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "varese": {
+      "name": "varese",
+      "ortg": 111.2,
+      "drtg": 114.5,
+      "pace": 75,
+      "source": "static"
+    },
+    "napoli": {
+      "name": "napoli",
+      "ortg": 109.5,
+      "drtg": 113.8,
+      "pace": 73,
+      "source": "static"
+    },
+    "cremona": {
+      "name": "cremona",
+      "ortg": 108.8,
+      "drtg": 112.8,
+      "pace": 71.8,
+      "source": "static"
+    },
+    "scafati": {
+      "name": "scafati",
+      "ortg": 109,
+      "drtg": 113.5,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "pistoia": {
+      "name": "pistoia",
+      "ortg": 108.5,
+      "drtg": 114,
+      "pace": 72.2,
+      "source": "static"
+    },
+    "cholet": {
+      "name": "cholet",
+      "ortg": 112.8,
+      "drtg": 108.5,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "jlbourg": {
+      "name": "jlbourg",
+      "ortg": 112.5,
+      "drtg": 109,
+      "pace": 73,
+      "source": "static"
+    },
+    "strasbourg": {
+      "name": "strasbourg",
+      "ortg": 110.8,
+      "drtg": 110.5,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "nanterre": {
+      "name": "nanterre",
+      "ortg": 111.5,
+      "drtg": 111.2,
+      "pace": 74,
+      "source": "static"
+    },
+    "dijon": {
+      "name": "dijon",
+      "ortg": 110.5,
+      "drtg": 110.8,
+      "pace": 72.2,
+      "source": "static"
+    },
+    "saintquentin": {
+      "name": "saintquentin",
+      "ortg": 109.8,
+      "drtg": 109.5,
+      "pace": 71.8,
+      "source": "static"
+    },
+    "gravelines": {
+      "name": "gravelines",
+      "ortg": 109,
+      "drtg": 111.5,
+      "pace": 72.5,
+      "source": "static"
+    },
+    "lemans": {
+      "name": "lemans",
+      "ortg": 111.2,
+      "drtg": 111.8,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "nancy": {
+      "name": "nancy",
+      "ortg": 110,
+      "drtg": 112,
+      "pace": 73.2,
+      "source": "static"
+    },
+    "limoges": {
+      "name": "limoges",
+      "ortg": 109.5,
+      "drtg": 112.2,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "chalon": {
+      "name": "chalon",
+      "ortg": 109.2,
+      "drtg": 112.8,
+      "pace": 73,
+      "source": "static"
+    },
+    "leportel": {
+      "name": "leportel",
+      "ortg": 108.5,
+      "drtg": 113,
+      "pace": 72,
+      "source": "static"
+    },
+    "larochelle": {
+      "name": "larochelle",
+      "ortg": 107.5,
+      "drtg": 113.5,
+      "pace": 71.5,
+      "source": "static"
+    },
+    "seoulskknights": {
+      "name": "seoulskknights",
+      "ortg": 112.5,
+      "drtg": 106,
+      "pace": 77,
+      "source": "static"
+    },
+    "skknights": {
+      "name": "skknights",
+      "ortg": 112.5,
+      "drtg": 106,
+      "pace": 77,
+      "source": "static"
+    },
+    "ulsanhyundaimobis": {
+      "name": "ulsanhyundaimobis",
+      "ortg": 111.5,
+      "drtg": 107.5,
+      "pace": 76.8,
+      "source": "static"
+    },
+    "hyundaimobis": {
+      "name": "hyundaimobis",
+      "ortg": 111.5,
+      "drtg": 107.5,
+      "pace": 76.8,
+      "source": "static"
+    },
+    "changwonlgsakers": {
+      "name": "changwonlgsakers",
+      "ortg": 110.8,
+      "drtg": 107.8,
+      "pace": 76,
+      "source": "static"
+    },
+    "lgsakers": {
+      "name": "lgsakers",
+      "ortg": 110.8,
+      "drtg": 107.8,
+      "pace": 76,
+      "source": "static"
+    },
+    "suwonktsonicboom": {
+      "name": "suwonktsonicboom",
+      "ortg": 110,
+      "drtg": 108.5,
+      "pace": 76.2,
+      "source": "static"
+    },
+    "ktsonicboom": {
+      "name": "ktsonicboom",
+      "ortg": 110,
+      "drtg": 108.5,
+      "pace": 76.2,
+      "source": "static"
+    },
+    "busankcc": {
+      "name": "busankcc",
+      "ortg": 110.5,
+      "drtg": 109.5,
+      "pace": 77.2,
+      "source": "static"
+    },
+    "kccegis": {
+      "name": "kccegis",
+      "ortg": 110.5,
+      "drtg": 109.5,
+      "pace": 77.2,
+      "source": "static"
+    },
+    "daegukogas": {
+      "name": "daegukogas",
+      "ortg": 109.8,
+      "drtg": 108.8,
+      "pace": 75.8,
+      "source": "static"
+    },
+    "wonjudbpromy": {
+      "name": "wonjudbpromy",
+      "ortg": 110.2,
+      "drtg": 109,
+      "pace": 76.5,
+      "source": "static"
+    },
+    "dbpromy": {
+      "name": "dbpromy",
+      "ortg": 110.2,
+      "drtg": 109,
+      "pace": 76.5,
+      "source": "static"
+    },
+    "anyangjungkwanjang": {
+      "name": "anyangjungkwanjang",
+      "ortg": 108.5,
+      "drtg": 110.5,
+      "pace": 76,
+      "source": "static"
+    },
+    "goyangsono": {
+      "name": "goyangsono",
+      "ortg": 108,
+      "drtg": 111.2,
+      "pace": 76.8,
+      "source": "static"
+    },
+    "seoulsamsungthunders": {
+      "name": "seoulsamsungthunders",
+      "ortg": 107.2,
+      "drtg": 112,
+      "pace": 76,
+      "source": "static"
+    },
+    "liaoning": {
+      "name": "liaoning",
+      "ortg": 114,
+      "drtg": 105,
+      "pace": 91.5,
+      "source": "static"
+    },
+    "guangdong": {
+      "name": "guangdong",
+      "ortg": 113.5,
+      "drtg": 107.5,
+      "pace": 93,
+      "source": "static"
+    },
+    "zhejiang": {
+      "name": "zhejiang",
+      "ortg": 113,
+      "drtg": 106.8,
+      "pace": 92.5,
+      "source": "static"
+    },
+    "xinjiang": {
+      "name": "xinjiang",
+      "ortg": 112.5,
+      "drtg": 106.2,
+      "pace": 92,
+      "source": "static"
+    },
+    "beijing": {
+      "name": "beijing",
+      "ortg": 110.5,
+      "drtg": 108,
+      "pace": 91,
+      "source": "static"
+    },
+    "shanghai": {
+      "name": "shanghai",
+      "ortg": 111.5,
+      "drtg": 109.5,
+      "pace": 93.5,
+      "source": "static"
+    },
+    "fenerbahcewomen": {
+      "name": "fenerbahcewomen",
+      "ortg": 111,
+      "drtg": 95.5,
+      "pace": 72,
+      "source": "static"
+    },
+    "cbkmesin": {
+      "name": "cbkmesin",
+      "ortg": 105.5,
+      "drtg": 98.5,
+      "pace": 70.5,
+      "source": "static"
+    },
+    "zvvzuskprague": {
+      "name": "zvvzuskprague",
+      "ortg": 106,
+      "drtg": 97.5,
+      "pace": 71,
+      "source": "static"
+    },
+    "bourges": {
+      "name": "bourges",
+      "ortg": 101.5,
+      "drtg": 100.5,
+      "pace": 70,
+      "source": "static"
+    },
+    "berettaschio": {
+      "name": "berettaschio",
+      "ortg": 102.5,
+      "drtg": 99.5,
+      "pace": 70.2,
+      "source": "static"
+    },
+    "milwaukeebucks": {
+      "name": "milwaukeebucks",
+      "ortg": 110.1,
+      "drtg": 120.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "bucks": {
+      "name": "bucks",
+      "ortg": 110.1,
+      "drtg": 120.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "washingtonwizards": {
+      "name": "washingtonwizards",
+      "ortg": 109.8,
+      "drtg": 116,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "wizards": {
+      "name": "wizards",
+      "ortg": 109.8,
+      "drtg": 116,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "brooklynnets": {
+      "name": "brooklynnets",
+      "ortg": 110.7,
+      "drtg": 115.1,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "nets": {
+      "name": "nets",
+      "ortg": 110.7,
+      "drtg": 115.1,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "charlottehornets": {
+      "name": "charlottehornets",
+      "ortg": 105.6,
+      "drtg": 109.5,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "hornets": {
+      "name": "hornets",
+      "ortg": 105.6,
+      "drtg": 109.5,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "torontoraptors": {
+      "name": "torontoraptors",
+      "ortg": 112.2,
+      "drtg": 113.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "raptors": {
+      "name": "raptors",
+      "ortg": 112.2,
+      "drtg": 113.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "chicagobulls": {
+      "name": "chicagobulls",
+      "ortg": 116.8,
+      "drtg": 119.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "bulls": {
+      "name": "bulls",
+      "ortg": 116.8,
+      "drtg": 119.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "indianapacers": {
+      "name": "indianapacers",
+      "ortg": 114.7,
+      "drtg": 113.6,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "pacers": {
+      "name": "pacers",
+      "ortg": 114.7,
+      "drtg": 113.6,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "clevelandcavaliers": {
+      "name": "clevelandcavaliers",
+      "ortg": 116.3,
+      "drtg": 117.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "cavaliers": {
+      "name": "cavaliers",
+      "ortg": 116.3,
+      "drtg": 117.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "newyorkknicks": {
+      "name": "newyorkknicks",
+      "ortg": 109.5,
+      "drtg": 107.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "knicks": {
+      "name": "knicks",
+      "ortg": 109.5,
+      "drtg": 107.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "orlandomagic": {
+      "name": "orlandomagic",
+      "ortg": 110.5,
+      "drtg": 110.1,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "magic": {
+      "name": "magic",
+      "ortg": 110.5,
+      "drtg": 110.1,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "detroitpistons": {
+      "name": "detroitpistons",
+      "ortg": 112.2,
+      "drtg": 109.2,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "pistons": {
+      "name": "pistons",
+      "ortg": 112.2,
+      "drtg": 109.2,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "atlantahawks": {
+      "name": "atlantahawks",
+      "ortg": 115.2,
+      "drtg": 112.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "hawks": {
+      "name": "hawks",
+      "ortg": 115.2,
+      "drtg": 112.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "philadelphia76ers": {
+      "name": "Philadelphia 76ers",
+      "league": "NBA",
+      "ortg": 111.2,
+      "drtg": 113.3,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba"
+    },
+    "76ers": {
+      "name": "76ers",
+      "ortg": 111.2,
+      "drtg": 113.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "miamiheat": {
+      "name": "Miami Heat",
+      "league": "NBA",
+      "ortg": 119.5,
+      "drtg": 117.7,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba"
+    },
+    "heat": {
+      "name": "heat",
+      "ortg": 119.5,
+      "drtg": 117.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "bostonceltics": {
+      "name": "Boston Celtics",
+      "league": "NBA",
+      "ortg": 114.5,
+      "drtg": 105.3,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba"
+    },
+    "celtics": {
+      "name": "celtics",
+      "ortg": 114.5,
+      "drtg": 105.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "sacramentokings": {
+      "name": "sacramentokings",
+      "ortg": 107.7,
+      "drtg": 119.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "kings": {
+      "name": "kings",
+      "ortg": 107.7,
+      "drtg": 119.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "laclippers": {
+      "name": "laclippers",
+      "ortg": 109.2,
+      "drtg": 116.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "clippers": {
+      "name": "clippers",
+      "ortg": 109.2,
+      "drtg": 116.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "neworleanspelicans": {
+      "name": "neworleanspelicans",
+      "ortg": 113.2,
+      "drtg": 119.6,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "pelicans": {
+      "name": "pelicans",
+      "ortg": 113.2,
+      "drtg": 119.6,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "utahjazz": {
+      "name": "utahjazz",
+      "ortg": 112.3,
+      "drtg": 118.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "jazz": {
+      "name": "jazz",
+      "ortg": 112.3,
+      "drtg": 118.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "goldenstatewarriors": {
+      "name": "Golden State Warriors",
+      "league": "NBA",
+      "ortg": 114.1,
+      "drtg": 114.7,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba"
+    },
+    "warriors": {
+      "name": "warriors",
+      "ortg": 114.1,
+      "drtg": 114.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "phoenixsuns": {
+      "name": "phoenixsuns",
+      "ortg": 112.9,
+      "drtg": 114.5,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "suns": {
+      "name": "suns",
+      "ortg": 112.9,
+      "drtg": 114.5,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "oklahomacitythunder": {
+      "name": "Oklahoma City Thunder",
+      "league": "NBA",
+      "ortg": 114.1,
+      "drtg": 111.7,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba"
+    },
+    "thunder": {
+      "name": "thunder",
+      "ortg": 114.1,
+      "drtg": 111.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "denvernuggets": {
+      "name": "Denver Nuggets",
+      "league": "NBA",
+      "ortg": 117,
+      "drtg": 115.8,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba"
+    },
+    "nuggets": {
+      "name": "nuggets",
+      "ortg": 117,
+      "drtg": 115.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "portlandtrailblazers": {
+      "name": "portlandtrailblazers",
+      "ortg": 113.8,
+      "drtg": 111.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "trailblazers": {
+      "name": "trailblazers",
+      "ortg": 113.8,
+      "drtg": 111.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "dallasmavericks": {
+      "name": "dallasmavericks",
+      "ortg": 115.3,
+      "drtg": 112.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "mavericks": {
+      "name": "mavericks",
+      "ortg": 115.3,
+      "drtg": 112.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "memphisgrizzlies": {
+      "name": "memphisgrizzlies",
+      "ortg": 116.4,
+      "drtg": 109.6,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "grizzlies": {
+      "name": "grizzlies",
+      "ortg": 116.4,
+      "drtg": 109.6,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "minnesotatimberwolves": {
+      "name": "Minnesota Timberwolves",
+      "league": "NBA",
+      "ortg": 116.5,
+      "drtg": 109.3,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba"
+    },
+    "timberwolves": {
+      "name": "timberwolves",
+      "ortg": 116.5,
+      "drtg": 109.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "houstonrockets": {
+      "name": "houstonrockets",
+      "ortg": 119.2,
+      "drtg": 109.9,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "rockets": {
+      "name": "rockets",
+      "ortg": 119.2,
+      "drtg": 109.9,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "losangeleslakers": {
+      "name": "Los Angeles Lakers",
+      "league": "NBA",
+      "ortg": 118.1,
+      "drtg": 113.3,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba"
+    },
+    "lakers": {
+      "name": "lakers",
+      "ortg": 118.1,
+      "drtg": 113.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "sanantoniospurs": {
+      "name": "sanantoniospurs",
+      "ortg": 115.8,
+      "drtg": 106.1,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "spurs": {
+      "name": "spurs",
+      "ortg": 115.8,
+      "drtg": 106.1,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "fenerbahcesk": {
+      "name": "Fenerbahce SK",
+      "league": "Basketball Euroleague",
+      "ortg": 115,
+      "drtg": 111.5,
+      "pace": 71.2,
+      "source": "static_fuzzy"
+    },
+    "saskibaskonia": {
+      "name": "Saski Baskonia",
+      "league": "Basketball Euroleague",
+      "ortg": 114,
+      "drtg": 114.8,
+      "pace": 72.8,
+      "source": "static_fuzzy"
+    },
+    "partizannis": {
+      "name": "KK Partizan NIS",
+      "league": "Basketball Euroleague",
+      "ortg": 114.2,
+      "drtg": 113.5,
+      "pace": 71.4,
+      "source": "static_fuzzy"
+    },
+    "zalgiris": {
+      "name": "Žalgiris",
+      "league": "Basketball Euroleague",
+      "ortg": 112.5,
+      "drtg": 112.8,
+      "pace": 70.2,
+      "source": "static_fuzzy"
+    },
+    "fcbarcelonabasquet": {
+      "name": "FC Barcelona Bàsquet",
+      "league": "Basketball Euroleague",
+      "ortg": 115.5,
+      "drtg": 111,
+      "pace": 71.2,
+      "source": "static_fuzzy"
+    },
+    "asvellyonvilleurbanne": {
+      "name": "ASVEL Lyon Villeurbanne",
+      "league": "Basketball Euroleague",
+      "ortg": 110.2,
+      "drtg": 115.5,
+      "pace": 71,
+      "source": "static_fuzzy"
+    },
+    "fcbayernmunchen": {
+      "name": "FC Bayern München",
+      "league": "Basketball Euroleague",
+      "ortg": 116,
+      "drtg": 108,
+      "pace": 72.5,
+      "source": "static_fuzzy"
+    },
+    "besiktasjk": {
+      "name": "Beşiktaş J.K.",
+      "league": "Basketball Euroleague",
+      "ortg": 111.5,
+      "drtg": 109,
+      "pace": 72.5,
+      "source": "static_fuzzy"
+    },
+    "pallacanestroolimpiamilano": {
+      "name": "Pallacanestro Olimpia Milano",
+      "league": "Basketball Euroleague",
+      "ortg": 112.8,
+      "drtg": 112,
+      "pace": 70,
+      "source": "static_fuzzy"
+    },
+    "paris": {
+      "name": "Paris Basketball",
+      "league": "Basketball Euroleague",
+      "ortg": 114,
+      "drtg": 113.2,
+      "pace": 73.5,
+      "source": "static_fuzzy"
+    },
+    "virginiacavaliers": {
+      "name": "Virginia Cavaliers",
+      "league": "NCAAB",
+      "ortg": 116.3,
+      "drtg": 117.8,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba_fuzzy"
+    }
+  },
   "matches": [
     {
       "id": "auto-0cda7990f86a6e800ba4b37f779cd4a7",
@@ -20,6 +1556,7 @@
       "homeDrtg": 111.5,
       "awayOrtg": 116.2,
       "awayDrtg": 110.2,
+      "hasStats": true,
       "isSynthetic": false
     },
     {
@@ -40,6 +1577,7 @@
       "homeDrtg": 109.2,
       "awayOrtg": 115,
       "awayDrtg": 115.5,
+      "hasStats": true,
       "isSynthetic": false
     },
     {
@@ -60,6 +1598,7 @@
       "homeDrtg": 114.8,
       "awayOrtg": 114,
       "awayDrtg": 107.5,
+      "hasStats": true,
       "isSynthetic": false
     },
     {
@@ -80,6 +1619,7 @@
       "homeDrtg": 113.5,
       "awayOrtg": 112.5,
       "awayDrtg": 112.8,
+      "hasStats": true,
       "isSynthetic": false
     },
     {
@@ -88,8 +1628,8 @@
       "homeTeam": "Real Madrid",
       "awayTeam": "Dubai Basketball",
       "commenceTime": "2026-12-29T20:00:00Z",
-      "ml1": 1.42,
-      "ml2": 2.7,
+      "ml1": 1.41,
+      "ml2": 2.75,
       "spreadOdds1": 1.88,
       "spreadOdds2": 1.88,
       "totalLine": 0,
@@ -99,6 +1639,7 @@
       "homeDrtg": 110.5,
       "awayOrtg": null,
       "awayDrtg": null,
+      "hasStats": false,
       "isSynthetic": true
     },
     {
@@ -119,6 +1660,7 @@
       "homeDrtg": 112.5,
       "awayOrtg": 115.5,
       "awayDrtg": 111,
+      "hasStats": true,
       "isSynthetic": false
     },
     {
@@ -139,6 +1681,7 @@
       "homeDrtg": 115.5,
       "awayOrtg": 114.8,
       "awayDrtg": 109.8,
+      "hasStats": true,
       "isSynthetic": false
     },
     {
@@ -154,11 +1697,12 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "homeOrtg": null,
-      "homeDrtg": null,
-      "awayOrtg": null,
-      "awayDrtg": null,
-      "isSynthetic": true
+      "homeOrtg": 116,
+      "homeDrtg": 108,
+      "awayOrtg": 111.5,
+      "awayDrtg": 109,
+      "hasStats": true,
+      "isSynthetic": false
     },
     {
       "id": "auto-ae9418c003f2ef25fca0475d187d4086",
@@ -178,6 +1722,7 @@
       "homeDrtg": null,
       "awayOrtg": 112.8,
       "awayDrtg": 112,
+      "hasStats": false,
       "isSynthetic": true
     },
     {
@@ -198,46 +1743,29 @@
       "homeDrtg": 113.2,
       "awayOrtg": 113.5,
       "awayDrtg": 112.2,
+      "hasStats": true,
       "isSynthetic": false
-    },
-    {
-      "id": "auto-a6555e8b7252dfb32f1817fc8c59ad83",
-      "league": "NBA",
-      "homeTeam": "New York Knicks",
-      "awayTeam": "San Antonio Spurs",
-      "commenceTime": "2026-12-25T17:11:00Z",
-      "ml1": 5.75,
-      "ml2": 1.13,
-      "spreadOdds1": 1.88,
-      "spreadOdds2": 1.88,
-      "totalLine": 0,
-      "overOdds": 1.88,
-      "underOdds": 1.88,
-      "homeOrtg": null,
-      "homeDrtg": null,
-      "awayOrtg": null,
-      "awayDrtg": null,
-      "isSynthetic": true
     },
     {
       "id": "auto-d60e7fc0690e4dff121a086395e24de4",
       "league": "NBA",
       "homeTeam": "Boston Celtics",
       "awayTeam": "Miami Heat",
-      "commenceTime": "2026-12-25T19:30:00Z",
-      "ml1": 1.4,
-      "ml2": 3.2,
-      "spreadLine": -7.5,
-      "spreadOdds1": 1.93,
+      "commenceTime": "2026-12-25T19:49:00Z",
+      "ml1": 1.15,
+      "ml2": 5.4,
+      "spreadLine": -11.5,
+      "spreadOdds1": 1.87,
       "spreadOdds2": 1.85,
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "homeOrtg": null,
-      "homeDrtg": null,
-      "awayOrtg": null,
-      "awayDrtg": null,
-      "isSynthetic": true
+      "homeOrtg": 114.5,
+      "homeDrtg": 105.3,
+      "awayOrtg": 119.5,
+      "awayDrtg": 117.7,
+      "hasStats": true,
+      "isSynthetic": false
     },
     {
       "id": "auto-dfd908bad3a3bfcae9e08bf128273b18",
@@ -253,11 +1781,12 @@
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "homeOrtg": null,
-      "homeDrtg": null,
-      "awayOrtg": null,
-      "awayDrtg": null,
-      "isSynthetic": true
+      "homeOrtg": 118.1,
+      "homeDrtg": 113.3,
+      "awayOrtg": 111.2,
+      "awayDrtg": 113.3,
+      "hasStats": true,
+      "isSynthetic": false
     },
     {
       "id": "auto-2b7218aa25cf98318a40e6f2469a5c5d",
@@ -268,16 +1797,17 @@
       "ml1": 1.56,
       "ml2": 2.55,
       "spreadLine": -4.5,
-      "spreadOdds1": 1.89,
-      "spreadOdds2": 1.91,
+      "spreadOdds1": 1.91,
+      "spreadOdds2": 1.88,
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "homeOrtg": null,
-      "homeDrtg": null,
-      "awayOrtg": null,
-      "awayDrtg": null,
-      "isSynthetic": true
+      "homeOrtg": 116.5,
+      "homeDrtg": 109.3,
+      "awayOrtg": 114.1,
+      "awayDrtg": 111.7,
+      "hasStats": true,
+      "isSynthetic": false
     },
     {
       "id": "auto-85a2379bc49135f2759709e55af0c4c6",
@@ -285,19 +1815,20 @@
       "homeTeam": "Golden State Warriors",
       "awayTeam": "Denver Nuggets",
       "commenceTime": "2026-12-26T03:30:00Z",
-      "ml1": 2.55,
-      "ml2": 1.56,
-      "spreadLine": 4.5,
-      "spreadOdds1": 1.88,
-      "spreadOdds2": 1.93,
+      "ml1": 2.38,
+      "ml2": 1.64,
+      "spreadLine": 3.5,
+      "spreadOdds1": 1.89,
+      "spreadOdds2": 1.91,
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "homeOrtg": null,
-      "homeDrtg": null,
-      "awayOrtg": null,
-      "awayDrtg": null,
-      "isSynthetic": true
+      "homeOrtg": 114.1,
+      "homeDrtg": 114.7,
+      "awayOrtg": 117,
+      "awayDrtg": 115.8,
+      "hasStats": true,
+      "isSynthetic": false
     },
     {
       "id": "auto-ea4a1b2959185964e3bf3dfac2c09a8b",
@@ -305,7 +1836,7 @@
       "homeTeam": "Tasmania JackJumpers",
       "awayTeam": "S.E. Melbourne Phoenix",
       "commenceTime": "2026-12-26T08:36:00Z",
-      "ml1": 1.65,
+      "ml1": 1.69,
       "ml2": 1.83,
       "spreadOdds1": 1.88,
       "spreadOdds2": 1.88,
@@ -316,6 +1847,7 @@
       "homeDrtg": 110,
       "awayOrtg": null,
       "awayDrtg": null,
+      "hasStats": false,
       "isSynthetic": true
     },
     {
@@ -335,6 +1867,7 @@
       "homeDrtg": 120.5,
       "awayOrtg": 113.8,
       "awayDrtg": 117.4,
+      "hasStats": true,
       "isSynthetic": false
     },
     {
@@ -353,8 +1886,9 @@
       "underOdds": 1.82,
       "homeOrtg": null,
       "homeDrtg": null,
-      "awayOrtg": null,
-      "awayDrtg": null,
+      "awayOrtg": 116.3,
+      "awayDrtg": 117.8,
+      "hasStats": false,
       "isSynthetic": true
     },
     {
@@ -375,6 +1909,7 @@
       "homeDrtg": null,
       "awayOrtg": null,
       "awayDrtg": null,
+      "hasStats": false,
       "isSynthetic": true
     },
     {
@@ -395,6 +1930,7 @@
       "homeDrtg": null,
       "awayOrtg": null,
       "awayDrtg": null,
+      "hasStats": false,
       "isSynthetic": true
     },
     {
@@ -415,6 +1951,7 @@
       "homeDrtg": null,
       "awayOrtg": null,
       "awayDrtg": null,
+      "hasStats": false,
       "isSynthetic": true
     },
     {
@@ -434,6 +1971,7 @@
       "homeDrtg": null,
       "awayOrtg": null,
       "awayDrtg": null,
+      "hasStats": false,
       "isSynthetic": true
     }
   ]
