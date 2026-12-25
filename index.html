@@ -824,6 +824,7 @@ function renderLeaguePills() {
   container.querySelectorAll(".league-pill").forEach(btn => {
     btn.addEventListener("click", () => {
       state.activeLeague = btn.dataset.league;
+      document.getElementById("analysisResultPanel").classList.add("hidden");
       renderLeaguePills();
       renderLeagueHeader();
       renderMatchList();
@@ -1058,7 +1059,7 @@ function renderSavedBets() {
   }).join("");
 }
 
-// ==================== 6. ESPN NBA TAKIM VERİLERİ + CANLI FİKSTÜR (CORS & FALLBACK DESTEKLİ) ====================
+// ==================== 6. ESPN NBA + STATS.JSON CANLI FİKSTÜR ====================
 async function fetchJsonWithFallback(url, timeoutMs = 6000) {
   const candidates = [
     url,
@@ -1128,10 +1129,62 @@ async function fetchEspnNbaStats() {
 async function fetchLiveEspnScoreboard() {
   const slugMap = { NBA: "nba", WNBA: "wnba", NCAA_M: "mens-college-basketball", NCAA_W: "womens-college-basketball" };
   const slug = slugMap[state.activeLeague];
+
   if (!slug) {
-    showToast(`${state.activeLeague} için mevcut fikstür kullanılıyor.`);
+    showToast(`${state.activeLeague} için stats.json fikstürü yükleniyor...`);
+    try {
+      const sRes = await fetch(`./stats.json?t=${Date.now()}`);
+      if (!sRes.ok) throw new Error("stats.json okunamadı");
+      const sData = await sRes.json();
+      const l = LEAGUES[state.activeLeague];
+
+      const keyMatch = {
+        EUROLEAGUE: "euroleague",
+        EUROCUP: "eurocup",
+        BSL: "turkey",
+        ACB: "spain",
+        NBL: "nbl",
+        CBA: "china"
+      }[state.activeLeague] || state.activeLeague.toLowerCase();
+
+      const matched = (sData.matches || []).filter(m =>
+        String(m.league || "").toLowerCase().includes(keyMatch)
+      );
+
+      if (matched.length === 0) {
+        showToast(`${state.activeLeague} için stats.json'da güncel maç yok.`);
+        return;
+      }
+
+      const parsed = matched.map((m, idx) => {
+        const lineGuess = Number(m.totalLine) > 100
+          ? Number(m.totalLine)
+          : Math.round((l.avgPace / 100) * (l.avgOrtg * 2)) + 0.5;
+        return {
+          id: m.id || `stat-${idx}`,
+          league: state.activeLeague,
+          time: m.commenceTime
+            ? new Date(m.commenceTime).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ"
+            : "Güncel Maç",
+          isSynthetic: !!m.isSynthetic,
+          home: { name: m.homeTeam, seasonPace: l.avgPace, recentPace: l.avgPace, seasonOrtg: l.avgOrtg, recentOrtg: l.avgOrtg, seasonDrtg: l.avgOrtg, recentDrtg: l.avgOrtg, efg: 0.52, oppEfg: 0.52, tov: 0.14, oppTov: 0.14, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.25, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] },
+          away: { name: m.awayTeam, seasonPace: l.avgPace, recentPace: l.avgPace, seasonOrtg: l.avgOrtg, recentOrtg: l.avgOrtg, seasonDrtg: l.avgOrtg, recentDrtg: l.avgOrtg, efg: 0.52, oppEfg: 0.52, tov: 0.14, oppTov: 0.14, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.25, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] },
+          markets: [
+            { type: "FULL_TOTAL", line: lineGuess, over: Number(m.overOdds || 1.90), under: Number(m.underOdds || 1.90) },
+            { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90 }
+          ]
+        };
+      });
+
+      state.matches = [...parsed, ...state.matches.filter(x => x.league !== state.activeLeague)];
+      renderMatchList();
+      showToast(`${parsed.length} ${state.activeLeague} maçı stats.json'dan güncellendi.`);
+    } catch (err) {
+      showToast(`stats.json hatası (${err.message}); mevcut fikstür aktif.`);
+    }
     return;
   }
+
   showToast(`${state.activeLeague} canlı fikstür ve takım verileri çekiliyor...`);
   try {
     let data = null;
@@ -1168,8 +1221,8 @@ async function fetchLiveEspnScoreboard() {
       const hName = homeC?.team?.displayName || homeC?.team?.name || ev.homeTeam || ev.home || ev.home_team || "Ev Sahibi";
       const aName = awayC?.team?.displayName || awayC?.team?.name || ev.awayTeam || ev.away || ev.away_team || "Deplasman";
 
-      const hs = nbaStats[normName(hName)];
-      const as = nbaStats[normName(aName)];
+      const hs = nbaStats[normName(hName)] || (ev.homeOrtg && ev.homeDrtg ? { ortg: Number(ev.homeOrtg), drtg: Number(ev.homeDrtg), pace: l.avgPace } : null);
+      const as = nbaStats[normName(aName)] || (ev.awayOrtg && ev.awayDrtg ? { ortg: Number(ev.awayOrtg), drtg: Number(ev.awayDrtg), pace: l.avgPace } : null);
       const hasRealStats = !!(hs && as);
       if (hasRealStats) matchedCount++;
 
