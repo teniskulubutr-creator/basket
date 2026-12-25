@@ -1144,6 +1144,9 @@ async function fetchLiveEspnScoreboard() {
       data = results[0];
       nbaStats = results[1];
     } catch (e) {
+      if (state.activeLeague !== "NBA") {
+        throw new Error(`${state.activeLeague} için canlı veri alınamadı`);
+      }
       const localRes = await fetch(`./live.json?t=${Date.now()}`);
       if (!localRes.ok) throw new Error("live.json okunamadı");
       data = await localRes.json();
@@ -1184,7 +1187,7 @@ async function fetchLiveEspnScoreboard() {
 
       return {
         id: `live-${ev.id || idx}`,
-        league: state.activeLeague,
+        league: ev.league || state.activeLeague,
         time: ev.status?.type?.shortDetail || ev.time || ev.status || "Güncel Maç",
         isSynthetic: !hasRealStats,
         home: { name: hName, seasonPace: hPace, recentPace: hPace, seasonOrtg: hOrtg, recentOrtg: hOrtg, seasonDrtg: hDrtg, recentDrtg: hDrtg, efg: 0.53, oppEfg: 0.52, tov: 0.135, oppTov: 0.138, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.24, rest: 2, g4: 2, tz: 0, alt: 0, injuries: [] },
