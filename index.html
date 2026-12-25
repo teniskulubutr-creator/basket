@@ -63,6 +63,27 @@
   <!-- Toast Bildirimi -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white shadow-2xl max-w-[90vw] text-center"></div>
 
+  <!-- CLV Modal -->
+  <div id="clvModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="clvModalTitle" class="text-sm font-extrabold text-white">Kapanış Oranı (CLV)</h3>
+        <button id="btnCloseClvModal" class="text-xs text-slate-400 hover:text-white font-bold">Kapat</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <select id="clvSide" class="bg-slate-800 border border-slate-700 rounded-xl px-2 py-2 text-white">
+          <option value="ml1">Taraf: MS 1</option>
+          <option value="ml2">Taraf: MS 2</option>
+          <option value="over">Taraf: Üst</option>
+          <option value="under">Taraf: Alt</option>
+        </select>
+        <input id="clvOpen" inputmode="decimal" placeholder="Alınan Oran" class="bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-white" />
+        <input id="clvClose" inputmode="decimal" placeholder="Kapanış Oranı" class="bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-white" />
+      </div>
+      <button id="btnSaveClvModal" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">🔒 CLV Kaydet</button>
+    </div>
+  </div>
+
   <!-- Ana İçerik Alanı -->
   <main class="max-w-xl mx-auto px-3.5 pt-4 space-y-4">
 
@@ -296,15 +317,18 @@
       </div>
     </section>
 
-    <!-- SEKME 4: KUPON & KELLY KASA YÖNETİMİ -->
+    <!-- SEKME 4: KUPON, CLV & KELLY KASA YÖNETİMİ -->
     <section id="tab-bankroll" class="hidden space-y-4">
       <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-extrabold text-white">Kasa &amp; Çeyrek Kelly Yönetimi</h2>
+            <h2 class="text-sm font-extrabold text-white">Kasa, CLV &amp; Çeyrek Kelly Yönetimi</h2>
             <p class="text-xs text-slate-400">Bilimsel risk kontrolü (maks. %3 / bahis)</p>
           </div>
           <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
+        </div>
+        <div id="clvSummaryBox" class="rounded-xl bg-slate-800/70 border border-slate-700/70 p-3 text-xs text-slate-300">
+          CLV Kaydı: 0 maç • Ort. CLV: -
         </div>
         <div class="flex items-center gap-2">
           <div class="flex-1"><label class="text-[11px] text-slate-400">Toplam Kasa (TL / Birim)</label><input id="inBankroll" type="number" value="10000" step="500" class="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white" /></div>
@@ -334,7 +358,38 @@
   <script>
 // ==================== YARDIMCILAR ====================
 const loadStore = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
-const normName = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const normName = s => String(s || '').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(bc|kk|bk|sc|club|basketball|basket)\b/g, ' ').replace(/[^a-z0-9]/g, '');
+const BASKET_CLV_KEY = 'courtsci_clv_v1';
+let JSON_BASKET_TEAMS = {};
+let ONLY_MATCHED_STATS = false;
+let ACTIVE_CLV_MATCH_ID = null;
+
+function getBasketClv() { return loadStore(BASKET_CLV_KEY, {}); }
+function findBasketTeam(rawName) {
+  const k = normName(rawName);
+  if (!k) return null;
+  if (JSON_BASKET_TEAMS[k]) return JSON_BASKET_TEAMS[k];
+  for (const [key, val] of Object.entries(JSON_BASKET_TEAMS)) {
+    const nk = normName(key);
+    const nn = normName(val?.name || '');
+    if (nk === k || (nn && nn === k)) return val;
+  }
+  for (const [key, val] of Object.entries(JSON_BASKET_TEAMS)) {
+    const nk = normName(key);
+    const nn = normName(val?.name || '');
+    if ([nk, nn].some(t => t && Math.min(t.length, k.length) >= 5 && (t.includes(k) || k.includes(t)))) return val;
+  }
+  return null;
+}
+function renderClvSummary() {
+  const box = document.getElementById('clvSummaryBox');
+  if (!box) return;
+  const arr = Object.values(getBasketClv());
+  if (!arr.length) { box.textContent = 'CLV Kaydı: 0 maç • Ort. CLV: -'; return; }
+  const avg = arr.reduce((s, x) => s + Number(x.clvPct || 0), 0) / arr.length;
+  const pos = arr.filter(x => Number(x.clvPct || 0) > 0).length;
+  box.innerHTML = `CLV Kaydı: <strong>${arr.length}</strong> maç • Ort. CLV: <strong class="${avg >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${avg >= 0 ? '+' : ''}${avg.toFixed(2)}%</strong> (${pos} pozitif)`;
+}
 
 // ==================== 1. LİG PROFİLLERİ ====================
 const LEAGUES = {
@@ -457,7 +512,7 @@ function switchTab(tabName) {
     btn.classList.toggle("text-slate-400", !active);
     btn.classList.toggle("font-medium", !active);
   });
-  if (tabName === "bankroll") renderSavedBets();
+  if (tabName === "bankroll") { renderClvSummary(); renderSavedBets(); }
   if (tabName === "fatigue") renderInjuryList();
 }
 
@@ -495,14 +550,25 @@ function renderLeagueHeader() {
     `${l.numPeriods}×${l.periodMinutes} dk • Ort. Tempo: ${l.avgPace} • Sakatlık Etkisi: ${l.injurySens}x`;
 }
 
+function isMatchStatsMatched(m) {
+  const hasExplicit = m.hasStats === true || (!m.isSynthetic && m.home?.seasonOrtg && m.away?.seasonOrtg);
+  const hasJson = !!(findBasketTeam(m.home?.name) && findBasketTeam(m.away?.name));
+  return Boolean(hasExplicit || hasJson);
+}
+
 function renderMatchList() {
   const list = document.getElementById("matchList");
-  const filtered = state.matches.filter(m => m.league === state.activeLeague);
+  const clvStore = getBasketClv();
+  const filtered = state.matches.filter(m => {
+    if (m.league !== state.activeLeague) return false;
+    if (ONLY_MATCHED_STATS && !isMatchStatsMatched(m)) return false;
+    return true;
+  });
 
   if (filtered.length === 0) {
     list.innerHTML = `
       <div class="rounded-2xl bg-slate-900/70 border border-dashed border-slate-700 p-6 text-center space-y-2">
-        <p class="text-xs text-slate-400">Bu ligde bugün fikstürde maç yok veya sezon dışı. <strong>"+ Maç Ekle"</strong> ile kendi maçının tahminini alabilirsin.</p>
+        <p class="text-xs text-slate-400">${ONLY_MATCHED_STATS ? 'İstatistik eşleşen maç bulunamadı. Filtreyi kapatabilir veya "+ Maç Ekle" kullanabilirsin.' : 'Bu ligde bugün fikstürde maç yok veya sezon dışı. <strong>"+ Maç Ekle"</strong> ile kendi maçının tahminini alabilirsin.'}</p>
       </div>`;
     return;
   }
@@ -513,13 +579,16 @@ function renderMatchList() {
     const injCount = (m.home.injuries?.length || 0) + (m.away.injuries?.length || 0);
     const hasB2B = m.home.rest === 0 || m.away.rest === 0;
     const hasScore = m.homeScore !== null && m.homeScore !== undefined && m.awayScore !== null && m.awayScore !== undefined;
+    const matched = isMatchStatsMatched(m);
+    const clvObj = clvStore[m.id];
     return `
       <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2.5">
         <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span class="font-semibold text-orange-400">${m.time}</span>
-          <div class="flex gap-1.5">
+          <div class="flex gap-1.5 flex-wrap justify-end">
             ${hasScore ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">CANLI SKOR</span>' : ''}
-            ${m.isSynthetic ? '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">İstatistik Yok</span>' : '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">Veri Var</span>'}
+            ${matched ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">📐 İst. Eşleşti</span>' : '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">İst. Yok</span>'}
+            ${clvObj ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">CLV ${clvObj.clvPct >= 0 ? '+' : ''}${clvObj.clvPct}%</span>` : ''}
             ${injCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 font-semibold">${injCount} Sakatlık</span>` : ''}
             ${hasB2B ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">B2B Yorgunluk</span>' : ''}
           </div>
@@ -541,10 +610,15 @@ function renderMatchList() {
             <div class="text-[10px] text-slate-400 mt-0.5">1Y: <strong class="text-white">${h1M ? h1M.line : '-'}</strong></div>
           </div>
         </div>
-        <button data-match-id="${m.id}" class="btn-analyze-match w-full py-2.5 rounded-xl bg-slate-800 hover:bg-orange-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 border border-slate-700 hover:border-orange-500">
-          <i data-lucide="target" class="w-4 h-4"></i>
-          <span>Maç Sonucu &amp; Üst/Alt Tahmini Al</span>
-        </button>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-match-id="${m.id}" class="btn-analyze-match col-span-2 py-2.5 rounded-xl bg-slate-800 hover:bg-orange-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 border border-slate-700 hover:border-orange-500">
+            <i data-lucide="target" class="w-4 h-4"></i>
+            <span>Tahmin Al</span>
+          </button>
+          <button data-clv-id="${m.id}" class="btn-clv-match py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-emerald-300 font-bold text-xs transition border border-emerald-500/30">
+            🔒 CLV
+          </button>
+        </div>
       </div>`;
   }).join("");
 
@@ -555,6 +629,19 @@ function renderMatchList() {
       if (!m) return;
       const res = predictMatchOutcome(m.league, m.home, m.away, m.markets, !!m.isSynthetic);
       renderAnalysisResult(res);
+    });
+  });
+  list.querySelectorAll(".btn-clv-match").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.clvId;
+      const m = state.matches.find(x => x.id === id);
+      const cur = getBasketClv()[id];
+      ACTIVE_CLV_MATCH_ID = id;
+      document.getElementById("clvModalTitle").textContent = m ? `CLV: ${m.home.name} – ${m.away.name}` : "Kapanış Oranı (CLV)";
+      document.getElementById("clvSide").value = cur?.side || "ml1";
+      document.getElementById("clvOpen").value = cur?.open ?? "";
+      document.getElementById("clvClose").value = cur?.close ?? "";
+      document.getElementById("clvModal").classList.remove("hidden");
     });
   });
 }
@@ -792,21 +879,24 @@ async function fetchLiveEspnScoreboard() {
         const sRes = await fetch(`./stats.json?t=${Date.now()}`);
         if (!sRes.ok) throw new Error("stats.json okunamadı");
         const sData = await sRes.json();
+        JSON_BASKET_TEAMS = sData.teams || {};
         const l = LEAGUES[state.activeLeague];
         const keyMatch = { EUROLEAGUE: "euroleague", EUROCUP: "eurocup", BSL: "turkey", ACB: "spain", BBL: "germany", LBA: "italy", LNB: "france", ABA: "aba", KBL: "korea", NBL: "nbl", CBA: "china" }[state.activeLeague] || state.activeLeague.toLowerCase();
         const matched = (sData.matches || []).filter(m => String(m.league || "").toLowerCase().includes(keyMatch));
-        if (matched.length === 0) { showToast(`${state.activeLeague} için stats.json'da güncel maç yok.`); return; }
+        if (matched.length === 0) { renderMatchList(); showToast(`${state.activeLeague} için stats.json'da güncel maç yok.`); return; }
         const parsed = matched.map((m, idx) => {
-          const hasReal = !!(m.homeOrtg && m.homeDrtg && m.awayOrtg && m.awayDrtg);
-          const hO = hasReal ? Number(m.homeOrtg) : l.avgOrtg, hD = hasReal ? Number(m.homeDrtg) : l.avgOrtg;
-          const aO = hasReal ? Number(m.awayOrtg) : l.avgOrtg, aD = hasReal ? Number(m.awayDrtg) : l.avgOrtg;
+          const hJson = findBasketTeam(m.homeTeam);
+          const aJson = findBasketTeam(m.awayTeam);
+          const hasReal = Boolean((m.homeOrtg && m.homeDrtg && m.awayOrtg && m.awayDrtg) || (hJson && aJson));
+          const hO = Number(m.homeOrtg ?? hJson?.ortg ?? l.avgOrtg), hD = Number(m.homeDrtg ?? hJson?.drtg ?? l.avgOrtg);
+          const aO = Number(m.awayOrtg ?? aJson?.ortg ?? l.avgOrtg), aD = Number(m.awayDrtg ?? aJson?.drtg ?? l.avgOrtg);
           const lineGuess = Number(m.totalLine) > 100 ? Number(m.totalLine) : Math.round((l.avgPace / 100) * (l.avgOrtg * 2)) + 0.5;
           return {
             id: m.id || `stat-${idx}`, league: state.activeLeague,
             time: m.commenceTime ? new Date(m.commenceTime).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
-            isSynthetic: !hasReal && !!m.isSynthetic, homeScore: m.homeScore ?? null, awayScore: m.awayScore ?? null,
-            home: { name: m.homeTeam, seasonPace: l.avgPace, recentPace: l.avgPace, seasonOrtg: hO, recentOrtg: hO, seasonDrtg: hD, recentDrtg: hD, efg: 0.52, oppEfg: 0.52, tov: 0.14, oppTov: 0.14, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.25, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] },
-            away: { name: m.awayTeam, seasonPace: l.avgPace, recentPace: l.avgPace, seasonOrtg: aO, recentOrtg: aO, seasonDrtg: aD, recentDrtg: aD, efg: 0.52, oppEfg: 0.52, tov: 0.14, oppTov: 0.14, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.25, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] },
+            hasStats: hasReal, isSynthetic: !hasReal && !!m.isSynthetic, homeScore: m.homeScore ?? null, awayScore: m.awayScore ?? null,
+            home: { name: m.homeTeam, seasonPace: hJson?.pace || l.avgPace, recentPace: hJson?.pace || l.avgPace, seasonOrtg: hO, recentOrtg: hO, seasonDrtg: hD, recentDrtg: hD, efg: 0.52, oppEfg: 0.52, tov: 0.14, oppTov: 0.14, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.25, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] },
+            away: { name: m.awayTeam, seasonPace: aJson?.pace || l.avgPace, recentPace: aJson?.pace || l.avgPace, seasonOrtg: aO, recentOrtg: aO, seasonDrtg: aD, recentDrtg: aD, efg: 0.52, oppEfg: 0.52, tov: 0.14, oppTov: 0.14, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.25, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] },
             markets: [{ type: "FULL_TOTAL", line: lineGuess, over: Number(m.overOdds || 1.90), under: Number(m.underOdds || 1.90) }, { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90 }]
           };
         });
@@ -830,6 +920,7 @@ async function fetchLiveEspnScoreboard() {
         const sRes = await fetch(`./stats.json?t=${Date.now()}`);
         if (!sRes.ok) throw new Error(`${state.activeLeague} için canlı veri ve stats.json alınamadı`);
         const sData = await sRes.json();
+        JSON_BASKET_TEAMS = sData.teams || {};
         const key = state.activeLeague === "NCAA_M" ? "ncaa" : state.activeLeague === "NCAA_W" ? "ncaa_w" : "wnba";
         const matched = (sData.matches || []).filter(m => String(m.league || "").toLowerCase().includes(key));
         if (matched.length === 0) throw new Error(`${state.activeLeague} için canlı veri alınamadı`);
@@ -852,19 +943,19 @@ async function fetchLiveEspnScoreboard() {
       const awayC = comp?.competitors?.find(c => c.homeAway === "away");
       const hName = homeC?.team?.displayName || homeC?.team?.name || ev.homeTeam || ev.home || ev.home_team || "Ev Sahibi";
       const aName = awayC?.team?.displayName || awayC?.team?.name || ev.awayTeam || ev.away || ev.away_team || "Deplasman";
-      const hs = nbaStats[normName(hName)] || (ev.homeOrtg && ev.homeDrtg ? { ortg: Number(ev.homeOrtg), drtg: Number(ev.homeDrtg), pace: l.avgPace } : null);
-      const as = nbaStats[normName(aName)] || (ev.awayOrtg && ev.awayDrtg ? { ortg: Number(ev.awayOrtg), drtg: Number(ev.awayDrtg), pace: l.avgPace } : null);
+      const hs = nbaStats[normName(hName)] || findBasketTeam(hName) || (ev.homeOrtg && ev.homeDrtg ? { ortg: Number(ev.homeOrtg), drtg: Number(ev.homeDrtg), pace: l.avgPace } : null);
+      const as = nbaStats[normName(aName)] || findBasketTeam(aName) || (ev.awayOrtg && ev.awayDrtg ? { ortg: Number(ev.awayOrtg), drtg: Number(ev.awayDrtg), pace: l.avgPace } : null);
       const hasRealStats = !!(hs && as);
       if (hasRealStats) matchedCount++;
       const hOrtg = hasRealStats ? hs.ortg : l.avgOrtg, hDrtg = hasRealStats ? hs.drtg : l.avgOrtg;
       const aOrtg = hasRealStats ? as.ortg : l.avgOrtg, aDrtg = hasRealStats ? as.drtg : l.avgOrtg;
-      const hPace = hasRealStats ? hs.pace : l.avgPace, aPace = hasRealStats ? as.pace : l.avgPace;
+      const hPace = hasRealStats ? (hs.pace || l.avgPace) : l.avgPace, aPace = hasRealStats ? (as.pace || l.avgPace) : l.avgPace;
       const oddsLine = Number(comp?.odds?.[0]?.overUnder || ev.totalLine || ev.line);
       const lineGuess = (Number.isFinite(oddsLine) && oddsLine > 100) ? oddsLine : Math.round(((hPace + aPace) / 200) * ((hOrtg + aDrtg) / 2 + (aOrtg + hDrtg) / 2)) + 0.5;
       return {
         id: `live-${ev.id || idx}`, league: ev.league || state.activeLeague,
         time: ev.status?.type?.shortDetail || ev.detail || ev.time || ev.status || "Güncel Maç",
-        isSynthetic: !hasRealStats, homeScore: homeC?.score ?? ev.homeScore ?? null, awayScore: awayC?.score ?? ev.awayScore ?? null,
+        hasStats: hasRealStats, isSynthetic: !hasRealStats, homeScore: homeC?.score ?? ev.homeScore ?? null, awayScore: awayC?.score ?? ev.awayScore ?? null,
         home: { name: hName, seasonPace: hPace, recentPace: hPace, seasonOrtg: hOrtg, recentOrtg: hOrtg, seasonDrtg: hDrtg, recentDrtg: hDrtg, efg: 0.53, oppEfg: 0.52, tov: 0.135, oppTov: 0.138, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.24, rest: 2, g4: 2, tz: 0, alt: 0, injuries: [] },
         away: { name: aName, seasonPace: aPace, recentPace: aPace, seasonOrtg: aOrtg, recentOrtg: aOrtg, seasonDrtg: aDrtg, recentDrtg: aDrtg, efg: 0.52, oppEfg: 0.53, tov: 0.140, oppTov: 0.136, orb: 0.24, drb: 0.75, ftr: 0.24, oppFtr: 0.25, rest: 1, g4: 2, tz: 0, alt: 0, injuries: [] },
         markets: [{ type: "FULL_TOTAL", line: lineGuess, over: Number(ev.overOdds || 1.90), under: Number(ev.underOdds || 1.90) }, { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90 }]
@@ -886,6 +977,30 @@ window.addEventListener("DOMContentLoaded", () => {
   const simSel = document.getElementById("simLeagueSelect");
   simSel.innerHTML = Object.keys(LEAGUES).map(c => `<option value="${c}">${c} — ${LEAGUES[c].name}</option>`).join("");
   simSel.value = state.activeLeague;
+
+  document.getElementById("btnCloseClvModal").addEventListener("click", () => {
+    document.getElementById("clvModal").classList.add("hidden");
+  });
+  document.getElementById("btnSaveClvModal").addEventListener("click", () => {
+    if (!ACTIVE_CLV_MATCH_ID) return;
+    const open = Number(document.getElementById("clvOpen").value.trim().replace(",", "."));
+    const close = Number(document.getElementById("clvClose").value.trim().replace(",", "."));
+    if (!Number.isFinite(open) || !Number.isFinite(close) || open <= 1 || close <= 1) {
+      showToast("Geçerli açılış ve kapanış oranı girin.");
+      return;
+    }
+    const store = getBasketClv();
+    store[ACTIVE_CLV_MATCH_ID] = {
+      side: document.getElementById("clvSide").value,
+      open, close,
+      clvPct: +(((open / close) - 1) * 100).toFixed(2)
+    };
+    localStorage.setItem(BASKET_CLV_KEY, JSON.stringify(store));
+    document.getElementById("clvModal").classList.add("hidden");
+    renderClvSummary();
+    renderMatchList();
+    showToast("CLV kaydı güncellendi.");
+  });
 
   simSel.addEventListener("change", () => {
     const l = LEAGUES[simSel.value];
@@ -1014,6 +1129,7 @@ window.addEventListener("DOMContentLoaded", () => {
   renderLeagueHeader();
   renderMatchList();
   renderInjuryList();
+  renderClvSummary();
   lucide.createIcons();
 });
 </script>
@@ -1163,7 +1279,8 @@ window.addEventListener("DOMContentLoaded", () => {
   renderMatchList = () => {
     baseRender();
     document.querySelectorAll('.btn-analyze-match').forEach(btn => {
-      if (btn.nextElementSibling?.dataset?.ekOddsBtn) return;
+      const card = btn.closest('.rounded-2xl');
+      if (!card || card.querySelector('[data-ek-odds-btn]')) return;
       const b = document.createElement('button');
       b.dataset.ekOddsBtn = '1';
       b.className = 'w-full py-2 rounded-xl border border-emerald-500/40 text-emerald-300 text-xs font-bold mt-1.5';
@@ -1182,7 +1299,7 @@ window.addEventListener("DOMContentLoaded", () => {
         renderMatchList();
         renderAnalysisResult(predictMatchOutcome(m.league, m.home, m.away, m.markets, m.isSynthetic));
       };
-      btn.after(b);
+      card.appendChild(b);
     });
   };
 
@@ -1225,8 +1342,9 @@ window.addEventListener("DOMContentLoaded", () => {
           markets.push({ type: 'FULL_TOTAL', line: o.point, over: o.price, under: u.price, real: true });
         }
         const ts = Date.parse(e.commence_time);
+        const hasJson = !!(findBasketTeam(e.home_team) && findBasketTeam(e.away_team));
         return {
-          id: 'od' + e.id, league: L, ts, isSynthetic: true, markets,
+          id: 'od' + e.id, league: L, ts, hasStats: hasJson, isSynthetic: !hasJson, markets,
           home: team(e.home_team, L), away: team(e.away_team, L),
           time: new Date(ts).toLocaleString('tr-TR', {
             day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'
@@ -1312,21 +1430,34 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!$('matchList') || $('ekKey')) return;
     const c = 'bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-white w-full';
     const inp = (id, t) => `<label>${t}<input id="${id}" inputmode="decimal" class="${c}"></label>`;
-    $('matchList').insertAdjacentHTML('beforebegin', `<details class="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-xs space-y-2">
-      <summary class="font-bold text-emerald-300">Canlı olasılık &amp; gerçek oran</summary>
-      <input id="ekKey" placeholder="The Odds API anahtarı" class="${c}">
-      <button id="ekOdds" class="${c}">Bu ligin oranlarını çek</button>
-      <button id="ekList" class="${c}">ESPN canlı maçları getir</button>
-      <select id="ekSel" class="${c}"></select>
-      <div class="grid grid-cols-3 gap-2">${inp('ekH', 'Ev skor')}${inp('ekA', 'Dep skor')}${inp('ekRem', 'Kalan dk')}${inp('ekLine', 'Maç öncesi barem')}${inp('ekSpr', 'Ev beklenen fark')}</div>
-      <div id="ekOut" class="text-sm"></div>
-      <div id="ekStats" class="text-slate-400"></div>
-    </details>`);
+    $('matchList').insertAdjacentHTML('beforebegin', `
+      <div class="flex items-center justify-between gap-2 rounded-2xl bg-slate-900 border border-slate-800 px-3 py-2 text-xs">
+        <span class="text-slate-300 font-semibold">📐 stats.json Eşleşme Filtresi</span>
+        <button id="ekOnlyMatched" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold">Tümü</button>
+      </div>
+      <details class="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-xs space-y-2">
+        <summary class="font-bold text-emerald-300">Canlı olasılık &amp; gerçek oran</summary>
+        <input id="ekKey" placeholder="The Odds API anahtarı" class="${c}">
+        <button id="ekOdds" class="${c}">Bu ligin oranlarını çek</button>
+        <button id="ekList" class="${c}">ESPN canlı maçları getir</button>
+        <select id="ekSel" class="${c}"></select>
+        <div class="grid grid-cols-3 gap-2">${inp('ekH', 'Ev skor')}${inp('ekA', 'Dep skor')}${inp('ekRem', 'Kalan dk')}${inp('ekLine', 'Maç öncesi barem')}${inp('ekSpr', 'Ev beklenen fark')}</div>
+        <div id="ekOut" class="text-sm"></div>
+        <div id="ekStats" class="text-slate-400"></div>
+      </details>`);
     try { $('ekKey').value = localStorage.getItem('ek_key') || ''; } catch (e) {}
+    $('ekOnlyMatched').onclick = () => {
+      ONLY_MATCHED_STATS = !ONLY_MATCHED_STATS;
+      $('ekOnlyMatched').textContent = ONLY_MATCHED_STATS ? 'Sadece Eşleşen' : 'Tümü';
+      $('ekOnlyMatched').classList.toggle('text-sky-300', ONLY_MATCHED_STATS);
+      $('ekOnlyMatched').classList.toggle('border-sky-500/40', ONLY_MATCHED_STATS);
+      renderMatchList();
+    };
     $('ekOdds').onclick = fetchOdds;
     $('ekList').onclick = liveList;
     $('ekSel').onchange = livePick;
     ['ekH', 'ekA', 'ekRem', 'ekLine', 'ekSpr'].forEach(i => $(i).oninput = liveCalc);
+    renderMatchList();
   }
 
   if (document.readyState === 'loading') {
