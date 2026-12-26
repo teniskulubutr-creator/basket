@@ -627,7 +627,21 @@ function renderMatchList() {
     btn.addEventListener("click", () => {
       const m = state.matches.find(x => x.id === btn.dataset.matchId);
       if (!m) return;
-      const res = predictMatchOutcome(m.league, m.home, m.away, m.markets, !!m.isSynthetic);
+      const hWithInj = {
+        ...m.home,
+        injuries: [
+          ...(m.home.injuries || []),
+          ...state.customInjuries.filter(x => x.team === "home")
+        ]
+      };
+      const aWithInj = {
+        ...m.away,
+        injuries: [
+          ...(m.away.injuries || []),
+          ...state.customInjuries.filter(x => x.team === "away")
+        ]
+      };
+      const res = predictMatchOutcome(m.league, hWithInj, aWithInj, m.markets, !!m.isSynthetic);
       renderAnalysisResult(res);
     });
   });
@@ -888,16 +902,48 @@ async function fetchLiveEspnScoreboard() {
           const hJson = findBasketTeam(m.homeTeam);
           const aJson = findBasketTeam(m.awayTeam);
           const hasReal = Boolean((m.homeOrtg && m.homeDrtg && m.awayOrtg && m.awayDrtg) || (hJson && aJson));
-          const hO = Number(m.homeOrtg ?? hJson?.ortg ?? l.avgOrtg), hD = Number(m.homeDrtg ?? hJson?.drtg ?? l.avgOrtg);
-          const aO = Number(m.awayOrtg ?? aJson?.ortg ?? l.avgOrtg), aD = Number(m.awayDrtg ?? aJson?.drtg ?? l.avgOrtg);
+          const hO = Number(m.homeOrtg ?? hJson?.ortg ?? l.avgOrtg);
+          const hD = Number(m.homeDrtg ?? hJson?.drtg ?? l.avgOrtg);
+          const aO = Number(m.awayOrtg ?? aJson?.ortg ?? l.avgOrtg);
+          const aD = Number(m.awayDrtg ?? aJson?.drtg ?? l.avgOrtg);
+          const hPace = Number(m.homePace ?? hJson?.pace ?? l.avgPace);
+          const hRecPace = Number(m.homeRecentPace ?? hJson?.recentPace ?? hPace);
+          const aPace = Number(m.awayPace ?? aJson?.pace ?? l.avgPace);
+          const aRecPace = Number(m.awayRecentPace ?? aJson?.recentPace ?? aPace);
+          const hasRealOdds = Number(m.overOdds) > 1 && Number(m.underOdds) > 1 && Number(m.totalLine) > 100;
           const lineGuess = Number(m.totalLine) > 100 ? Number(m.totalLine) : Math.round((l.avgPace / 100) * (l.avgOrtg * 2)) + 0.5;
           return {
             id: m.id || `stat-${idx}`, league: state.activeLeague,
             time: m.commenceTime ? new Date(m.commenceTime).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
             hasStats: hasReal, isSynthetic: !hasReal && !!m.isSynthetic, homeScore: m.homeScore ?? null, awayScore: m.awayScore ?? null,
-            home: { name: m.homeTeam, seasonPace: hJson?.pace || l.avgPace, recentPace: hJson?.pace || l.avgPace, seasonOrtg: hO, recentOrtg: hO, seasonDrtg: hD, recentDrtg: hD, efg: 0.52, oppEfg: 0.52, tov: 0.14, oppTov: 0.14, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.25, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] },
-            away: { name: m.awayTeam, seasonPace: aJson?.pace || l.avgPace, recentPace: aJson?.pace || l.avgPace, seasonOrtg: aO, recentOrtg: aO, seasonDrtg: aD, recentDrtg: aD, efg: 0.52, oppEfg: 0.52, tov: 0.14, oppTov: 0.14, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.25, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] },
-            markets: [{ type: "FULL_TOTAL", line: lineGuess, over: Number(m.overOdds || 1.90), under: Number(m.underOdds || 1.90) }, { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90 }]
+            home: {
+              name: m.homeTeam,
+              seasonPace: hPace, recentPace: hRecPace,
+              seasonOrtg: hO, recentOrtg: Number(m.homeRecentOrtg ?? hJson?.recentOrtg ?? hO),
+              seasonDrtg: hD, recentDrtg: Number(m.homeRecentDrtg ?? hJson?.recentDrtg ?? hD),
+              efg: Number(m.homeEfg ?? hJson?.efg ?? 0.52), oppEfg: Number(m.homeOppEfg ?? hJson?.oppEfg ?? 0.52),
+              tov: Number(m.homeTov ?? hJson?.tov ?? 0.14), oppTov: Number(m.homeOppTov ?? hJson?.oppTov ?? 0.14),
+              orb: Number(m.homeOrb ?? hJson?.orb ?? 0.25), drb: Number(m.homeDrb ?? hJson?.drb ?? 0.75),
+              ftr: Number(m.homeFtr ?? hJson?.ftr ?? 0.25), oppFtr: Number(m.homeOppFtr ?? hJson?.oppFtr ?? 0.25),
+              rest: Number(m.homeRest ?? 3), g4: Number(m.homeG4 ?? 1), tz: 0, alt: 0,
+              injuries: Array.isArray(m.homeInjuries) ? m.homeInjuries : []
+            },
+            away: {
+              name: m.awayTeam,
+              seasonPace: aPace, recentPace: aRecPace,
+              seasonOrtg: aO, recentOrtg: Number(m.awayRecentOrtg ?? aJson?.recentOrtg ?? aO),
+              seasonDrtg: aD, recentDrtg: Number(m.awayRecentDrtg ?? aJson?.recentDrtg ?? aD),
+              efg: Number(m.awayEfg ?? aJson?.efg ?? 0.52), oppEfg: Number(m.awayOppEfg ?? aJson?.oppEfg ?? 0.52),
+              tov: Number(m.awayTov ?? aJson?.tov ?? 0.14), oppTov: Number(m.awayOppTov ?? aJson?.oppTov ?? 0.14),
+              orb: Number(m.awayOrb ?? aJson?.orb ?? 0.25), drb: Number(m.awayDrb ?? aJson?.drb ?? 0.75),
+              ftr: Number(m.awayFtr ?? aJson?.ftr ?? 0.25), oppFtr: Number(m.awayOppFtr ?? aJson?.oppFtr ?? 0.25),
+              rest: Number(m.awayRest ?? 3), g4: Number(m.awayG4 ?? 1), tz: 0, alt: 0,
+              injuries: Array.isArray(m.awayInjuries) ? m.awayInjuries : []
+            },
+            markets: [
+              { type: "FULL_TOTAL", line: lineGuess, over: hasRealOdds ? Number(m.overOdds) : 1.90, under: hasRealOdds ? Number(m.underOdds) : 1.90, real: hasRealOdds },
+              { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90, real: false }
+            ]
           };
         });
         state.matches = [...parsed, ...state.matches.filter(x => x.league !== state.activeLeague)];
@@ -1303,11 +1349,11 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // ESPN'den gelen uydurma 1.90 oranları gerçek sayılmasın
+  // ESPN'den gelen uydurma 1.90 oranları gerçek sayılmasın (stats.json oranları korunsun)
   const baseFetch = fetchLiveEspnScoreboard;
   fetchLiveEspnScoreboard = async () => {
     await baseFetch();
-    state.matches.filter(m => m.id.startsWith('live-') || m.id.startsWith('stat-')).forEach(m => {
+    state.matches.filter(m => m.id.startsWith('live-')).forEach(m => {
       m.markets.forEach(x => { x.real = false; x.over = x.under = null; });
     });
     renderMatchList();
