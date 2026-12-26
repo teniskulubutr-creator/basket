@@ -2,6 +2,7 @@
 const fs = require('fs');
 
 const API_KEY = process.env.ODDS_API_KEY || '';
+const BASKET_API_KEY = process.env.API_BASKETBALL_KEY || '';
 const OUT_FILE = 'stats.json';
 const LIVE_FILE = 'live.json';
 const NBA_AVG_PACE = 99.2;
@@ -190,7 +191,80 @@ const TEAM_STATS = {
   "berettaschio": { ortg: 102.5, drtg: 99.5, pace: 70.2 }
 };
 
-function findTeamStats(rawName, standingsMap = {}, leagueKey = '') {
+// API-Basketball lig ID'leri ve ortalama tempoları
+const API_BASKETBALL_LEAGUES = [
+  { id: 120, name: 'EuroLeague', pace: 71.2 },
+  { id: 194, name: 'EuroCup', pace: 73.0 },
+  { id: 104, name: 'Turkey BSL', pace: 73.8 },
+  { id: 117, name: 'Spain ACB', pace: 74.5 },
+  { id: 40, name: 'Germany BBL', pace: 74.0 },
+  { id: 52, name: 'Italy LBA', pace: 72.5 },
+  { id: 2, name: 'France LNB', pace: 73.2 },
+  { id: 1, name: 'Australia NBL', pace: 82.9 },
+  { id: 23, name: 'Korea KBL', pace: 76.5 },
+  { id: 19, name: 'China CBA', pace: 92.5 }
+];
+
+async function fetchApiBasketballStandings() {
+  const map = {};
+  if (!BASKET_API_KEY) {
+    console.log('API_BASKETBALL_KEY tanimli degil, statik TEAM_STATS kullanilacak.');
+    return map;
+  }
+
+  // Mevcut sezon: 2026-2027 (Aralık ayında sezon yılı)
+  const season = '2026-2027';
+  console.log(`API-Basketball standings cekiliyor (${season})...`);
+
+  for (const lg of API_BASKETBALL_LEAGUES) {
+    try {
+      const url = `https://v1.basketball.api-sports.io/standings?league=${lg.id}&season=${season}`;
+      const res = await fetch(url, {
+        headers: { 'x-apisports-key': BASKET_API_KEY }
+      });
+      if (!res.ok) {
+        console.warn(`API-Basketball ${lg.name} HTTP ${res.status}`);
+        continue;
+      }
+      const data = await res.json();
+      const groups = data.response || [];
+      let count = 0;
+
+      for (const grp of groups) {
+        const rows = Array.isArray(grp) ? grp : [grp];
+        for (const row of rows) {
+          const teamName = row?.team?.name;
+          const gp = Number(row?.games?.played || 0);
+          const ptsFor = Number(row?.points?.for || 0);
+          const ptsAg = Number(row?.points?.against || 0);
+          if (!teamName || gp < 1 || ptsFor <= 0 || ptsAg <= 0) continue;
+
+          const pFor = ptsFor / gp;
+          const pAg = ptsAg / gp;
+          const scale = 100 / lg.pace;
+          const obj = {
+            name: teamName,
+            ortg: Number((pFor * scale).toFixed(1)),
+            drtg: Number((pAg * scale).toFixed(1)),
+            pace: lg.pace,
+            gp,
+            source: 'api_basketball'
+          };
+          const norm = normName(teamName);
+          map[norm] = obj;
+          if (TEAM_ALIASES[norm]) map[TEAM_ALIASES[norm]] = obj;
+          count++;
+        }
+      }
+      console.log(`API-Basketball ${lg.name}: ${count} takim guncellendi.`);
+    } catch (err) {
+      console.error(`API-Basketball ${lg.name} hatasi:`, err.message);
+    }
+  }
+  return map;
+}
+
+function findTeamStats(rawName, standingsMap = {}, apiBasketMap = {}, leagueKey = '') {
   const rawNorm = normName(rawName);
   const n = TEAM_ALIASES[rawNorm] || rawNorm;
   if (!n) return null;
@@ -207,6 +281,15 @@ function findTeamStats(rawName, standingsMap = {}, leagueKey = '') {
     return null;
   }
 
+  // 1. Öncelik: API-Basketball gerçek sezon verisi
+  if (apiBasketMap[n]) return { ...apiBasketMap[n], source: 'api_basketball' };
+  for (const [k, v] of Object.entries(apiBasketMap)) {
+    if (Math.min(n.length, k.length) >= 5 && (n.includes(k) || k.includes(n))) {
+      return { ...v, source: 'api_basketball_fuzzy' };
+    }
+  }
+
+  // 2. Öncelik (Yedek): Statik TEAM_STATS
   if (TEAM_STATS[n]) return { ...TEAM_STATS[n], source: 'static' };
   for (const [k, v] of Object.entries(TEAM_STATS)) {
     if (Math.min(n.length, k.length) >= 5 && (n.includes(k) || k.includes(n))) {
@@ -311,10 +394,13 @@ async function fetchEspnLive(standingsMap) {
   }
 }
 
-async function fetchOdds(standingsMap) {
+async function fetchOdds(standingsMap, apiBasketMap) {
   const teams = {};
   for (const [k, v] of Object.entries(TEAM_STATS)) {
     teams[k] = { name: k, ortg: v.ortg, drtg: v.drtg, pace: v.pace, source: 'static' };
+  }
+  for (const [k, v] of Object.entries(apiBasketMap)) {
+    teams[k] = { name: v.name || k, ortg: v.ortg, drtg: v.drtg, pace: v.pace, gp: v.gp || 1, source: 'api_basketball' };
   }
   for (const [k, v] of Object.entries(standingsMap)) {
     teams[k] = { name: k, ortg: v.ortg, drtg: v.drtg, pace: NBA_AVG_PACE, gp: v.gp || 1, source: 'espn_nba' };
@@ -395,8 +481,8 @@ async function fetchOdds(standingsMap) {
         }
       }
 
-      const hs = findTeamStats(ev.home_team, standingsMap, sp.key);
-      const as = findTeamStats(ev.away_team, standingsMap, sp.key);
+      const hs = findTeamStats(ev.home_team, standingsMap, apiBasketMap, sp.key);
+      const as = findTeamStats(ev.away_team, standingsMap, apiBasketMap, sp.key);
       const hasStats = !!(hs && as);
 
       if (hs) teams[normName(ev.home_team)] = { name: ev.home_team, league: sp.title, ...hs };
@@ -439,8 +525,14 @@ async function fetchOdds(standingsMap) {
 }
 
 async function main() {
-  const standingsMap = await fetchEspnNbaStandings();
-  await Promise.all([fetchEspnLive(standingsMap), fetchOdds(standingsMap)]);
+  const [standingsMap, apiBasketMap] = await Promise.all([
+    fetchEspnNbaStandings(),
+    fetchApiBasketballStandings()
+  ]);
+  await Promise.all([
+    fetchEspnLive(standingsMap),
+    fetchOdds(standingsMap, apiBasketMap)
+  ]);
 }
 
 main().catch(err => { console.error(err); process.exit(1); });
