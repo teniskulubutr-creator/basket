@@ -23,6 +23,7 @@ jobs:
       - name: Veriyi guncelle (stats.json)
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          API_BASKETBALL_KEY: ${{ secrets.API_BASKETBALL_KEY }}
         run: node scripts/fetch-basket-stats.js
 
       - name: stats.json commit & push
