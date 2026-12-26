@@ -910,8 +910,28 @@ async function fetchLiveEspnScoreboard() {
           const hRecPace = Number(m.homeRecentPace ?? hJson?.recentPace ?? hPace);
           const aPace = Number(m.awayPace ?? aJson?.pace ?? l.avgPace);
           const aRecPace = Number(m.awayRecentPace ?? aJson?.recentPace ?? aPace);
-          const hasRealOdds = Number(m.overOdds) > 1 && Number(m.underOdds) > 1 && Number(m.totalLine) > 100;
-          const lineGuess = Number(m.totalLine) > 100 ? Number(m.totalLine) : Math.round((l.avgPace / 100) * (l.avgOrtg * 2)) + 0.5;
+
+          const hasRealOdds = Number(m.totalLine) > 100 && Number(m.overOdds) > 1 && Number(m.underOdds) > 1;
+          const lineGuess = hasRealOdds ? Number(m.totalLine) : Math.round((l.avgPace / 100) * (l.avgOrtg * 2)) + 0.5;
+          const markets = [];
+          if (Number(m.ml1) > 1 && Number(m.ml2) > 1) {
+            markets.push({ type: "ML", home: Number(m.ml1), away: Number(m.ml2) });
+          }
+          markets.push({
+            type: "FULL_TOTAL",
+            line: lineGuess,
+            over: hasRealOdds ? Number(m.overOdds) : null,
+            under: hasRealOdds ? Number(m.underOdds) : null,
+            real: hasRealOdds
+          });
+          markets.push({
+            type: "1H_TOTAL",
+            line: Math.round(lineGuess * 0.5) + 0.5,
+            over: null,
+            under: null,
+            real: false
+          });
+
           return {
             id: m.id || `stat-${idx}`, league: state.activeLeague,
             time: m.commenceTime ? new Date(m.commenceTime).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
@@ -940,10 +960,7 @@ async function fetchLiveEspnScoreboard() {
               rest: Number(m.awayRest ?? 3), g4: Number(m.awayG4 ?? 1), tz: 0, alt: 0,
               injuries: Array.isArray(m.awayInjuries) ? m.awayInjuries : []
             },
-            markets: [
-              { type: "FULL_TOTAL", line: lineGuess, over: hasRealOdds ? Number(m.overOdds) : 1.90, under: hasRealOdds ? Number(m.underOdds) : 1.90, real: hasRealOdds },
-              { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90, real: false }
-            ]
+            markets
           };
         });
         state.matches = [...parsed, ...state.matches.filter(x => x.league !== state.activeLeague)];
