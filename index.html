@@ -953,14 +953,29 @@ async function fetchLiveEspnScoreboard() {
       return;
     }
 
-    showToast(`${state.activeLeague} canlı fikstür ve takım verileri çekiliyor...`);
+    showToast(`${state.activeLeague} canlı ve sıradaki maçlar çekiliyor...`);
     let data = null, nbaStats = {};
     try {
-      const results = await Promise.all([
+      const dToday = new Date();
+      const dTom = new Date(dToday.getTime() + 86400000);
+      const fmt = d => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
+
+      const [sbToday, sbTom, statsRes] = await Promise.all([
         fetchJsonWithFallback(`https://site.api.espn.com/apis/site/v2/sports/basketball/${slug}/scoreboard`),
+        fetchJsonWithFallback(`https://site.api.espn.com/apis/site/v2/sports/basketball/${slug}/scoreboard?dates=${fmt(dTom)}`).catch(() => ({ events: [] })),
         state.activeLeague === "NBA" ? fetchEspnNbaStats() : Promise.resolve({})
       ]);
-      data = results[0]; nbaStats = results[1];
+
+      const merged = [...(sbToday.events || []), ...(sbTom.events || [])];
+      const seen = new Set();
+      data = {
+        events: merged.filter(ev => {
+          if (!ev?.id || seen.has(ev.id)) return false;
+          seen.add(ev.id);
+          return (ev.status?.type?.state || '') !== 'post'; // Final (bitmiş) maçları gizle
+        })
+      };
+      nbaStats = statsRes;
     } catch (e) {
       if (state.activeLeague !== "NBA") {
         const sRes = await fetch(`./stats.json?t=${Date.now()}`);
@@ -978,8 +993,8 @@ async function fetchLiveEspnScoreboard() {
       }
     }
 
-    const events = data.events || [];
-    if (events.length === 0) { showToast(`${state.activeLeague} için şu an ek canlı maç yok.`); return; }
+    const events = (data.events || []).filter(ev => (ev.status?.type?.state || '') !== 'post');
+    if (events.length === 0) { showToast(`${state.activeLeague} için şu an canlı veya sıradaki maç yok.`); return; }
     const l = LEAGUES[state.activeLeague];
     let matchedCount = 0;
 
