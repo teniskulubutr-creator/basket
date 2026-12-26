@@ -1206,7 +1206,7 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script>
-// ==================== 8. COURTSCI EK MODÜLÜ ====================
+// ==================== 8. COURTSCI EK MODÜLÜ (CANLI İSTATİSTİK & MOMENTUM DAHİL) ====================
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -1375,7 +1375,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // ESPN'den gelen uydurma 1.90 oranları gerçek sayılmasın (stats.json oranları korunsun)
   const baseFetch = fetchLiveEspnScoreboard;
   fetchLiveEspnScoreboard = async () => {
     await baseFetch();
@@ -1385,7 +1384,7 @@ window.addEventListener("DOMContentLoaded", () => {
     renderMatchList();
   };
 
-  // ---- Gerçek oranlar (The Odds API: 3 kredi / lig) ----
+  // ---- Gerçek oranlar (The Odds API) ----
   const KEYS = {
     NBA: 'basketball_nba', EUROLEAGUE: 'basketball_euroleague',
     NBL: 'basketball_nbl', WNBA: 'basketball_wnba', NCAA_M: 'basketball_ncaab'
@@ -1431,12 +1430,26 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ---- Canlı istatistik ve olasılık ----
+  // ---- Canlı istatistik, momentum & yüksek tutma ihtimali motoru ----
   const SLUG = {
     NBA: 'nba', WNBA: 'wnba',
     NCAA_M: 'mens-college-basketball', NCAA_W: 'womens-college-basketball'
   };
   let events = [];
+  let LIVE_BOX = { h: null, a: null };
+
+  function parseStat(stats, regex) {
+    const f = (stats || []).find(x => regex.test(x.label || x.name || ''));
+    if (!f) return null;
+    const raw = String(f.displayValue ?? f.value ?? '').trim();
+    if (raw.includes('%')) return parseFloat(raw) || null;
+    if (raw.includes('-')) {
+      const [made, att] = raw.split('-').map(Number);
+      return att > 0 ? (made / att) * 100 : null;
+    }
+    const n = parseFloat(raw);
+    return Number.isFinite(n) ? n : null;
+  }
 
   function liveCalc() {
     const l = LEAGUES[state.activeLeague] || LEAGUES.NBA;
@@ -1444,16 +1457,92 @@ window.addEventListener("DOMContentLoaded", () => {
     const h = num($('ekH')?.value), a = num($('ekA')?.value);
     const rem = Math.max(0, Math.min(T, num($('ekRem')?.value)));
     const f = rem / T;
+    const played = Math.max(0.1, T - rem);
     const pre = num($('ekLine')?.value) || Math.round(l.avgPace / 100 * l.avgOrtg * 2);
     const edge = $('ekSpr')?.value === '' ? l.hca : num($('ekSpr')?.value);
-    const diff = h - a + edge * f;
-    const played = T - rem;
-    const perMin = (1 - 0.5 * (1 - f)) * pre / T + 0.5 * (1 - f) * (played ? (h + a) / played : pre / T);
-    const total = h + a + perMin * rem;
-    const p = f ? Phi(diff / (l.baseStd * 0.75 * Math.sqrt(f))) : (diff > 0 ? 1 : diff < 0 ? 0 : 0.5);
-    const o = f ? Phi((total - pre) / (l.baseStd * Math.sqrt(f))) : +(total > pre);
+
+    // Kutu istatistiğinden canlı momentum & tempo düzeltmesi
+    let momSpread = 0; // + değer ev sahibi lehine
+    let momTotal = 0;  // + değer üst lehine
+    const reasons = [];
+
+    if (LIVE_BOX.h && LIVE_BOX.a) {
+      const { fg: hFg, p3: h3p, tov: hTov, reb: hReb, ast: hAst, foul: hFoul } = LIVE_BOX.h;
+      const { fg: aFg, p3: a3p, tov: aTov, reb: aReb, ast: aAst, foul: aFoul } = LIVE_BOX.a;
+
+      if (hFg && aFg) {
+        const dFg = hFg - aFg;
+        momSpread += dFg * 0.18;
+        if (Math.abs(dFg) >= 6) reasons.push(`Şut yüzdesi farkı: ${dFg > 0 ? 'Ev' : 'Dep'} (+%${Math.abs(dFg).toFixed(1)} FG)`);
+        if ((hFg + aFg) / 2 >= 49) { momTotal += 2.5; reasons.push('Yüksek saha içi isabet (hızlı skor)'); }
+        if ((hFg + aFg) / 2 <= 41) { momTotal -= 2.5; reasons.push('Düşük saha içi isabet (kısır tempo)'); }
+      }
+      if (h3p && a3p) {
+        const d3 = h3p - a3p;
+        momSpread += d3 * 0.08;
+        if (Math.abs(d3) >= 10) reasons.push(`3'lük farkı: ${d3 > 0 ? 'Ev' : 'Dep'} (+%${Math.abs(d3).toFixed(1)})`);
+      }
+      if (hTov != null && aTov != null) {
+        const dTov = aTov - hTov;
+        momSpread += dTov * 0.65;
+        if (Math.abs(dTov) >= 4) reasons.push(`Top kaybı avantajı: ${dTov > 0 ? 'Ev' : 'Dep'} (-${Math.abs(dTov)} TOV)`);
+      }
+      if (hReb != null && aReb != null) {
+        const dReb = hReb - aReb;
+        momSpread += dReb * 0.35;
+        if (Math.abs(dReb) >= 6) reasons.push(`Ribaund üstünlüğü: ${dReb > 0 ? 'Ev' : 'Dep'} (+${Math.abs(dReb)})`);
+      }
+      if (hAst != null && aAst != null && Math.abs(hAst - aAst) >= 5) {
+        momSpread += (hAst - aAst) * 0.20;
+        reasons.push(`Top paylaşımı (Asist): ${hAst > aAst ? 'Ev' : 'Dep'}`);
+      }
+      if (hFoul != null && aFoul != null && (hFoul + aFoul) / Math.max(1, played / 12) >= 11) {
+        momTotal += 2.0;
+        reasons.push('Yüksek faul sayısı (serbest atıştan ek sayı)');
+      }
+    }
+
+    const diff = (h - a) + (edge + momSpread) * f;
+    const wLive = Math.min(0.75, 1 - f);
+    const livePacePerMin = (h + a) / played;
+    const perMin = (1 - wLive) * (pre / T) + wLive * livePacePerMin;
+    const projTotal = h + a + perMin * rem + momTotal * f;
+
+    const sigM = l.baseStd * 0.75 * Math.sqrt(Math.max(0.05, f));
+    const sigT = l.baseStd * Math.sqrt(Math.max(0.05, f));
+
+    const pHome = rem > 0 ? Phi(diff / sigM) : (h > a ? 1 : h < a ? 0 : 0.5);
+    const pAway = 1 - pHome;
+    const pOver = rem > 0 ? Phi((projTotal - pre) / sigT) : (h + a > pre ? 1 : 0);
+    const pUnder = 1 - pOver;
+
+    const picks = [
+      { label: 'MS 1 (Ev Kazanır)', prob: pHome * 100 },
+      { label: 'MS 2 (Dep Kazanır)', prob: pAway * 100 },
+      { label: `${pre} ÜST`, prob: pOver * 100 },
+      { label: `${pre} ALT`, prob: pUnder * 100 }
+    ].sort((x, y) => y.prob - x.prob);
+
+    const best = picks[0];
+    const conf = best.prob >= 75 ? '🔥 ÇOK YÜKSEK' : best.prob >= 62 ? '✅ YÜKSEK' : '⚠️ ORTA / RİSKLİ';
+    const confCls = best.prob >= 75 ? 'text-emerald-400' : best.prob >= 62 ? 'text-sky-300' : 'text-amber-300';
+
     if ($('ekOut')) {
-      $('ekOut').innerHTML = `Ev <b>%${(p * 100).toFixed(1)}</b> • Dep <b>%${(100 - p * 100).toFixed(1)}</b><br>Tahmini toplam <b>${total.toFixed(1)}</b> • ${pre} Üst <b>%${(o * 100).toFixed(1)}</b>`;
+      $('ekOut').innerHTML = `
+        <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-2.5 space-y-1.5 mt-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-300">Canlı Gidişat Projeksiyonu</span>
+            <span class="text-[10px] font-extrabold ${confCls}">${conf}</span>
+          </div>
+          <div class="text-xs text-white">
+            Ev <b>%${(pHome * 100).toFixed(1)}</b> • Dep <b>%${(pAway * 100).toFixed(1)}</b>
+            &nbsp;|&nbsp; Toplam: <b>${projTotal.toFixed(1)}</b> (${pre} Üst <b>%${(pOver * 100).toFixed(1)}</b>)
+          </div>
+          <div class="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1.5 text-xs text-emerald-300">
+            🎯 <b>En Yüksek İhtimal:</b> ${best.label} (<b>%${best.prob.toFixed(1)}</b>)
+          </div>
+          ${reasons.length ? `<div class="text-[10px] text-slate-300 pt-0.5">• ${reasons.join('<br>• ')}</div>` : '<div class="text-[10px] text-slate-400">Canlı kutu istatistiği için yukarıdan bir ESPN maçı seçin.</div>'}
+        </div>`;
     }
   }
 
@@ -1471,8 +1560,9 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   async function livePick() {
+    LIVE_BOX = { h: null, a: null };
     const e = events.find(x => x.id === $('ekSel')?.value);
-    if (!e) return;
+    if (!e) { liveCalc(); return; }
     const l = LEAGUES[state.activeLeague] || LEAGUES.NBA;
     const c = e.competitions?.[0]?.competitors || [];
     const s = e.status;
@@ -1490,7 +1580,24 @@ window.addEventListener("DOMContentLoaded", () => {
     $('ekStats').textContent = '';
     try {
       const d = await fetchJsonWithFallback(`https://site.api.espn.com/apis/site/v2/sports/basketball/${SLUG[state.activeLeague]}/summary?event=${e.id}`);
-      $('ekStats').innerHTML = (d.boxscore?.teams || []).map(t =>
+      const teams = d.boxscore?.teams || [];
+      const extract = t => {
+        const st = t?.statistics || [];
+        return {
+          fg: parseStat(st, /fieldGoalPct|^FG$/i),
+          p3: parseStat(st, /threePointFieldGoalPct|^3PT$/i),
+          reb: parseStat(st, /totalRebounds|^Rebounds$/i),
+          ast: parseStat(st, /^assists$|^Assists$/i),
+          tov: parseStat(st, /totalTurnovers|^Turnovers$/i),
+          foul: parseStat(st, /fouls/i)
+        };
+      };
+      if (teams.length >= 2) {
+        LIVE_BOX.a = extract(teams[0]);
+        LIVE_BOX.h = extract(teams[1]);
+        liveCalc();
+      }
+      $('ekStats').innerHTML = teams.map(t =>
         `<div><b>${esc(t.team.abbreviation)}</b>: ${(t.statistics || [])
           .filter(x => /^(FG|3PT|Rebounds|Assists|Turnovers|Fouls)/.test(x.label))
           .map(x => `${esc(x.label)} ${esc(x.displayValue)}`).join(' • ')}</div>`
