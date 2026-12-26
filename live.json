@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-26T18:20:39.974Z",
+  "updatedAt": "2026-12-26T20:50:56.860Z",
   "events": [
     {
       "id": "401910187",
       "league": "NBA",
-      "state": "in",
-      "detail": "7:53 - 1st",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Washington Wizards",
       "awayTeam": "Portland Trail Blazers",
-      "homeOrtg": 109.8,
-      "homeDrtg": 116,
+      "homeOrtg": 110.2,
+      "homeDrtg": 115.9,
       "awayOrtg": 113.8,
-      "awayDrtg": 111.3,
-      "scoreH": 13,
-      "scoreA": 6,
-      "period": 1,
-      "remMin": 7.9,
+      "awayDrtg": 111.7,
+      "scoreH": 123,
+      "scoreA": 113,
+      "period": 4,
+      "remMin": 12,
       "totalLine": 224.5
     },
     {
       "id": "401910188",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/26 - 3:30 PM EST",
+      "state": "in",
+      "detail": "8:12 - 1st",
       "homeTeam": "Atlanta Hawks",
       "awayTeam": "Charlotte Hornets",
       "homeOrtg": 115.2,
       "homeDrtg": 112.3,
       "awayOrtg": 105.6,
       "awayDrtg": 109.5,
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 14,
+      "scoreA": 9,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 211.5
+      "remMin": 8.2,
+      "totalLine": 224.5
     },
     {
       "id": "401910189",
@@ -67,7 +67,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 225.5
+      "totalLine": 223.5
     },
     {
       "id": "401910191",
@@ -118,7 +118,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 221.5
+      "totalLine": 220.5
     },
     {
       "id": "401910194",
