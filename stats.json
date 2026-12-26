@@ -1,17 +1,19 @@
 {
-  "updatedAt": "2026-12-26T00:27:04.866Z",
-  "count": 21,
-  "matchedCount": 13,
+  "updatedAt": "2026-12-26T06:27:32.144Z",
+  "count": 27,
+  "matchedCount": 19,
   "teams": {
     "sydneykings": {
-      "name": "sydneykings",
+      "name": "Sydney Kings",
+      "league": "NBL",
       "ortg": 115.5,
       "drtg": 105.9,
       "pace": 82.9,
       "source": "static"
     },
     "melbourneunited": {
-      "name": "melbourneunited",
+      "name": "Melbourne United",
+      "league": "NBL",
       "ortg": 121,
       "drtg": 112.7,
       "pace": 82.9,
@@ -978,11 +980,12 @@
       "source": "espn_nba"
     },
     "washingtonwizards": {
-      "name": "washingtonwizards",
+      "name": "Washington Wizards",
+      "league": "NBA",
       "ortg": 109.8,
       "drtg": 116,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "wizards": {
@@ -994,11 +997,12 @@
       "source": "espn_nba"
     },
     "brooklynnets": {
-      "name": "brooklynnets",
+      "name": "Brooklyn Nets",
+      "league": "NBA",
       "ortg": 110.7,
       "drtg": 115.1,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "nets": {
@@ -1010,11 +1014,12 @@
       "source": "espn_nba"
     },
     "charlottehornets": {
-      "name": "charlottehornets",
+      "name": "Charlotte Hornets",
+      "league": "NBA",
       "ortg": 105.6,
       "drtg": 109.5,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "hornets": {
@@ -1026,11 +1031,12 @@
       "source": "espn_nba"
     },
     "torontoraptors": {
-      "name": "torontoraptors",
+      "name": "Toronto Raptors",
+      "league": "NBA",
       "ortg": 112.2,
       "drtg": 113.3,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "raptors": {
@@ -1042,11 +1048,12 @@
       "source": "espn_nba"
     },
     "chicagobulls": {
-      "name": "chicagobulls",
+      "name": "Chicago Bulls",
+      "league": "NBA",
       "ortg": 116.8,
       "drtg": 119.8,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "bulls": {
@@ -1058,11 +1065,12 @@
       "source": "espn_nba"
     },
     "indianapacers": {
-      "name": "indianapacers",
+      "name": "Indiana Pacers",
+      "league": "NBA",
       "ortg": 114.7,
       "drtg": 113.6,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "pacers": {
@@ -1106,11 +1114,12 @@
       "source": "espn_nba"
     },
     "orlandomagic": {
-      "name": "orlandomagic",
+      "name": "Orlando Magic",
+      "league": "NBA",
       "ortg": 110.5,
       "drtg": 110.1,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "magic": {
@@ -1122,11 +1131,12 @@
       "source": "espn_nba"
     },
     "detroitpistons": {
-      "name": "detroitpistons",
+      "name": "Detroit Pistons",
+      "league": "NBA",
       "ortg": 112.2,
       "drtg": 109.2,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "pistons": {
@@ -1138,11 +1148,12 @@
       "source": "espn_nba"
     },
     "atlantahawks": {
-      "name": "atlantahawks",
+      "name": "Atlanta Hawks",
+      "league": "NBA",
       "ortg": 115.2,
       "drtg": 112.3,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "hawks": {
@@ -1154,18 +1165,17 @@
       "source": "espn_nba"
     },
     "philadelphia76ers": {
-      "name": "Philadelphia 76ers",
-      "league": "NBA",
-      "ortg": 111.2,
-      "drtg": 113.3,
-      "gp": 1,
+      "name": "philadelphia76ers",
+      "ortg": 111.7,
+      "drtg": 113,
       "pace": 99.2,
+      "gp": 1,
       "source": "espn_nba"
     },
     "76ers": {
       "name": "76ers",
-      "ortg": 111.2,
-      "drtg": 113.3,
+      "ortg": 111.7,
+      "drtg": 113,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1235,11 +1245,12 @@
       "source": "espn_nba"
     },
     "neworleanspelicans": {
-      "name": "neworleanspelicans",
+      "name": "New Orleans Pelicans",
+      "league": "NBA",
       "ortg": 113.2,
       "drtg": 119.6,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "pelicans": {
@@ -1251,11 +1262,12 @@
       "source": "espn_nba"
     },
     "utahjazz": {
-      "name": "utahjazz",
+      "name": "Utah Jazz",
+      "league": "NBA",
       "ortg": 112.3,
       "drtg": 118.3,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "jazz": {
@@ -1267,28 +1279,28 @@
       "source": "espn_nba"
     },
     "goldenstatewarriors": {
-      "name": "Golden State Warriors",
-      "league": "NBA",
-      "ortg": 114.1,
+      "name": "goldenstatewarriors",
+      "ortg": 114,
       "drtg": 114.7,
-      "gp": 1,
       "pace": 99.2,
+      "gp": 1,
       "source": "espn_nba"
     },
     "warriors": {
       "name": "warriors",
-      "ortg": 114.1,
+      "ortg": 114,
       "drtg": 114.7,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "phoenixsuns": {
-      "name": "phoenixsuns",
+      "name": "Phoenix Suns",
+      "league": "NBA",
       "ortg": 112.9,
       "drtg": 114.5,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "suns": {
@@ -1300,45 +1312,28 @@
       "source": "espn_nba"
     },
     "oklahomacitythunder": {
-      "name": "Oklahoma City Thunder",
-      "league": "NBA",
-      "ortg": 114.1,
-      "drtg": 111.7,
-      "gp": 1,
+      "name": "oklahomacitythunder",
+      "ortg": 114.2,
+      "drtg": 111.6,
       "pace": 99.2,
+      "gp": 1,
       "source": "espn_nba"
     },
     "thunder": {
       "name": "thunder",
-      "ortg": 114.1,
-      "drtg": 111.7,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "denvernuggets": {
-      "name": "Denver Nuggets",
-      "league": "NBA",
-      "ortg": 117,
-      "drtg": 115.8,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "nuggets": {
-      "name": "nuggets",
-      "ortg": 117,
-      "drtg": 115.8,
+      "ortg": 114.2,
+      "drtg": 111.6,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "portlandtrailblazers": {
-      "name": "portlandtrailblazers",
+      "name": "Portland Trail Blazers",
+      "league": "NBA",
       "ortg": 113.8,
       "drtg": 111.3,
-      "pace": 99.2,
       "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "trailblazers": {
@@ -1349,12 +1344,29 @@
       "gp": 1,
       "source": "espn_nba"
     },
-    "dallasmavericks": {
-      "name": "dallasmavericks",
-      "ortg": 115.3,
-      "drtg": 112.8,
+    "denvernuggets": {
+      "name": "denvernuggets",
+      "ortg": 117,
+      "drtg": 115.5,
       "pace": 99.2,
       "gp": 1,
+      "source": "espn_nba"
+    },
+    "nuggets": {
+      "name": "nuggets",
+      "ortg": 117,
+      "drtg": 115.5,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "dallasmavericks": {
+      "name": "Dallas Mavericks",
+      "league": "NBA",
+      "ortg": 115.3,
+      "drtg": 112.8,
+      "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "mavericks": {
@@ -1365,35 +1377,35 @@
       "gp": 1,
       "source": "espn_nba"
     },
-    "memphisgrizzlies": {
-      "name": "memphisgrizzlies",
-      "ortg": 116.4,
-      "drtg": 109.6,
+    "minnesotatimberwolves": {
+      "name": "minnesotatimberwolves",
+      "ortg": 116.2,
+      "drtg": 109.5,
       "pace": 99.2,
       "gp": 1,
+      "source": "espn_nba"
+    },
+    "timberwolves": {
+      "name": "timberwolves",
+      "ortg": 116.2,
+      "drtg": 109.5,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "memphisgrizzlies": {
+      "name": "Memphis Grizzlies",
+      "league": "NBA",
+      "ortg": 116.4,
+      "drtg": 109.6,
+      "gp": 1,
+      "pace": 99.2,
       "source": "espn_nba"
     },
     "grizzlies": {
       "name": "grizzlies",
       "ortg": 116.4,
       "drtg": 109.6,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "minnesotatimberwolves": {
-      "name": "Minnesota Timberwolves",
-      "league": "NBA",
-      "ortg": 116.5,
-      "drtg": 109.3,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "timberwolves": {
-      "name": "timberwolves",
-      "ortg": 116.5,
-      "drtg": 109.3,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1415,18 +1427,17 @@
       "source": "espn_nba"
     },
     "losangeleslakers": {
-      "name": "Los Angeles Lakers",
-      "league": "NBA",
-      "ortg": 118.1,
-      "drtg": 113.3,
-      "gp": 1,
+      "name": "losangeleslakers",
+      "ortg": 117.7,
+      "drtg": 113.7,
       "pace": 99.2,
+      "gp": 1,
       "source": "espn_nba"
     },
     "lakers": {
       "name": "lakers",
-      "ortg": 118.1,
-      "drtg": 113.3,
+      "ortg": 117.7,
+      "drtg": 113.7,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1526,6 +1537,15 @@
       "drtg": 113.2,
       "pace": 73.5,
       "source": "static_fuzzy"
+    },
+    "losangelesclippers": {
+      "name": "Los Angeles Clippers",
+      "league": "NBA",
+      "ortg": 109.2,
+      "drtg": 116.8,
+      "gp": 1,
+      "pace": 99.2,
+      "source": "espn_nba_fuzzy"
     },
     "virginiacavaliers": {
       "name": "Virginia Cavaliers",
@@ -1747,64 +1767,168 @@
       "isSynthetic": false
     },
     {
-      "id": "auto-dfd908bad3a3bfcae9e08bf128273b18",
+      "id": "auto-de67d90d643a0a3e7b6c41da95a1a0a5",
       "league": "NBA",
-      "homeTeam": "Los Angeles Lakers",
-      "awayTeam": "Philadelphia 76ers",
-      "commenceTime": "2026-12-25T22:14:00Z",
-      "ml1": 23,
-      "ml2": 1.01,
+      "homeTeam": "Washington Wizards",
+      "awayTeam": "Portland Trail Blazers",
+      "commenceTime": "2026-12-26T18:10:00Z",
+      "ml1": 2.84,
+      "ml2": 1.46,
+      "spreadLine": 6,
+      "spreadOdds1": 1.92,
+      "spreadOdds2": 1.95,
+      "totalLine": 222.5,
+      "overOdds": 1.88,
+      "underOdds": 1.94,
+      "homeOrtg": 109.8,
+      "homeDrtg": 116,
+      "awayOrtg": 113.8,
+      "awayDrtg": 111.3,
+      "hasStats": true,
+      "isSynthetic": false
+    },
+    {
+      "id": "auto-9309de3312832381732f0c61d63dbf50",
+      "league": "NBA",
+      "homeTeam": "Atlanta Hawks",
+      "awayTeam": "Charlotte Hornets",
+      "commenceTime": "2026-12-26T20:40:00Z",
+      "ml1": 1.48,
+      "ml2": 2.5,
       "spreadOdds1": 1.88,
       "spreadOdds2": 1.88,
-      "totalLine": 0,
-      "overOdds": 1.88,
-      "underOdds": 1.88,
-      "homeOrtg": 118.1,
-      "homeDrtg": 113.3,
-      "awayOrtg": 111.2,
+      "totalLine": 215.5,
+      "overOdds": 1.85,
+      "underOdds": 1.82,
+      "homeOrtg": 115.2,
+      "homeDrtg": 112.3,
+      "awayOrtg": 105.6,
+      "awayDrtg": 109.5,
+      "hasStats": true,
+      "isSynthetic": false
+    },
+    {
+      "id": "auto-6d44f442ccd625d5aa74066003030039",
+      "league": "NBA",
+      "homeTeam": "Utah Jazz",
+      "awayTeam": "Indiana Pacers",
+      "commenceTime": "2026-12-26T22:10:00Z",
+      "ml1": 2.3,
+      "ml2": 1.67,
+      "spreadLine": 3,
+      "spreadOdds1": 1.92,
+      "spreadOdds2": 1.92,
+      "totalLine": 233,
+      "overOdds": 1.92,
+      "underOdds": 1.92,
+      "homeOrtg": 112.3,
+      "homeDrtg": 118.3,
+      "awayOrtg": 114.7,
+      "awayDrtg": 113.6,
+      "hasStats": true,
+      "isSynthetic": false
+    },
+    {
+      "id": "auto-d9c0710852c86a326f1fc450fb4c25cd",
+      "league": "NBA",
+      "homeTeam": "Brooklyn Nets",
+      "awayTeam": "New Orleans Pelicans",
+      "commenceTime": "2026-12-26T23:10:00Z",
+      "ml1": 1.77,
+      "ml2": 2.1,
+      "spreadLine": -2,
+      "spreadOdds1": 1.92,
+      "spreadOdds2": 1.92,
+      "totalLine": 225.5,
+      "overOdds": 1.92,
+      "underOdds": 1.92,
+      "homeOrtg": 110.7,
+      "homeDrtg": 115.1,
+      "awayOrtg": 113.2,
+      "awayDrtg": 119.6,
+      "hasStats": true,
+      "isSynthetic": false
+    },
+    {
+      "id": "auto-a6fc2e76df6f3a0287aa5dd686ed7adf",
+      "league": "NBA",
+      "homeTeam": "Orlando Magic",
+      "awayTeam": "Toronto Raptors",
+      "commenceTime": "2026-12-27T00:10:00Z",
+      "ml1": 1.62,
+      "ml2": 2.35,
+      "spreadLine": -3.5,
+      "spreadOdds1": 1.92,
+      "spreadOdds2": 1.92,
+      "totalLine": 215.5,
+      "overOdds": 1.92,
+      "underOdds": 1.92,
+      "homeOrtg": 110.5,
+      "homeDrtg": 110.1,
+      "awayOrtg": 112.2,
       "awayDrtg": 113.3,
       "hasStats": true,
       "isSynthetic": false
     },
     {
-      "id": "auto-2b7218aa25cf98318a40e6f2469a5c5d",
+      "id": "auto-3301eda55963f5f3b07831c63daf38c8",
       "league": "NBA",
-      "homeTeam": "Minnesota Timberwolves",
-      "awayTeam": "Oklahoma City Thunder",
-      "commenceTime": "2026-12-26T01:10:00Z",
-      "ml1": 1.56,
-      "ml2": 2.55,
-      "spreadLine": -4.5,
-      "spreadOdds1": 1.89,
-      "spreadOdds2": 1.91,
+      "homeTeam": "Chicago Bulls",
+      "awayTeam": "Detroit Pistons",
+      "commenceTime": "2026-12-27T01:10:00Z",
+      "ml1": 2.46,
+      "ml2": 1.64,
+      "spreadOdds1": 1.88,
+      "spreadOdds2": 1.88,
       "totalLine": 0,
       "overOdds": 1.88,
       "underOdds": 1.88,
-      "homeOrtg": 116.5,
-      "homeDrtg": 109.3,
-      "awayOrtg": 114.1,
-      "awayDrtg": 111.7,
+      "homeOrtg": 116.8,
+      "homeDrtg": 119.8,
+      "awayOrtg": 112.2,
+      "awayDrtg": 109.2,
       "hasStats": true,
       "isSynthetic": false
     },
     {
-      "id": "auto-85a2379bc49135f2759709e55af0c4c6",
+      "id": "auto-c93e7c4124dedbbbdae8c014f49b46ce",
       "league": "NBA",
-      "homeTeam": "Golden State Warriors",
-      "awayTeam": "Denver Nuggets",
-      "commenceTime": "2026-12-26T03:40:00Z",
-      "ml1": 2.55,
-      "ml2": 1.56,
-      "spreadLine": 4.5,
-      "spreadOdds1": 1.88,
-      "spreadOdds2": 1.92,
-      "totalLine": 0,
-      "overOdds": 1.88,
-      "underOdds": 1.88,
-      "homeOrtg": 114.1,
-      "homeDrtg": 114.7,
-      "awayOrtg": 117,
-      "awayDrtg": 115.8,
+      "homeTeam": "Dallas Mavericks",
+      "awayTeam": "Phoenix Suns",
+      "commenceTime": "2026-12-27T01:10:00Z",
+      "ml1": 1.65,
+      "ml2": 2.36,
+      "spreadLine": -4,
+      "spreadOdds1": 2.03,
+      "spreadOdds2": 1.87,
+      "totalLine": 222.5,
+      "overOdds": 1.97,
+      "underOdds": 1.9,
+      "homeOrtg": 115.3,
+      "homeDrtg": 112.8,
+      "awayOrtg": 112.9,
+      "awayDrtg": 114.5,
+      "hasStats": true,
+      "isSynthetic": false
+    },
+    {
+      "id": "auto-ab2c8ee57af001c27ae4db05e15e3b00",
+      "league": "NBA",
+      "homeTeam": "Los Angeles Clippers",
+      "awayTeam": "Memphis Grizzlies",
+      "commenceTime": "2026-12-27T03:40:00Z",
+      "ml1": 3.6,
+      "ml2": 1.29,
+      "spreadLine": 8.5,
+      "spreadOdds1": 1.91,
+      "spreadOdds2": 1.91,
+      "totalLine": 220.5,
+      "overOdds": 1.91,
+      "underOdds": 1.91,
+      "homeOrtg": 109.2,
+      "homeDrtg": 116.8,
+      "awayOrtg": 116.4,
+      "awayDrtg": 109.6,
       "hasStats": true,
       "isSynthetic": false
     },
@@ -1814,8 +1938,8 @@
       "homeTeam": "Tasmania JackJumpers",
       "awayTeam": "S.E. Melbourne Phoenix",
       "commenceTime": "2026-12-26T08:36:00Z",
-      "ml1": 1.69,
-      "ml2": 1.83,
+      "ml1": 1.66,
+      "ml2": 1.86,
       "spreadOdds1": 1.88,
       "spreadOdds2": 1.88,
       "totalLine": 0,
@@ -1837,8 +1961,8 @@
       "ml1": 1.53,
       "ml2": 2.46,
       "spreadLine": -4.5,
-      "spreadOdds1": 1.93,
-      "spreadOdds2": 1.85,
+      "spreadOdds1": 1.9,
+      "spreadOdds2": 1.87,
       "totalLine": 189.5,
       "overOdds": 1.87,
       "underOdds": 1.9,
@@ -1855,7 +1979,7 @@
       "homeTeam": "Brisbane Bullets",
       "awayTeam": "Cairns Taipans",
       "commenceTime": "2026-12-27T06:06:00Z",
-      "ml1": 1.72,
+      "ml1": 1.74,
       "ml2": 1.73,
       "spreadOdds1": 1.88,
       "spreadOdds2": 1.88,
@@ -1866,6 +1990,26 @@
       "homeDrtg": 120.5,
       "awayOrtg": 113.8,
       "awayDrtg": 117.4,
+      "hasStats": true,
+      "isSynthetic": false
+    },
+    {
+      "id": "auto-36709adcd363e7a66b1f5f8ae2468a9b",
+      "league": "NBL",
+      "homeTeam": "Sydney Kings",
+      "awayTeam": "Melbourne United",
+      "commenceTime": "2026-12-29T08:36:00Z",
+      "ml1": 1.57,
+      "ml2": 1.91,
+      "spreadOdds1": 1.88,
+      "spreadOdds2": 1.88,
+      "totalLine": 0,
+      "overOdds": 1.88,
+      "underOdds": 1.88,
+      "homeOrtg": 115.5,
+      "homeDrtg": 105.9,
+      "awayOrtg": 121,
+      "awayDrtg": 112.7,
       "hasStats": true,
       "isSynthetic": false
     },
