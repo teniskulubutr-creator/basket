@@ -354,8 +354,7 @@
       <button data-tab="fatigue" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 font-medium"><i data-lucide="heart-pulse" class="w-5 h-5"></i><span class="text-[10px]">Sakatlık</span></button>
       <button data-tab="bankroll" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 font-medium"><i data-lucide="wallet" class="w-5 h-5"></i><span class="text-[10px]">Kasa</span></button>
     </div>
-  </nav>
-  <script>
+  </nav>  <script>
 // ==================== YARDIMCILAR ====================
 const loadStore = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 const normName = s => String(s || '').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(bc|kk|bk|sc|club|basketball|basket)\b/g, ' ').replace(/[^a-z0-9]/g, '');
@@ -708,11 +707,7 @@ function renderAnalysisResult(res) {
   const vbContainer = document.getElementById("resValueBets");
   const bankroll = parseFloat(document.getElementById("inBankroll").value || "10000");
 
-  if (res.isSynthetic) {
-    vbContainer.innerHTML = `<div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-300 text-center">Takım istatistiği (ESPN/özel) bulunamadığı için +EV ve kasa önerisi devre dışı bırakıldı.</div>`;
-  } else if (res.recs.length === 0) {
-    vbContainer.innerHTML = `<div class="rounded-xl bg-slate-800/50 p-3 text-xs text-slate-400 text-center">Bu baremlerde +EV eşiği aşılmadı; MS ve Tahmini Skor rehberini kullanabilirsin.</div>`;
-  } else {
+  if (res.recs.length > 0) {
     vbContainer.innerHTML = res.recs.map((r, idx) => {
       const stakeTl = Math.round((bankroll * r.stakePct) / 100);
       return `
@@ -741,6 +736,22 @@ function renderAnalysisResult(res) {
         showToast("Tahmin Kasa & Kupon sekmesine eklendi!");
       });
     });
+  } else {
+    const favTeam = isHomeFav ? res.homeName : res.awayName;
+    const favPct = Math.max(res.homeWinProb, res.awayWinProb).toFixed(1);
+    const absSpread = Math.abs(res.spread).toFixed(1);
+    const hcpLine = (Math.floor(Math.abs(res.spread) * 2) / 2).toFixed(1);
+    const reason = res.isSynthetic
+      ? "Canlı büro oranı çekilmediği için (+EV hesaplanamadı)"
+      : "Büro oranlarında +%3 EV eşiği aşılmadı";
+    vbContainer.innerHTML = `
+      <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 space-y-1.5 text-xs">
+        <div class="font-bold text-amber-300">📊 Modelin Net Tercih Özeti <span class="font-normal text-slate-400">(${reason})</span></div>
+        <div class="text-slate-200">• <b>Taraf:</b> ${isHomeFav ? 'MS 1' : 'MS 2'} (${favTeam} <b>%${favPct}</b>)</div>
+        <div class="text-slate-200">• <b>Handikap:</b> ${favTeam} -${hcpLine} veya altı açılırsa değerli (Beklenen fark: <b>${absSpread}</b>)</div>
+        <div class="text-slate-200">• <b>Toplam Sayı:</b> Barem <b>${(res.expTotal - 2).toFixed(1)}</b> altındaysa <b>ÜST</b>, <b>${(res.expTotal + 2).toFixed(1)}</b> üstündeyse <b>ALT</b> (Tahmin: ${res.expTotal.toFixed(1)})</div>
+        <div class="text-[10px] text-slate-400 pt-1">Gerçek +EV &amp; Kelly hesabı için maç kartındaki <b>"Büro oranlarını gir"</b> butonundan oranları girebilirsin.</div>
+      </div>`;
   }
 
   renderSimChart(res.simFull, res.fullLine);
@@ -972,7 +983,7 @@ async function fetchLiveEspnScoreboard() {
         events: merged.filter(ev => {
           if (!ev?.id || seen.has(ev.id)) return false;
           seen.add(ev.id);
-          return (ev.status?.type?.state || '') !== 'post'; // Final (bitmiş) maçları gizle
+          return (ev.status?.type?.state || '') !== 'post';
         })
       };
       nbaStats = statsRes;
@@ -1171,10 +1182,10 @@ window.addEventListener("DOMContentLoaded", () => {
       alt, injuries: aInj
     };
     const markets = [
-      { type: "FULL_TOTAL", line: parseFloat(document.getElementById("inLineFull").value), over: parseFloat(document.getElementById("inOddsFullOver").value), under: parseFloat(document.getElementById("inOddsFullUnder").value) },
-      { type: "1H_TOTAL", line: parseFloat(document.getElementById("inLine1H").value), over: parseFloat(document.getElementById("inOdds1HOver").value), under: parseFloat(document.getElementById("inOdds1HUnder").value) },
-      { type: "Q1_TOTAL", line: parseFloat(document.getElementById("inLineQ1").value), over: parseFloat(document.getElementById("inOddsQ1Over").value), under: parseFloat(document.getElementById("inOddsQ1Under").value) },
-      { type: "Q4_TOTAL", line: parseFloat(document.getElementById("inLineQ4").value), over: parseFloat(document.getElementById("inOddsQ4Over").value), under: parseFloat(document.getElementById("inOddsQ4Under").value) }
+      { type: "FULL_TOTAL", line: parseFloat(document.getElementById("inLineFull").value), over: parseFloat(document.getElementById("inOddsFullOver").value), under: parseFloat(document.getElementById("inOddsFullUnder").value), real: true },
+      { type: "1H_TOTAL", line: parseFloat(document.getElementById("inLine1H").value), over: parseFloat(document.getElementById("inOdds1HOver").value), under: parseFloat(document.getElementById("inOdds1HUnder").value), real: true },
+      { type: "Q1_TOTAL", line: parseFloat(document.getElementById("inLineQ1").value), over: parseFloat(document.getElementById("inOddsQ1Over").value), under: parseFloat(document.getElementById("inOddsQ1Under").value), real: true },
+      { type: "Q4_TOTAL", line: parseFloat(document.getElementById("inLineQ4").value), over: parseFloat(document.getElementById("inOddsQ4Over").value), under: parseFloat(document.getElementById("inOddsQ4Under").value), real: true }
     ];
 
     state.activeLeague = lCode;
