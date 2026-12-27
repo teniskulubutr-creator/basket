@@ -36,7 +36,8 @@ const TEAM_ALIASES = {
   "valenciabasket": "valencia",
   "basquetgirona": "girona",
   "leymabasquet": "leymacoruna",
-  "unicajamalaga": "unicaja"
+  "unicajamalaga": "unicaja",
+  "dubaibasketball": "dubai"
 };
 
 const TEAM_STATS = {
@@ -71,6 +72,7 @@ const TEAM_STATS = {
   "asvel": { ortg: 110.2, drtg: 115.5, pace: 71.0 },
   "parisbasketball": { ortg: 114.0, drtg: 113.2, pace: 73.5 },
   "albaberlin": { ortg: 109.5, drtg: 116.5, pace: 72.0 },
+  "dubai": { ortg: 111.5, drtg: 112.0, pace: 72.5 },
 
   // --- EuroCup ---
   "besiktas": { ortg: 111.5, drtg: 109.0, pace: 72.5 },
@@ -415,6 +417,41 @@ async function fetchEspnLive(standingsMap) {
   }
 }
 
+async function fetchPlayerProps(sportKey, eventId) {
+  if (!API_KEY || sportKey !== 'basketball_nba') return [];
+  try {
+    const markets = 'player_points,player_rebounds,player_assists';
+    const url = `https://api.the-odds-api.com/v4/sports/${sportKey}/events/${eventId}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=us&markets=${markets}&oddsFormat=decimal`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      console.warn(`Props HTTP ${res.status} (${sportKey} ${eventId})`);
+      return [];
+    }
+    const data = await res.json();
+    const bm = (data.bookmakers && data.bookmakers[0]) || null;
+    if (!bm || !Array.isArray(bm.markets)) return [];
+
+    const propsMap = {};
+    for (const m of bm.markets) {
+      for (const o of (m.outcomes || [])) {
+        const player = o.description;
+        if (!player) continue;
+        if (!propsMap[player]) propsMap[player] = { player };
+        if (String(o.name).toLowerCase() === 'over') {
+          propsMap[player][`${m.key}_line`] = Number(o.point);
+          propsMap[player][`${m.key}_over`] = Number(o.price);
+        } else if (String(o.name).toLowerCase() === 'under') {
+          propsMap[player][`${m.key}_under`] = Number(o.price);
+        }
+      }
+    }
+    return Object.values(propsMap);
+  } catch (err) {
+    console.warn(`Props hatasi (${eventId}):`, err.message);
+    return [];
+  }
+}
+
 async function fetchApiBasketballFixtures(apiBasketMap, standingsMap) {
   const fixtures = [];
   if (!BASKET_API_KEY) return fixtures;
@@ -468,7 +505,8 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap) {
             awayDrtg: as?.drtg ?? null,
             awayPace: as?.pace ?? lg.pace,
             hasStats: !!(hs && as),
-            isSynthetic: !(hs && as)
+            isSynthetic: !(hs && as),
+            props: []
           });
         }
       } catch (err) {
@@ -567,6 +605,8 @@ async function fetchOdds(standingsMap, apiBasketMap) {
           if (hs) teams[normName(ev.home_team)] = { name: ev.home_team, league: sp.title, ...hs };
           if (as) teams[normName(ev.away_team)] = { name: ev.away_team, league: sp.title, ...as };
 
+          const props = sp.key === 'basketball_nba' ? await fetchPlayerProps(sp.key, ev.id) : [];
+
           matches.push({
             id: `auto-${ev.id}`,
             league: sp.title,
@@ -588,7 +628,8 @@ async function fetchOdds(standingsMap, apiBasketMap) {
             awayDrtg: as?.drtg ?? null,
             awayPace: as?.pace ?? null,
             hasStats,
-            isSynthetic: !hasStats
+            isSynthetic: !hasStats,
+            props
           });
         }
       }
@@ -609,6 +650,14 @@ async function fetchOdds(standingsMap, apiBasketMap) {
       existingPairs.add(pairKey);
     }
   }
+
+  // hasStats: true maçları en başa al, ardından tarihe göre sırala
+  matches.sort((a, b) => {
+    const ha = a.hasStats ? 1 : 0;
+    const hb = b.hasStats ? 1 : 0;
+    if (ha !== hb) return hb - ha;
+    return new Date(a.commenceTime || 0) - new Date(b.commenceTime || 0);
+  });
 
   fs.writeFileSync(OUT_FILE, JSON.stringify({
     updatedAt: new Date().toISOString(),
