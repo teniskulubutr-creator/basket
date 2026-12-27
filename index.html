@@ -908,8 +908,24 @@ async function fetchLiveEspnScoreboard() {
         const sData = await sRes.json();
         JSON_BASKET_TEAMS = sData.teams || {};
         const l = LEAGUES[state.activeLeague];
-        const keyMatch = { EUROLEAGUE: "euroleague", EUROCUP: "eurocup", BSL: "turkey", ACB: "spain", BBL: "germany", LBA: "italy", LNB: "france", ABA: "aba", KBL: "korea", NBL: "nbl", CBA: "china" }[state.activeLeague] || state.activeLeague.toLowerCase();
-        const matched = (sData.matches || []).filter(m => String(m.league || "").toLowerCase().includes(keyMatch));
+        const keyAliases = {
+          EUROLEAGUE: ["euroleague", "euro league", "el"],
+          EUROCUP: ["eurocup", "euro cup"],
+          BSL: ["turkey", "bsl", "turkiye", "super lig"],
+          ACB: ["spain", "acb", "endesa", "liga endesa", "esp"],
+          BBL: ["germany", "bbl", "easycredit"],
+          LBA: ["italy", "lba", "serie a", "lega basket", "ita"],
+          LNB: ["france", "lnb", "betclic", "pro a"],
+          ABA: ["aba", "admiralbet"],
+          KBL: ["korea", "kbl"],
+          NBL: ["nbl", "australia"],
+          CBA: ["china", "cba"]
+        };
+        const aliases = keyAliases[state.activeLeague] || [state.activeLeague.toLowerCase()];
+        const matched = (sData.matches || []).filter(m => {
+          const lg = String(m.league || "").toLowerCase();
+          return aliases.some(a => lg.includes(a));
+        });
         if (matched.length === 0) { renderMatchList(); showToast(`${state.activeLeague} için stats.json'da güncel maç yok.`); return; }
         const parsed = matched.map((m, idx) => {
           const hJson = findBasketTeam(m.homeTeam);
@@ -1419,8 +1435,13 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // ---- Gerçek oranlar (The Odds API) ----
   const KEYS = {
-    NBA: 'basketball_nba', EUROLEAGUE: 'basketball_euroleague',
-    NBL: 'basketball_nbl', WNBA: 'basketball_wnba', NCAA_M: 'basketball_ncaab'
+    NBA: 'basketball_nba',
+    EUROLEAGUE: 'basketball_euroleague',
+    NBL: 'basketball_nbl',
+    WNBA: 'basketball_wnba',
+    NCAA_M: 'basketball_ncaab',
+    ACB: 'basketball_spain_acb',
+    LBA: 'basketball_italy_lega_a'
   };
 
   async function fetchOdds() {
