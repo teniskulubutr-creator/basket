@@ -29,7 +29,14 @@ const TEAM_ALIASES = {
   "fcbayernmunchen": "bayernmunich",
   "besiktasjk": "besiktas",
   "pallacanestroolimpiamilano": "olimpiamilano",
-  "paris": "parisbasketball"
+  "paris": "parisbasketball",
+  "sanpabloburgos": "spburgos",
+  "morabancandorra": "andorra",
+  "lleida": "forcalleida",
+  "valenciabasket": "valencia",
+  "basquetgirona": "girona",
+  "leymabasquet": "leymacoruna",
+  "unicajamalaga": "unicaja"
 };
 
 const TEAM_STATS = {
@@ -104,6 +111,13 @@ const TEAM_STATS = {
   "girona": { ortg: 109.5, drtg: 114.0, pace: 74.0 },
   "granada": { ortg: 108.8, drtg: 114.5, pace: 73.8 },
   "leymacoruna": { ortg: 108.5, drtg: 115.0, pace: 74.2 },
+  "spburgos": { ortg: 110.5, drtg: 112.0, pace: 73.5 },
+  "andorra": { ortg: 110.2, drtg: 112.8, pace: 73.8 },
+  "forcalleida": { ortg: 108.8, drtg: 113.5, pace: 73.5 },
+  "obradoiro": { ortg: 109.5, drtg: 112.5, pace: 72.8 },
+  "leymabasquet": { ortg: 108.5, drtg: 115.0, pace: 74.2 },
+  "basquetgirona": { ortg: 109.5, drtg: 114.0, pace: 74.0 },
+  "valenciabasket": { ortg: 114.0, drtg: 107.5, pace: 73.2 },
 
   // --- Almanya BBL ---
   "bayernmunchen": { ortg: 116.0, drtg: 108.0, pace: 72.5 },
@@ -480,15 +494,18 @@ async function fetchOdds(standingsMap, apiBasketMap) {
 
       const keywords = [
         'nba', 'euroleague', 'eurocup', 'nbl', 'ncaab',
-        'turkey', 'bsl', 'spain', 'acb', 'endesa',
-        'italy', 'lba', 'lega', 'serie', 'germany', 'bbl',
-        'france', 'lnb', 'korea', 'kbl', 'china', 'cba', 'aba'
+        'turkey', 'bsl', 'spain', 'acb', 'endesa', 'leb',
+        'italy', 'lba', 'lega', 'serie', 'germany', 'bbl', 'prob',
+        'france', 'lnb', 'korea', 'kbl', 'china', 'cba', 'aba',
+        'greece', 'heba', 'poland', 'plk', 'denmark', 'basketligaen',
+        'czech', 'sweden', 'britain', 'slb', 'slovakia', 'extraliga',
+        'estonia', 'latvia', 'bnxt', 'russia'
       ];
       const selected = basketSports.filter(s => {
         const hay = `${s.key} ${s.title}`.toLowerCase();
         return keywords.some(kw => hay.includes(kw));
       });
-      const toFetch = (selected.length ? selected : basketSports).slice(0, 15);
+      const toFetch = (selected.length ? selected : basketSports).slice(0, 25);
 
       for (const sp of toFetch) {
         const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=eu&markets=h2h,spreads,totals&oddsFormat=decimal`;
