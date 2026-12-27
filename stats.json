@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T14:22:24.416Z",
+  "updatedAt": "2026-12-27T15:24:15.829Z",
   "count": 0,
   "matchedCount": 0,
   "teams": {
@@ -435,6 +435,55 @@
       "ortg": 108.5,
       "drtg": 115,
       "pace": 74.2,
+      "source": "static"
+    },
+    "spburgos": {
+      "name": "spburgos",
+      "ortg": 110.5,
+      "drtg": 112,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "andorra": {
+      "name": "andorra",
+      "ortg": 110.2,
+      "drtg": 112.8,
+      "pace": 73.8,
+      "source": "static"
+    },
+    "forcalleida": {
+      "name": "forcalleida",
+      "ortg": 108.8,
+      "drtg": 113.5,
+      "pace": 73.5,
+      "source": "static"
+    },
+    "obradoiro": {
+      "name": "obradoiro",
+      "ortg": 109.5,
+      "drtg": 112.5,
+      "pace": 72.8,
+      "source": "static"
+    },
+    "leymabasquet": {
+      "name": "leymabasquet",
+      "ortg": 108.5,
+      "drtg": 115,
+      "pace": 74.2,
+      "source": "static"
+    },
+    "basquetgirona": {
+      "name": "basquetgirona",
+      "ortg": 109.5,
+      "drtg": 114,
+      "pace": 74,
+      "source": "static"
+    },
+    "valenciabasket": {
+      "name": "valenciabasket",
+      "ortg": 114,
+      "drtg": 107.5,
+      "pace": 73.2,
       "source": "static"
     },
     "bayernmunchen": {
