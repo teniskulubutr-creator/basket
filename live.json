@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:28:35.166Z",
+  "updatedAt": "2026-12-27T00:23:06.763Z",
   "events": [
     {
       "id": "401910187",
@@ -21,70 +21,70 @@
     {
       "id": "401910188",
       "league": "NBA",
-      "state": "in",
-      "detail": "8:01 - 4th",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Atlanta Hawks",
       "awayTeam": "Charlotte Hornets",
-      "homeOrtg": 115.2,
+      "homeOrtg": 114.9,
       "homeDrtg": 112.3,
-      "awayOrtg": 105.6,
+      "awayOrtg": 105.8,
       "awayDrtg": 109.5,
-      "scoreH": 98,
-      "scoreA": 97,
+      "scoreH": 107,
+      "scoreA": 111,
       "period": 4,
-      "remMin": 8,
+      "remMin": 12,
       "totalLine": 224.5
     },
     {
       "id": "401910189",
       "league": "NBA",
       "state": "in",
-      "detail": "3:37 - 1st",
+      "detail": "1:57 - 4th",
       "homeTeam": "Utah Jazz",
       "awayTeam": "Indiana Pacers",
       "homeOrtg": 112.3,
       "homeDrtg": 118.3,
       "awayOrtg": 114.7,
       "awayDrtg": 113.6,
-      "scoreH": 8,
-      "scoreA": 20,
-      "period": 1,
-      "remMin": 3.6,
+      "scoreH": 106,
+      "scoreA": 110,
+      "period": 4,
+      "remMin": 1.9,
       "totalLine": 224.5
     },
     {
       "id": "401910190",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/26 - 6:00 PM EST",
+      "state": "in",
+      "detail": "11:57 - 3rd",
       "homeTeam": "Brooklyn Nets",
       "awayTeam": "New Orleans Pelicans",
       "homeOrtg": 110.7,
       "homeDrtg": 115.1,
       "awayOrtg": 113.2,
       "awayDrtg": 119.6,
-      "scoreH": 0,
-      "scoreA": 0,
-      "period": 1,
-      "remMin": 12,
-      "totalLine": 223.5
+      "scoreH": 57,
+      "scoreA": 55,
+      "period": 3,
+      "remMin": 11.9,
+      "totalLine": 224.5
     },
     {
       "id": "401910191",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/26 - 7:00 PM EST",
+      "state": "in",
+      "detail": "6:52 - 1st",
       "homeTeam": "Orlando Magic",
       "awayTeam": "Toronto Raptors",
       "homeOrtg": 110.5,
       "homeDrtg": 110.1,
       "awayOrtg": 112.2,
       "awayDrtg": 113.3,
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 11,
+      "scoreA": 9,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 216.5
+      "remMin": 6.9,
+      "totalLine": 224.5
     },
     {
       "id": "401910192",
@@ -135,7 +135,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 222.5
+      "totalLine": 221.5
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:28:35.433Z",
+  "updatedAt": "2026-12-27T00:23:07.241Z",
   "count": 0,
   "matchedCount": 0,
   "teams": {
@@ -996,22 +996,6 @@
       "gp": 1,
       "source": "espn_nba"
     },
-    "charlottehornets": {
-      "name": "charlottehornets",
-      "ortg": 105.6,
-      "drtg": 109.5,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "hornets": {
-      "name": "hornets",
-      "ortg": 105.6,
-      "drtg": 109.5,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
     "torontoraptors": {
       "name": "torontoraptors",
       "ortg": 112.2,
@@ -1024,6 +1008,22 @@
       "name": "raptors",
       "ortg": 112.2,
       "drtg": 113.3,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "charlottehornets": {
+      "name": "charlottehornets",
+      "ortg": 105.8,
+      "drtg": 109.5,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "hornets": {
+      "name": "hornets",
+      "ortg": 105.8,
+      "drtg": 109.5,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1126,7 +1126,7 @@
     },
     "atlantahawks": {
       "name": "atlantahawks",
-      "ortg": 115.2,
+      "ortg": 114.9,
       "drtg": 112.3,
       "pace": 99.2,
       "gp": 1,
@@ -1134,7 +1134,7 @@
     },
     "hawks": {
       "name": "hawks",
-      "ortg": 115.2,
+      "ortg": 114.9,
       "drtg": 112.3,
       "pace": 99.2,
       "gp": 1,
