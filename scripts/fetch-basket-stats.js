@@ -245,6 +245,9 @@ async function fetchApiBasketballStandings() {
         continue;
       }
       const data = await res.json();
+      if (data.errors && Object.keys(data.errors).length > 0) {
+        console.warn(`API-Basketball standings hata (${lg.name}):`, JSON.stringify(data.errors));
+      }
       const groups = data.response || [];
       let count = 0;
 
@@ -424,8 +427,14 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap) {
         const res = await fetch(url, {
           headers: { 'x-apisports-key': BASKET_API_KEY }
         });
-        if (!res.ok) continue;
+        if (!res.ok) {
+          console.warn(`API-Basketball fikstur HTTP ${res.status} (${lg.name} ${date})`);
+          continue;
+        }
         const data = await res.json();
+        if (data.errors && Object.keys(data.errors).length > 0) {
+          console.warn(`API-Basketball fikstur hata (${lg.name} ${date}):`, JSON.stringify(data.errors));
+        }
         const games = data.response || [];
 
         for (const g of games) {
@@ -510,7 +519,10 @@ async function fetchOdds(standingsMap, apiBasketMap) {
       for (const sp of toFetch) {
         const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=eu&markets=h2h,spreads,totals&oddsFormat=decimal`;
         const res = await fetch(url);
-        if (!res.ok) continue;
+        if (!res.ok) {
+          console.warn(`The Odds API ${sp.key} HTTP ${res.status}`);
+          continue;
+        }
         const events = await res.json();
 
         for (const ev of events.slice(0, 15)) {
@@ -580,6 +592,8 @@ async function fetchOdds(standingsMap, apiBasketMap) {
           });
         }
       }
+    } else {
+      console.warn(`The Odds API sports HTTP ${spRes.status}`);
     }
   } else {
     console.log('ODDS_API_KEY tanimli degil, API-Basketball fikstur yedegi kullanilacak.');
