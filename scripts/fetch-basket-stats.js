@@ -205,6 +205,11 @@ const API_BASKETBALL_LEAGUES = [
   { id: 19, name: 'China CBA', pace: 92.5 }
 ];
 
+function getDateStr(offsetDays = 0) {
+  const d = new Date(Date.now() + offsetDays * 86400000);
+  return d.toISOString().slice(0, 10);
+}
+
 async function fetchApiBasketballStandings() {
   const map = {};
   if (!BASKET_API_KEY) {
@@ -212,7 +217,6 @@ async function fetchApiBasketballStandings() {
     return map;
   }
 
-  // Mevcut sezon: 2026-2027 (Aralık ayında sezon yılı)
   const season = '2026-2027';
   console.log(`API-Basketball standings cekiliyor (${season})...`);
 
@@ -394,6 +398,65 @@ async function fetchEspnLive(standingsMap) {
   }
 }
 
+async function fetchApiBasketballFixtures(apiBasketMap, standingsMap) {
+  const fixtures = [];
+  if (!BASKET_API_KEY) return fixtures;
+
+  const dates = [getDateStr(0), getDateStr(1)];
+  for (const lg of API_BASKETBALL_LEAGUES) {
+    for (const date of dates) {
+      try {
+        const url = `https://v1.basketball.api-sports.io/games?league=${lg.id}&season=2026-2027&date=${date}`;
+        const res = await fetch(url, {
+          headers: { 'x-apisports-key': BASKET_API_KEY }
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const games = data.response || [];
+
+        for (const g of games) {
+          const homeName = g?.teams?.home?.name;
+          const awayName = g?.teams?.away?.name;
+          if (!homeName || !awayName) continue;
+
+          const hs = findTeamStats(homeName, standingsMap, apiBasketMap, lg.name);
+          const as = findTeamStats(awayName, standingsMap, apiBasketMap, lg.name);
+
+          fixtures.push({
+            id: `ab-${g.id}`,
+            league: lg.name,
+            homeTeam: homeName,
+            awayTeam: awayName,
+            commenceTime: g.date,
+            homeScore: g?.scores?.home?.total ?? null,
+            awayScore: g?.scores?.away?.total ?? null,
+            ml1: null,
+            ml2: null,
+            spreadLine: null,
+            spreadOdds1: null,
+            spreadOdds2: null,
+            totalLine: 0,
+            overOdds: null,
+            underOdds: null,
+            homeOrtg: hs?.ortg ?? null,
+            homeDrtg: hs?.drtg ?? null,
+            homePace: hs?.pace ?? lg.pace,
+            awayOrtg: as?.ortg ?? null,
+            awayDrtg: as?.drtg ?? null,
+            awayPace: as?.pace ?? lg.pace,
+            hasStats: !!(hs && as),
+            isSynthetic: !(hs && as)
+          });
+        }
+      } catch (err) {
+        console.warn(`API-Basketball fixture hatasi (${lg.name} ${date}):`, err.message);
+      }
+    }
+  }
+  console.log(`API-Basketball fikstur: ${fixtures.length} mac bulundu.`);
+  return fixtures;
+}
+
 async function fetchOdds(standingsMap, apiBasketMap) {
   const teams = {};
   for (const [k, v] of Object.entries(TEAM_STATS)) {
@@ -406,111 +469,113 @@ async function fetchOdds(standingsMap, apiBasketMap) {
     teams[k] = { name: k, ortg: v.ortg, drtg: v.drtg, pace: NBA_AVG_PACE, gp: v.gp || 1, source: 'espn_nba' };
   }
 
-  if (!API_KEY) {
-    console.log('ODDS_API_KEY tanimli degil, mevcut stats.json korunuyor.');
-    if (!fs.existsSync(OUT_FILE)) {
-      fs.writeFileSync(OUT_FILE, JSON.stringify({ updatedAt: new Date().toISOString(), matches: [], teams }, null, 2));
-    }
-    return;
-  }
+  let matches = [];
 
-  console.log('Aktif basketbol ligleri aliniyor...');
-  const spRes = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(API_KEY)}`);
-  if (!spRes.ok) throw new Error(`Sports HTTP ${spRes.status}`);
-  const allSports = await spRes.json();
-  const basketSports = allSports.filter(s => String(s.group || '').toLowerCase() === 'basketball' && s.active);
+  if (API_KEY) {
+    console.log('Aktif basketbol ligleri aliniyor...');
+    const spRes = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(API_KEY)}`);
+    if (spRes.ok) {
+      const allSports = await spRes.json();
+      const basketSports = allSports.filter(s => String(s.group || '').toLowerCase() === 'basketball' && s.active);
 
-  const targetKeys = [
-    'basketball_nba',
-    'basketball_euroleague',
-    'basketball_eurocup',
-    'basketball_nbl',
-    'basketball_ncaab',
-    'basketball_germany_bbl',
-    'basketball_italy_lega_basket_serie_a',
-    'basketball_france_lnb',
-    'basketball_kbl'
-  ];
-  const selected = basketSports.filter(s => {
-    const t = s.title.toLowerCase();
-    return targetKeys.includes(s.key) ||
-      t.includes('turkey') || t.includes('spain') || t.includes('italy') ||
-      t.includes('germany') || t.includes('france') || t.includes('korea');
-  });
-  const toFetch = (selected.length ? selected : basketSports).slice(0, 12);
+      const keywords = [
+        'nba', 'euroleague', 'eurocup', 'nbl', 'ncaab',
+        'turkey', 'bsl', 'spain', 'acb', 'endesa',
+        'italy', 'lba', 'lega', 'serie', 'germany', 'bbl',
+        'france', 'lnb', 'korea', 'kbl', 'china', 'cba', 'aba'
+      ];
+      const selected = basketSports.filter(s => {
+        const hay = `${s.key} ${s.title}`.toLowerCase();
+        return keywords.some(kw => hay.includes(kw));
+      });
+      const toFetch = (selected.length ? selected : basketSports).slice(0, 15);
 
-  const matches = [];
-  for (const sp of toFetch) {
-    const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=eu&markets=h2h,spreads,totals&oddsFormat=decimal`;
-    const res = await fetch(url);
-    if (!res.ok) continue;
-    const events = await res.json();
+      for (const sp of toFetch) {
+        const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=eu&markets=h2h,spreads,totals&oddsFormat=decimal`;
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const events = await res.json();
 
-    for (const ev of events.slice(0, 15)) {
-      const bm = (ev.bookmakers && ev.bookmakers[0]) || null;
-      let ml1 = null, ml2 = null;
-      let spreadLine = null, spreadOdds1 = null, spreadOdds2 = null;
-      let totalLine = 0, overOdds = null, underOdds = null;
+        for (const ev of events.slice(0, 15)) {
+          const bm = (ev.bookmakers && ev.bookmakers[0]) || null;
+          let ml1 = null, ml2 = null;
+          let spreadLine = null, spreadOdds1 = null, spreadOdds2 = null;
+          let totalLine = 0, overOdds = null, underOdds = null;
 
-      if (bm && Array.isArray(bm.markets)) {
-        const h2h = bm.markets.find(m => m.key === 'h2h');
-        if (h2h?.outcomes) {
-          const o1 = h2h.outcomes.find(o => o.name === ev.home_team);
-          const o2 = h2h.outcomes.find(o => o.name === ev.away_team);
-          if (o1 && Number(o1.price) > 1) ml1 = Number(o1.price);
-          if (o2 && Number(o2.price) > 1) ml2 = Number(o2.price);
-        }
-        const spM = bm.markets.find(m => m.key === 'spreads');
-        if (spM?.outcomes) {
-          const s1 = spM.outcomes.find(o => o.name === ev.home_team);
-          const s2 = spM.outcomes.find(o => o.name === ev.away_team);
-          if (s1) { spreadLine = Number(s1.point); spreadOdds1 = Number(s1.price); }
-          if (s2) { spreadOdds2 = Number(s2.price); }
-        }
-        const totM = bm.markets.find(m => m.key === 'totals');
-        if (totM?.outcomes) {
-          const ov = totM.outcomes.find(o => String(o.name).toLowerCase() === 'over');
-          const un = totM.outcomes.find(o => String(o.name).toLowerCase() === 'under');
-          if (ov && Number(ov.point) > 100) {
-            totalLine = Number(ov.point);
-            overOdds = Number(ov.price);
+          if (bm && Array.isArray(bm.markets)) {
+            const h2h = bm.markets.find(m => m.key === 'h2h');
+            if (h2h?.outcomes) {
+              const o1 = h2h.outcomes.find(o => o.name === ev.home_team);
+              const o2 = h2h.outcomes.find(o => o.name === ev.away_team);
+              if (o1 && Number(o1.price) > 1) ml1 = Number(o1.price);
+              if (o2 && Number(o2.price) > 1) ml2 = Number(o2.price);
+            }
+            const spM = bm.markets.find(m => m.key === 'spreads');
+            if (spM?.outcomes) {
+              const s1 = spM.outcomes.find(o => o.name === ev.home_team);
+              const s2 = spM.outcomes.find(o => o.name === ev.away_team);
+              if (s1) { spreadLine = Number(s1.point); spreadOdds1 = Number(s1.price); }
+              if (s2) { spreadOdds2 = Number(s2.price); }
+            }
+            const totM = bm.markets.find(m => m.key === 'totals');
+            if (totM?.outcomes) {
+              const ov = totM.outcomes.find(o => String(o.name).toLowerCase() === 'over');
+              const un = totM.outcomes.find(o => String(o.name).toLowerCase() === 'under');
+              if (ov && Number(ov.point) > 100) {
+                totalLine = Number(ov.point);
+                overOdds = Number(ov.price);
+              }
+              if (un && totalLine > 100) {
+                underOdds = Number(un.price);
+              }
+            }
           }
-          if (un && totalLine > 100) {
-            underOdds = Number(un.price);
-          }
+
+          const hs = findTeamStats(ev.home_team, standingsMap, apiBasketMap, sp.key);
+          const as = findTeamStats(ev.away_team, standingsMap, apiBasketMap, sp.key);
+          const hasStats = !!(hs && as);
+
+          if (hs) teams[normName(ev.home_team)] = { name: ev.home_team, league: sp.title, ...hs };
+          if (as) teams[normName(ev.away_team)] = { name: ev.away_team, league: sp.title, ...as };
+
+          matches.push({
+            id: `auto-${ev.id}`,
+            league: sp.title,
+            homeTeam: ev.home_team,
+            awayTeam: ev.away_team,
+            commenceTime: ev.commence_time,
+            ml1,
+            ml2,
+            spreadLine,
+            spreadOdds1,
+            spreadOdds2,
+            totalLine,
+            overOdds,
+            underOdds,
+            homeOrtg: hs?.ortg ?? null,
+            homeDrtg: hs?.drtg ?? null,
+            homePace: hs?.pace ?? null,
+            awayOrtg: as?.ortg ?? null,
+            awayDrtg: as?.drtg ?? null,
+            awayPace: as?.pace ?? null,
+            hasStats,
+            isSynthetic: !hasStats
+          });
         }
       }
+    }
+  } else {
+    console.log('ODDS_API_KEY tanimli degil, API-Basketball fikstur yedegi kullanilacak.');
+  }
 
-      const hs = findTeamStats(ev.home_team, standingsMap, apiBasketMap, sp.key);
-      const as = findTeamStats(ev.away_team, standingsMap, apiBasketMap, sp.key);
-      const hasStats = !!(hs && as);
-
-      if (hs) teams[normName(ev.home_team)] = { name: ev.home_team, league: sp.title, ...hs };
-      if (as) teams[normName(ev.away_team)] = { name: ev.away_team, league: sp.title, ...as };
-
-      matches.push({
-        id: `auto-${ev.id}`,
-        league: sp.title,
-        homeTeam: ev.home_team,
-        awayTeam: ev.away_team,
-        commenceTime: ev.commence_time,
-        ml1,
-        ml2,
-        spreadLine,
-        spreadOdds1,
-        spreadOdds2,
-        totalLine,
-        overOdds,
-        underOdds,
-        homeOrtg: hs?.ortg ?? null,
-        homeDrtg: hs?.drtg ?? null,
-        homePace: hs?.pace ?? null,
-        awayOrtg: as?.ortg ?? null,
-        awayDrtg: as?.drtg ?? null,
-        awayPace: as?.pace ?? null,
-        hasStats,
-        isSynthetic: !hasStats
-      });
+  // The Odds API'den gelmeyen ligler (ACB, LBA, BSL vb.) için API-Basketball fikstür yedeği
+  const abFixtures = await fetchApiBasketballFixtures(apiBasketMap, standingsMap);
+  const existingPairs = new Set(matches.map(m => `${normName(m.homeTeam)}-${normName(m.awayTeam)}`));
+  for (const f of abFixtures) {
+    const pairKey = `${normName(f.homeTeam)}-${normName(f.awayTeam)}`;
+    if (!existingPairs.has(pairKey)) {
+      matches.push(f);
+      existingPairs.add(pairKey);
     }
   }
 
