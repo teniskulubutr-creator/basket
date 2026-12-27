@@ -1208,11 +1208,12 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script>
-// ==================== 8. COURTSCI EK MODÜLÜ (CANLI İSTATİSTİK, MOMENTUM & DİNAMİK BAREM) ====================
+// ==================== 8. COURTSCI EK MODÜLÜ (CANLI İSTATİSTİK, MOMENTUM, DİNAMİK & PERİYOT/İY BAREM) ====================
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const num = v => Number(String(v ?? '').replace(',', '.')) || 0;
+  const half = x => Math.round(x * 2) / 2;
   const Phi = z => {
     const t = 1 / (1 + 0.2316419 * Math.abs(z));
     const p = 0.3989423 * Math.exp(-z * z / 2) * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
@@ -1227,7 +1228,7 @@ window.addEventListener("DOMContentLoaded", () => {
     return a;
   };
 
-  // ---- Gerçek fikstür (25 Aralık 2026'da derlendi, saatler TSİ) ----
+  // ---- Gerçek fikstür ----
   const team = (name, L) => {
     const l = LEAGUES[L] || LEAGUES.NBA;
     return {
@@ -1346,6 +1347,36 @@ window.addEventListener("DOMContentLoaded", () => {
       simFull: Array.from({ length: 1000 }, (_, i) => total + sigT * inv((i + 0.5) / 1000)),
       fullLine: full?.line || Math.round(total * 2) / 2
     };
+  };
+
+  // ---- Maç öncesi raporda İY ve Periyot barem aralıklarını göster ----
+  const baseRenderAnalysis = renderAnalysisResult;
+  renderAnalysisResult = res => {
+    baseRenderAnalysis(res);
+    const grid = $('resPeriodsGrid');
+    if (!grid || !res?.periodsExp) return;
+    const isHalf = res.league?.periodType === 'half';
+    const labelMap = {
+      Q1_TOTAL: isHalf ? '1. Devre' : '1. Periyot',
+      Q2_TOTAL: isHalf ? '2. Devre' : '2. Periyot',
+      Q3_TOTAL: '3. Periyot',
+      Q4_TOTAL: '4. Periyot',
+      '1H_TOTAL': 'İlk Yarı (1Y)',
+      FULL_TOTAL: 'Tam Maç'
+    };
+    grid.innerHTML = Object.entries(res.periodsExp).map(([k, v]) => {
+      const margin = k === 'FULL_TOTAL' ? 2.0 : k === '1H_TOTAL' ? 1.5 : 1.0;
+      const lo = half(v - margin).toFixed(1);
+      const hi = half(v + margin).toFixed(1);
+      return `
+        <div class="rounded-xl bg-slate-800/60 p-2 border border-slate-700/50 text-center">
+          <div class="text-[10px] text-slate-400">${labelMap[k] || k}</div>
+          <div class="text-sm font-extrabold text-white mt-0.5">${v.toFixed(1)}</div>
+          <div class="text-[9px] text-slate-300 mt-1 leading-tight">
+            <span class="text-emerald-400">Üst ≤${lo}</span> • <span class="text-rose-400">Alt ≥${hi}</span>
+          </div>
+        </div>`;
+    }).join('');
   };
 
   // ---- Maç kartına "Büro oranlarını gir" ----
@@ -1513,7 +1544,13 @@ window.addEventListener("DOMContentLoaded", () => {
     const wLive = played >= 3 ? Math.min(0.85, 0.35 + 0.50 * (played / T)) : 0.15;
     const perMin = (1 - wLive) * (pre / T) + wLive * livePacePerMin;
     const projTotal = curTotal + perMin * rem + momTotal * Math.max(0.2, f);
-    const liveLine = Math.round(projTotal * 2) / 2;
+    const liveLine = half(projTotal);
+
+    // Canlı İY & Periyot önerilen barem aralıkları
+    const proj1H = projTotal * 0.495;
+    const projQ = projTotal / l.numPeriods;
+    const h1Lo = half(proj1H - 1.5).toFixed(1), h1Hi = half(proj1H + 1.5).toFixed(1);
+    const qLo = half(projQ - 1.0).toFixed(1), qHi = half(projQ + 1.0).toFixed(1);
 
     const diff = (h - a) + (edge + momSpread) * f;
     const sigM = l.baseStd * 0.75 * Math.sqrt(Math.max(0.05, f));
@@ -1553,6 +1590,16 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="text-xs text-sky-300">
             📊 Canlı Barem Tahmini: <b>${liveLine.toFixed(1)}</b> <span class="text-slate-400">(Maç öncesi: ${pre} • Üst %${(pOverPre * 100).toFixed(1)})</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px] pt-0.5">
+            <div class="rounded-lg bg-slate-900/70 border border-slate-700/70 px-2 py-1">
+              <div class="text-slate-400">İY Barem (Tahmin: <b>${proj1H.toFixed(1)}</b>)</div>
+              <div class="text-emerald-400">Üst ≤${h1Lo} <span class="text-slate-500">|</span> <span class="text-rose-400">Alt ≥${h1Hi}</span></div>
+            </div>
+            <div class="rounded-lg bg-slate-900/70 border border-slate-700/70 px-2 py-1">
+              <div class="text-slate-400">${l.numPeriods === 2 ? 'Devre' : 'Periyot'} (Tahmin: <b>${projQ.toFixed(1)}</b>)</div>
+              <div class="text-emerald-400">Üst ≤${qLo} <span class="text-slate-500">|</span> <span class="text-rose-400">Alt ≥${qHi}</span></div>
+            </div>
           </div>
           <div class="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1.5 text-xs text-emerald-300">
             🎯 <b>En Yüksek İhtimal:</b> ${best.label} (<b>%${best.prob.toFixed(1)}</b>)
