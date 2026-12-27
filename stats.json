@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:23:07.241Z",
+  "updatedAt": "2026-12-27T06:28:25.262Z",
   "count": 0,
   "matchedCount": 0,
   "teams": {
@@ -980,34 +980,34 @@
       "gp": 1,
       "source": "espn_nba"
     },
-    "brooklynnets": {
-      "name": "brooklynnets",
-      "ortg": 110.7,
-      "drtg": 115.1,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "nets": {
-      "name": "nets",
-      "ortg": 110.7,
-      "drtg": 115.1,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
     "torontoraptors": {
       "name": "torontoraptors",
-      "ortg": 112.2,
-      "drtg": 113.3,
+      "ortg": 111.3,
+      "drtg": 112.7,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "raptors": {
       "name": "raptors",
-      "ortg": 112.2,
-      "drtg": 113.3,
+      "ortg": 111.3,
+      "drtg": 112.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "brooklynnets": {
+      "name": "brooklynnets",
+      "ortg": 110.8,
+      "drtg": 115,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "nets": {
+      "name": "nets",
+      "ortg": 110.8,
+      "drtg": 115,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1030,32 +1030,16 @@
     },
     "chicagobulls": {
       "name": "chicagobulls",
-      "ortg": 116.8,
-      "drtg": 119.8,
+      "ortg": 116.5,
+      "drtg": 119.7,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "bulls": {
       "name": "bulls",
-      "ortg": 116.8,
-      "drtg": 119.8,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "indianapacers": {
-      "name": "indianapacers",
-      "ortg": 114.7,
-      "drtg": 113.6,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "pacers": {
-      "name": "pacers",
-      "ortg": 114.7,
-      "drtg": 113.6,
+      "ortg": 116.5,
+      "drtg": 119.7,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1072,6 +1056,22 @@
       "name": "cavaliers",
       "ortg": 116.3,
       "drtg": 117.8,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "indianapacers": {
+      "name": "indianapacers",
+      "ortg": 114.8,
+      "drtg": 113.7,
+      "pace": 99.2,
+      "gp": 1,
+      "source": "espn_nba"
+    },
+    "pacers": {
+      "name": "pacers",
+      "ortg": 114.8,
+      "drtg": 113.7,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1094,32 +1094,32 @@
     },
     "orlandomagic": {
       "name": "orlandomagic",
-      "ortg": 110.5,
-      "drtg": 110.1,
+      "ortg": 109.9,
+      "drtg": 109.3,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "magic": {
       "name": "magic",
-      "ortg": 110.5,
-      "drtg": 110.1,
+      "ortg": 109.9,
+      "drtg": 109.3,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "detroitpistons": {
       "name": "detroitpistons",
-      "ortg": 112.2,
-      "drtg": 109.2,
+      "ortg": 112.3,
+      "drtg": 109.1,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "pistons": {
       "name": "pistons",
-      "ortg": 112.2,
-      "drtg": 109.2,
+      "ortg": 112.3,
+      "drtg": 109.1,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1206,16 +1206,16 @@
     },
     "laclippers": {
       "name": "laclippers",
-      "ortg": 109.2,
-      "drtg": 116.8,
+      "ortg": 108.9,
+      "drtg": 117,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "clippers": {
       "name": "clippers",
-      "ortg": 109.2,
-      "drtg": 116.8,
+      "ortg": 108.9,
+      "drtg": 117,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1223,7 +1223,7 @@
     "neworleanspelicans": {
       "name": "neworleanspelicans",
       "ortg": 113.2,
-      "drtg": 119.6,
+      "drtg": 119.4,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1231,7 +1231,7 @@
     "pelicans": {
       "name": "pelicans",
       "ortg": 113.2,
-      "drtg": 119.6,
+      "drtg": 119.4,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1270,16 +1270,16 @@
     },
     "phoenixsuns": {
       "name": "phoenixsuns",
-      "ortg": 112.9,
-      "drtg": 114.5,
+      "ortg": 112.8,
+      "drtg": 114.6,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "suns": {
       "name": "suns",
-      "ortg": 112.9,
-      "drtg": 114.5,
+      "ortg": 112.8,
+      "drtg": 114.6,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1334,16 +1334,16 @@
     },
     "dallasmavericks": {
       "name": "dallasmavericks",
-      "ortg": 115.3,
-      "drtg": 112.8,
+      "ortg": 115.4,
+      "drtg": 112.7,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "mavericks": {
       "name": "mavericks",
-      "ortg": 115.3,
-      "drtg": 112.8,
+      "ortg": 115.4,
+      "drtg": 112.7,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
@@ -1366,16 +1366,16 @@
     },
     "memphisgrizzlies": {
       "name": "memphisgrizzlies",
-      "ortg": 116.4,
-      "drtg": 109.6,
+      "ortg": 116.6,
+      "drtg": 109.4,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
     },
     "grizzlies": {
       "name": "grizzlies",
-      "ortg": 116.4,
-      "drtg": 109.6,
+      "ortg": 116.6,
+      "drtg": 109.4,
       "pace": 99.2,
       "gp": 1,
       "source": "espn_nba"
