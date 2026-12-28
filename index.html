@@ -361,9 +361,17 @@
 const loadStore = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 const normName = s => String(s || '').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(bc|kk|bk|sc|club|basketball|basket)\b/g, ' ').replace(/[^a-z0-9]/g, '');
 const BASKET_CLV_KEY = 'courtsci_clv_v1';
+const MAX_PAST_MS = 3 * 60 * 60 * 1000; // Başlangıcından 3 saatten eski maçları gizle
 let JSON_BASKET_TEAMS = {};
 let ONLY_MATCHED_STATS = false;
 let ACTIVE_CLV_MATCH_ID = null;
+
+function isUpcomingTs(rawTs) {
+  if (!rawTs) return true; // Canlı ESPN maçlarında sadece durum metni olabilir
+  const ms = typeof rawTs === 'number' ? (rawTs > 1e12 ? rawTs : rawTs * 1000) : Date.parse(rawTs);
+  if (!Number.isFinite(ms)) return true;
+  return ms >= (Date.now() - MAX_PAST_MS);
+}
 
 function getBasketClv() { return loadStore(BASKET_CLV_KEY, {}); }
 function findBasketTeam(rawName) {
@@ -412,24 +420,15 @@ const LEAGUES = {
   CBA: { code: "CBA", name: "Chinese Basketball Association (Çin)", periodType: "quarter", numPeriods: 4, periodMinutes: 12, avgPace: 92.5, avgOrtg: 109.5, hca: 3.1, periodWeights: [0.252, 0.250, 0.249, 0.249], baseStd: 16.5, otBaseProb: 0.052, avgOtPts: 20.0, b2bOrtg: -1.9, b2bDrtg: 1.2, injurySens: 1.20 }
 };
 
-// ==================== 2. BAŞLANGIÇ FİKSTÜRÜ ====================
-const REAL_FIXTURES = [
-  { id: "nba-sas-cle", league: "NBA", time: "16 Ara • 04:00 TSİ", home: { name: "Cleveland Cavaliers", seasonPace: 98.4, recentPace: 97.6, seasonOrtg: 117.5, recentOrtg: 116.0, seasonDrtg: 111.2, recentDrtg: 110.5, efg: 0.562, oppEfg: 0.520, tov: 0.128, oppTov: 0.136, orb: 0.252, drb: 0.762, ftr: 0.248, oppFtr: 0.228, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [{ name: "Evan Mobley", status: "QUESTIONABLE", bpm: 4.5, usage: 21.5, mins: 32, rim: true }] }, away: { name: "San Antonio Spurs", seasonPace: 99.1, recentPace: 98.0, seasonOrtg: 114.8, recentOrtg: 113.2, seasonDrtg: 113.8, recentDrtg: 113.0, efg: 0.542, oppEfg: 0.538, tov: 0.139, oppTov: 0.132, orb: 0.245, drb: 0.750, ftr: 0.255, oppFtr: 0.242, rest: 2, g4: 2, tz: 1, alt: 0, injuries: [{ name: "De'Aaron Fox", status: "OUT", bpm: 5.2, usage: 28.0, mins: 35, handler: true }, { name: "Keldon Johnson", status: "OUT", bpm: 1.8, usage: 20.5, mins: 26 }, { name: "Luke Kornet", status: "OUT", bpm: 1.2, usage: 12.0, mins: 18, rim: true }] }, markets: [{ type: "FULL_TOTAL", line: 226.5, over: 1.90, under: 1.90 }, { type: "1H_TOTAL", line: 114.5, over: 1.90, under: 1.90 }, { type: "Q1_TOTAL", line: 57.5, over: 1.90, under: 1.90 }], props: [] },
-  { id: "nba-den-por", league: "NBA", time: "16 Ara • 07:00 TSİ", home: { name: "Portland Trail Blazers", seasonPace: 99.5, recentPace: 100.2, seasonOrtg: 114.0, recentOrtg: 114.8, seasonDrtg: 110.6, recentDrtg: 111.5, efg: 0.545, oppEfg: 0.525, tov: 0.138, oppTov: 0.135, orb: 0.275, drb: 0.765, ftr: 0.250, oppFtr: 0.240, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [{ name: "Jrue Holiday", status: "OUT", bpm: 2.8, usage: 18.0, mins: 30, handler: true }, { name: "Shaedon Sharpe", status: "OUT", bpm: 2.1, usage: 23.0, mins: 31 }, { name: "Damian Lillard", status: "QUESTIONABLE", bpm: 4.8, usage: 27.5, mins: 34, handler: true }] }, away: { name: "Denver Nuggets", seasonPace: 98.2, recentPace: 99.0, seasonOrtg: 115.3, recentOrtg: 118.2, seasonDrtg: 116.1, recentDrtg: 115.8, efg: 0.560, oppEfg: 0.548, tov: 0.125, oppTov: 0.126, orb: 0.235, drb: 0.740, ftr: 0.242, oppFtr: 0.248, rest: 3, g4: 1, tz: 1, alt: 0, injuries: [] }, markets: [{ type: "FULL_TOTAL", line: 224.5, over: 1.90, under: 1.90 }, { type: "1H_TOTAL", line: 112.5, over: 1.90, under: 1.90 }, { type: "Q1_TOTAL", line: 56.5, over: 1.90, under: 1.90 }], props: [] },
-  { id: "el-bjk-mil", league: "EUROLEAGUE", time: "16 Ara • 20:00 TSİ", home: { name: "Beşiktaş Fuzul", seasonPace: 72.2, recentPace: 71.5, seasonOrtg: 112.4, recentOrtg: 109.5, seasonDrtg: 113.8, recentDrtg: 114.2, efg: 0.530, oppEfg: 0.532, tov: 0.145, oppTov: 0.142, orb: 0.265, drb: 0.742, ftr: 0.260, oppFtr: 0.255, rest: 2, g4: 2, tz: 0, alt: 0, injuries: [] }, away: { name: "Olimpia Milano", seasonPace: 70.1, recentPace: 70.8, seasonOrtg: 113.2, recentOrtg: 116.4, seasonDrtg: 111.5, recentDrtg: 109.2, efg: 0.540, oppEfg: 0.515, tov: 0.138, oppTov: 0.146, orb: 0.255, drb: 0.760, ftr: 0.270, oppFtr: 0.240, rest: 4, g4: 1, tz: 1, alt: 0, injuries: [{ name: "Marko Guduric", status: "OUT", bpm: 3.6, usage: 23.0, mins: 26, handler: true }, { name: "Devin Booker", status: "OUT", bpm: 2.9, usage: 19.5, mins: 24, rim: true }, { name: "Alec Peters", status: "QUESTIONABLE", bpm: 2.5, usage: 18.0, mins: 22 }] }, markets: [{ type: "FULL_TOTAL", line: 162.5, over: 1.90, under: 1.90 }, { type: "1H_TOTAL", line: 80.5, over: 1.90, under: 1.90 }, { type: "Q1_TOTAL", line: 40.5, over: 1.90, under: 1.90 }], props: [] },
-  { id: "el-pao-czv", league: "EUROLEAGUE", time: "16 Ara • 22:15 TSİ", home: { name: "Panathinaikos", seasonPace: 72.0, recentPace: 71.8, seasonOrtg: 117.5, recentOrtg: 116.8, seasonDrtg: 110.2, recentDrtg: 109.8, efg: 0.560, oppEfg: 0.515, tov: 0.135, oppTov: 0.145, orb: 0.270, drb: 0.755, ftr: 0.275, oppFtr: 0.245, rest: 4, g4: 1, tz: 0, alt: 0, injuries: [{ name: "Konstantinos Mitoglou", status: "OUT", bpm: 2.2, usage: 16.5, mins: 21 }] }, away: { name: "Kızılyıldız Belgrad", seasonPace: 72.8, recentPace: 74.5, seasonOrtg: 115.2, recentOrtg: 119.5, seasonDrtg: 112.4, recentDrtg: 113.0, efg: 0.550, oppEfg: 0.528, tov: 0.142, oppTov: 0.148, orb: 0.268, drb: 0.740, ftr: 0.265, oppFtr: 0.250, rest: 5, g4: 1, tz: 0, alt: 0, injuries: [] }, markets: [{ type: "FULL_TOTAL", line: 168.5, over: 1.90, under: 1.90 }, { type: "1H_TOTAL", line: 83.5, over: 1.90, under: 1.90 }, { type: "Q1_TOTAL", line: 41.5, over: 1.90, under: 1.90 }], props: [] },
-  { id: "elw-fb-bou", league: "EL_WOMEN", time: "16 Ara • 20:00 TSİ", home: { name: "Fenerbahçe (Kadın)", seasonPace: 72.5, recentPace: 73.2, seasonOrtg: 112.0, recentOrtg: 114.0, seasonDrtg: 95.5, recentDrtg: 94.8, efg: 0.535, oppEfg: 0.455, tov: 0.135, oppTov: 0.160, orb: 0.285, drb: 0.775, ftr: 0.270, oppFtr: 0.215, rest: 3, g4: 1, tz: 0, alt: 0, injuries: [] }, away: { name: "Bourges Basket", seasonPace: 69.8, recentPace: 69.5, seasonOrtg: 101.2, recentOrtg: 100.5, seasonDrtg: 100.8, recentDrtg: 101.5, efg: 0.485, oppEfg: 0.480, tov: 0.150, oppTov: 0.145, orb: 0.250, drb: 0.745, ftr: 0.240, oppFtr: 0.245, rest: 3, g4: 1, tz: 1, alt: 0, injuries: [] }, markets: [{ type: "FULL_TOTAL", line: 149.5, over: 1.90, under: 1.90 }, { type: "1H_TOTAL", line: 74.5, over: 1.90, under: 1.90 }], props: [] },
-  { id: "bsl-ts-gs", league: "BSL", time: "18 Ara • 19:00 TSİ", home: { name: "Trabzonspor BK", seasonPace: 74.0, recentPace: 74.8, seasonOrtg: 108.5, recentOrtg: 107.0, seasonDrtg: 115.2, recentDrtg: 116.5, efg: 0.515, oppEfg: 0.545, tov: 0.145, oppTov: 0.135, orb: 0.255, drb: 0.730, ftr: 0.250, oppFtr: 0.260, rest: 4, g4: 1, tz: 0, alt: 0, injuries: [] }, away: { name: "Galatasaray", seasonPace: 73.5, recentPace: 72.8, seasonOrtg: 112.0, recentOrtg: 110.2, seasonDrtg: 109.5, recentDrtg: 111.0, efg: 0.532, oppEfg: 0.510, tov: 0.138, oppTov: 0.145, orb: 0.260, drb: 0.750, ftr: 0.265, oppFtr: 0.240, rest: 5, g4: 1, tz: 0, alt: 0, injuries: [] }, markets: [{ type: "FULL_TOTAL", line: 165.5, over: 1.90, under: 1.90 }, { type: "1H_TOTAL", line: 82.5, over: 1.90, under: 1.90 }], props: [] }
-];
+// ==================== 2. BAŞLANGIÇ FİKSTÜRÜ (ESKİ MAÇLAR TEMİZLENDİ) ====================
+const REAL_FIXTURES = [];
 
 // ==================== 3. UYGULAMA DURUMU ====================
 let state = {
   activeLeague: "NBA",
   activeTab: "matches",
-  matches: JSON.parse(JSON.stringify(REAL_FIXTURES)),
-  customInjuries: [
-    { team: "away", name: "De'Aaron Fox", status: "OUT", bpm: 5.2, usage: 28.0, mins: 35, handler: true }
-  ],
+  matches: [],
+  customInjuries: [],
   savedBets: loadStore("courtsci_bets_v2", []),
   simChartInstance: null
 };
@@ -608,6 +607,7 @@ function renderMatchList() {
   const clvStore = getBasketClv();
   const filtered = state.matches.filter(m => {
     if (m.league !== state.activeLeague) return false;
+    if (!isUpcomingTs(m.ts)) return false;
     if (ONLY_MATCHED_STATS && !isMatchStatsMatched(m)) return false;
     return true;
   });
@@ -615,7 +615,7 @@ function renderMatchList() {
   if (filtered.length === 0) {
     list.innerHTML = `
       <div class="rounded-2xl bg-slate-900/70 border border-dashed border-slate-700 p-6 text-center space-y-2">
-        <p class="text-xs text-slate-400">${ONLY_MATCHED_STATS ? 'İstatistik eşleşen maç bulunamadı. Filtreyi kapatabilir veya "+ Maç Ekle" kullanabilirsin.' : 'Bu ligde bugün fikstürde maç yok veya sezon dışı. <strong>"+ Maç Ekle"</strong> ile kendi maçının tahminini alabilirsin.'}</p>
+        <p class="text-xs text-slate-400">${ONLY_MATCHED_STATS ? 'İstatistik eşleşen güncel maç bulunamadı. Filtreyi kapatabilir veya "+ Maç Ekle" kullanabilirsin.' : 'Bu ligde şu an güncel maç yok. Yukarıdaki <strong>"Fikstürü Yenile"</strong> butonuna basabilir veya <strong>"+ Maç Ekle"</strong> ile kendi maçının tahminini alabilirsin.'}</p>
       </div>`;
     return;
   }
@@ -897,7 +897,7 @@ async function fetchJsonWithFallback(url, timeoutMs = 10000) {
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), timeoutMs);
-      const res = await fetch(target, { signal: ctrl.signal });
+      const res = await fetch(target, { signal: ctrl.signal, cache: "no-store" });
       clearTimeout(t);
       if (!res.ok) continue;
       return await res.json();
@@ -950,7 +950,7 @@ async function fetchLiveEspnScoreboard() {
     if (!slug) {
       showToast(`${state.activeLeague} için stats.json fikstürü yükleniyor...`);
       try {
-        const sRes = await fetch(`./stats.json?t=${Date.now()}`);
+        const sRes = await fetch(`./stats.json?t=${Date.now()}`, { cache: "no-store" });
         if (!sRes.ok) throw new Error("stats.json okunamadı");
         const sData = await sRes.json();
         JSON_BASKET_TEAMS = sData.teams || {};
@@ -971,8 +971,9 @@ async function fetchLiveEspnScoreboard() {
         const aliases = keyAliases[state.activeLeague] || [state.activeLeague.toLowerCase()];
         const matched = (sData.matches || []).filter(m => {
           const lg = String(m.league || "").toLowerCase();
-          return aliases.some(a => lg.includes(a));
+          return aliases.some(a => lg.includes(a)) && isUpcomingTs(m.commenceTime);
         });
+        state.matches = state.matches.filter(x => x.league !== state.activeLeague);
         if (matched.length === 0) { renderMatchList(); showToast(`${state.activeLeague} için stats.json'da güncel maç yok.`); return; }
         const parsed = matched.map((m, idx) => {
           const hJson = findBasketTeam(m.homeTeam);
@@ -988,9 +989,10 @@ async function fetchLiveEspnScoreboard() {
           const aRecPace = Number(m.awayRecentPace ?? aJson?.recentPace ?? aPace);
           const hasRealOdds = Number(m.overOdds) > 1 && Number(m.underOdds) > 1 && Number(m.totalLine) > 100;
           const lineGuess = Number(m.totalLine) > 100 ? Number(m.totalLine) : Math.round((l.avgPace / 100) * (l.avgOrtg * 2)) + 0.5;
+          const ts = m.commenceTime ? Date.parse(m.commenceTime) : null;
           return {
-            id: m.id || `stat-${idx}`, league: state.activeLeague,
-            time: m.commenceTime ? new Date(m.commenceTime).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
+            id: m.id || `stat-${idx}`, league: state.activeLeague, ts,
+            time: ts ? new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
             hasStats: hasReal, isSynthetic: !hasReal && !!m.isSynthetic, homeScore: m.homeScore ?? null, awayScore: m.awayScore ?? null,
             props: Array.isArray(m.props) ? m.props : [],
             home: {
@@ -1023,10 +1025,10 @@ async function fetchLiveEspnScoreboard() {
             ]
           };
         });
-        state.matches = [...parsed, ...state.matches.filter(x => x.league !== state.activeLeague)];
+        state.matches = [...parsed, ...state.matches];
         renderMatchList();
         showToast(`${parsed.length} ${state.activeLeague} maçı stats.json'dan güncellendi.`);
-      } catch (err) { showToast(`stats.json hatası (${err.message}); mevcut fikstür aktif.`); }
+      } catch (err) { showToast(`stats.json hatası (${err.message}).`); }
       return;
     }
 
@@ -1041,7 +1043,7 @@ async function fetchLiveEspnScoreboard() {
         fetchJsonWithFallback(`https://site.api.espn.com/apis/site/v2/sports/basketball/${slug}/scoreboard`),
         fetchJsonWithFallback(`https://site.api.espn.com/apis/site/v2/sports/basketball/${slug}/scoreboard?dates=${fmt(dTom)}`).catch(() => ({ events: [] })),
         state.activeLeague === "NBA" ? fetchEspnNbaStats() : Promise.resolve({}),
-        state.activeLeague === "NBA" ? fetch(`./stats.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)
+        state.activeLeague === "NBA" ? fetch(`./stats.json?t=${Date.now()}`, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)
       ]);
 
       if (statsJson?.matches) {
@@ -1064,23 +1066,24 @@ async function fetchLiveEspnScoreboard() {
       nbaStats = statsRes;
     } catch (e) {
       if (state.activeLeague !== "NBA") {
-        const sRes = await fetch(`./stats.json?t=${Date.now()}`);
+        const sRes = await fetch(`./stats.json?t=${Date.now()}`, { cache: "no-store" });
         if (!sRes.ok) throw new Error(`${state.activeLeague} için canlı veri ve stats.json alınamadı`);
         const sData = await sRes.json();
         JSON_BASKET_TEAMS = sData.teams || {};
         const key = state.activeLeague === "NCAA_M" ? "ncaa" : state.activeLeague === "NCAA_W" ? "ncaa_w" : "wnba";
-        const matched = (sData.matches || []).filter(m => String(m.league || "").toLowerCase().includes(key));
-        if (matched.length === 0) throw new Error(`${state.activeLeague} için canlı veri alınamadı`);
+        const matched = (sData.matches || []).filter(m => String(m.league || "").toLowerCase().includes(key) && isUpcomingTs(m.commenceTime));
+        if (matched.length === 0) throw new Error(`${state.activeLeague} için güncel veri alınamadı`);
         data = { events: matched };
       } else {
-        const localRes = await fetch(`./live.json?t=${Date.now()}`);
+        const localRes = await fetch(`./live.json?t=${Date.now()}`, { cache: "no-store" });
         if (!localRes.ok) throw new Error("live.json okunamadı");
         data = await localRes.json();
       }
     }
 
-    const events = (data.events || []).filter(ev => (ev.status?.type?.state || '') !== 'post');
-    if (events.length === 0) { showToast(`${state.activeLeague} için şu an canlı veya sıradaki maç yok.`); return; }
+    const events = (data.events || []).filter(ev => (ev.status?.type?.state || '') !== 'post' && isUpcomingTs(ev.date || ev.commenceTime));
+    state.matches = state.matches.filter(m => m.league !== state.activeLeague);
+    if (events.length === 0) { renderMatchList(); showToast(`${state.activeLeague} için şu an canlı veya sıradaki maç yok.`); return; }
     const l = LEAGUES[state.activeLeague];
     let matchedCount = 0;
 
@@ -1099,8 +1102,10 @@ async function fetchLiveEspnScoreboard() {
       const hPace = hasRealStats ? (hs.pace || l.avgPace) : l.avgPace, aPace = hasRealStats ? (as.pace || l.avgPace) : l.avgPace;
       const oddsLine = Number(comp?.odds?.[0]?.overUnder || ev.totalLine || ev.line);
       const lineGuess = (Number.isFinite(oddsLine) && oddsLine > 100) ? oddsLine : Math.round(((hPace + aPace) / 200) * ((hOrtg + aDrtg) / 2 + (aOrtg + hDrtg) / 2)) + 0.5;
+      const rawDate = ev.date || ev.commenceTime || null;
       return {
         id: `live-${ev.id || idx}`, league: ev.league || state.activeLeague,
+        ts: rawDate ? Date.parse(rawDate) : null,
         time: ev.status?.type?.shortDetail || ev.detail || ev.time || ev.status || "Güncel Maç",
         hasStats: hasRealStats, isSynthetic: !hasRealStats, homeScore: homeC?.score ?? ev.homeScore ?? null, awayScore: awayC?.score ?? ev.awayScore ?? null,
         props: nbaPropsMap[`${normName(hName)}-${normName(aName)}`] || [],
@@ -1110,11 +1115,11 @@ async function fetchLiveEspnScoreboard() {
       };
     });
 
-    state.matches = [...parsed, ...state.matches.filter(m => m.league !== state.activeLeague)];
+    state.matches = [...parsed, ...state.matches];
     renderMatchList();
     showToast(`${parsed.length} ${state.activeLeague} maçı güncellendi${state.activeLeague === 'NBA' ? ` (${matchedCount} takım verisi eşleşti)` : ''}.`);
   } catch (err) {
-    showToast(`Bağlantı hatası (${err.message}); mevcut fikstür aktif.`);
+    showToast(`Bağlantı hatası (${err.message}).`);
   } finally {
     isFetchingLive = false;
   }
@@ -1279,6 +1284,9 @@ window.addEventListener("DOMContentLoaded", () => {
   renderInjuryList();
   renderClvSummary();
   lucide.createIcons();
+
+  // Sayfa açılır açılmaz güncel maçları otomatik çek
+  fetchLiveEspnScoreboard();
 });
 </script>
 <script>
@@ -1302,7 +1310,6 @@ window.addEventListener("DOMContentLoaded", () => {
     return a;
   };
 
-  // ---- Gerçek fikstür ----
   const team = (name, L) => {
     const l = LEAGUES[L] || LEAGUES.NBA;
     return {
@@ -1314,33 +1321,8 @@ window.addEventListener("DOMContentLoaded", () => {
     };
   };
 
-  const FIX = [
-    ['ABA', '12-25T20:00', 'Dubai', 'Bosna'],
-    ['ABA', '12-27T18:00', 'Vienna', 'Perspektiva Ilirija'],
-    ['KBL', '12-26T08:00', 'Wonju DB Promy', 'Anyang Jungkwanjang'],
-    ['KBL', '12-26T10:30', 'Suwon KT Sonicboom', 'Busan KCC Egis'],
-    ['KBL', '12-27T08:00', 'Seoul SK Knights', 'Ulsan Mobis Phoebus'],
-    ['KBL', '12-27T08:00', 'Daegu KOGAS Pegasus', 'Seoul Samsung Thunders'],
-    ['KBL', '12-27T10:30', 'Changwon LG Sakers', 'Goyang Sono'],
-    ['CBA', '12-26T14:35', 'Beijing Ducks', 'Guangdong Southern Tigers'],
-    ['CBA', '12-26T14:35', 'Shanxi Loongs', 'Qingdao Eagles'],
-    ['CBA', '12-26T14:35', 'Jilin Northeast Tigers', 'Beijing Royal Fighters'],
-    ['CBA', '12-27T14:35', 'Shanghai Sharks', 'Xinjiang Flying Tigers']
-  ];
-
-  const extraMatches = FIX.map(([L, t, h, a], i) => {
-    const ts = Date.parse(`2026-${t}:00+03:00`);
-    return {
-      id: 'fx' + i, league: L, ts, isSynthetic: true, markets: [], props: [],
-      home: team(h, L), away: team(a, L),
-      time: new Date(ts).toLocaleString('tr-TR', {
-        day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'
-      }) + ' TSİ'
-    };
-  });
-  state.matches = [...extraMatches, ...state.matches];
-  state.customInjuries = [];
-  state.activeLeague = 'KBL';
+  // Sabit geçmiş FIX dizisi temizlendi; varsayılan lig NBA olarak korundu
+  state.activeLeague = 'NBA';
 
   // ---- Tutarlı (rastgelesiz) olasılık motoru ----
   predictMatchOutcome = (code, home, away, markets = [], synthetic = false) => {
@@ -1509,10 +1491,10 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!key) return showToast('API anahtarını gir.');
     try {
       localStorage.setItem('ek_key', key);
-      const r = await fetch(`https://api.the-odds-api.com/v4/sports/${KEYS[L]}/odds/?apiKey=${encodeURIComponent(key)}&regions=eu&markets=h2h,spreads,totals`);
+      const r = await fetch(`https://api.the-odds-api.com/v4/sports/${KEYS[L]}/odds/?apiKey=${encodeURIComponent(key)}&regions=eu&markets=h2h,spreads,totals`, { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
-      const list = data.filter(e => e.bookmakers?.length).map(e => {
+      const list = data.filter(e => e.bookmakers?.length && isUpcomingTs(e.commence_time)).map(e => {
         const bm = e.bookmakers[0];
         const get = (k, n) => bm.markets?.find(x => x.key === k)?.outcomes?.find(o => o.name === n);
         const h2hH = get('h2h', e.home_team)?.price;
@@ -1573,7 +1555,6 @@ window.addEventListener("DOMContentLoaded", () => {
     const pre = num($('ekLine')?.value) || Math.round(l.avgPace / 100 * l.avgOrtg * 2);
     const edge = $('ekSpr')?.value === '' ? l.hca : num($('ekSpr')?.value);
 
-    // Kutu istatistiğinden canlı momentum & tempo düzeltmesi
     let momSpread = 0;
     let momTotal = 0;
     const reasons = [];
@@ -1614,7 +1595,6 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Canlı skorun yarattığı gerçek tempo & barem kayması
     const curTotal = h + a;
     const expectedAtNow = pre * (played / T);
     const scoreDelta = curTotal - expectedAtNow;
@@ -1625,7 +1605,6 @@ window.addEventListener("DOMContentLoaded", () => {
     const projTotal = curTotal + perMin * rem + momTotal * Math.max(0.2, f);
     const liveLine = half(projTotal);
 
-    // Canlı İY & Periyot önerilen barem aralıkları
     const proj1H = projTotal * 0.495;
     const projQ = projTotal / l.numPeriods;
     const h1Lo = half(proj1H - 1.5).toFixed(1), h1Hi = half(proj1H + 1.5).toFixed(1);
