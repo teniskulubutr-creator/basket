@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/lucide.min.js"></script>
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -42,7 +42,7 @@
         </div>
         <div>
           <h1 class="text-base font-extrabold tracking-tight text-white leading-none">CourtSci AI</h1>
-          <p class="text-[11px] text-slate-400 mt-0.5">Gerçek Veri &amp; ESPN Takım İstatistikli</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Gerçek Veri &amp; Sharp Büro Motoru</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
@@ -116,7 +116,7 @@
 
           <div class="rounded-xl bg-slate-800/80 border border-slate-700/70 p-3 space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-300 uppercase tracking-wider">Maç Sonucu Tahmini</span>
+              <span class="font-bold text-slate-300 uppercase tracking-wider">Maç Sonucu &amp; Adil Oran</span>
               <span id="resWinnerPick" class="font-extrabold text-emerald-400">MS 1 (%68.4)</span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden flex">
@@ -128,6 +128,7 @@
               <span id="resSpreadLabel" class="font-semibold text-white">Tahmini Fark: +5.2</span>
               <span id="resAwayWinLabel">Dep: %35</span>
             </div>
+            <div id="resFairOddsRow" class="flex justify-between text-[10px] text-slate-300 pt-1 border-t border-slate-700/60"></div>
           </div>
 
           <div class="grid grid-cols-3 gap-2 text-center">
@@ -153,7 +154,7 @@
           <div id="resNotesBox" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 space-y-1">
             <div class="flex items-center gap-1.5 text-xs font-bold text-amber-400">
               <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
-              <span>Sakatlık &amp; Fikstür Yorgunluğu Etkisi</span>
+              <span>Sharp Model, Sakatlık &amp; Yorgunluk Notları</span>
             </div>
             <ul id="resNotesList" class="text-xs text-slate-300 space-y-1 pl-1"></ul>
           </div>
@@ -161,7 +162,7 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Önerilen Bahisler (+EV &amp; Kelly)</h4>
-              <span class="text-[11px] text-slate-400">Bilimsel Olasılık</span>
+              <span class="text-[11px] text-slate-400">De-Vigged Olasılık</span>
             </div>
             <div id="resValueBets" class="space-y-2"></div>
           </div>
@@ -727,6 +728,14 @@ function renderAnalysisResult(res) {
   document.getElementById("resAwayWinLabel").textContent = `Dep: %${res.awayWinProb.toFixed(0)}`;
   document.getElementById("resSpreadLabel").textContent = `Fark: ${res.spread >= 0 ? '+' : ''}${res.spread.toFixed(1)}`;
 
+  const fairRow = document.getElementById("resFairOddsRow");
+  if (fairRow) {
+    const fH = (100 / Math.max(1, res.homeWinProb)).toFixed(2);
+    const fA = (100 / Math.max(1, res.awayWinProb)).toFixed(2);
+    const hcp = (Math.round(res.spread * 2) / 2).toFixed(1);
+    fairRow.innerHTML = `<span>Adil Oran MS1: <strong class="text-white">${fH}</strong></span><span>Ana Handikap: <strong class="text-amber-300">${Number(hcp) >= 0 ? '-' : '+'}${Math.abs(Number(hcp)).toFixed(1)}</strong></span><span>Adil Oran MS2: <strong class="text-white">${fA}</strong></span>`;
+  }
+
   document.getElementById("resTotalScore").textContent = res.expTotal.toFixed(1);
   document.getElementById("resTeamScores").textContent = `${res.expH.toFixed(0)} - ${res.expA.toFixed(0)}`;
   document.getElementById("resPace").textContent = res.expPace.toFixed(1);
@@ -1290,7 +1299,7 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script>
-// ==================== 8. COURTSCI EK MODÜLÜ (BÜRO STANDARDI BAREM, CANLI İSTATİSTİK, MOMENTUM) ====================
+// ==================== 8. COURTSCI EK MODÜLÜ (SHARP DE-VIG, BLOWOUT SÖNÜMLEME, FAIR ODDS & CANLI MOMENTUM) ====================
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -1310,6 +1319,20 @@ window.addEventListener("DOMContentLoaded", () => {
     return a;
   };
 
+  // Sharp Büro Power De-Vigging: Favori-sürpriz yanlılığını temizler
+  function devigTwoWay(o1, o2) {
+    const q1 = 1 / o1, q2 = 1 / o2;
+    let lo = 1.0, hi = 2.0;
+    for (let i = 0; i < 28; i++) {
+      const k = (lo + hi) / 2;
+      if (Math.pow(q1, k) + Math.pow(q2, k) > 1) lo = k;
+      else hi = k;
+    }
+    const k = (lo + hi) / 2;
+    const p1 = Math.pow(q1, k);
+    return [p1, 1 - p1];
+  }
+
   const team = (name, L) => {
     const l = LEAGUES[L] || LEAGUES.NBA;
     return {
@@ -1323,7 +1346,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   state.activeLeague = 'NBA';
 
-  // ---- BÜRO STANDARDI (SHARP BOOKMAKER) ALT/ÜST MOTORU ----
+  // ---- BÜRO STANDARDI (SHARP BOOKMAKER) + BLOWOUT + DE-VIG MOTORU ----
   predictMatchOutcome = (code, home, away, markets = [], synthetic = false) => {
     const l = LEAGUES[code] || LEAGUES.NBA;
     const regress = (val, mean, weight = 0.82) => mean + (val - mean) * weight;
@@ -1365,24 +1388,35 @@ window.addEventListener("DOMContentLoaded", () => {
     let spread = regHome - regAway;
     let regTotal = regHome + regAway;
 
+    const notes = [...h.notes, ...a.notes];
+
+    // Blowout / Garbagetime düzeltmesi (fark >= 12 sayıysa son çeyrekte bench oynar)
+    let blowoutAdj = 0;
+    if (Math.abs(spread) >= 12) {
+      blowoutAdj = -Math.min(3.2, (Math.abs(spread) - 11) * 0.35);
+      regTotal += blowoutAdj;
+      notes.push(`Fark/Blowout sönümlemesi: ${blowoutAdj.toFixed(1)} sayı (4. periyot yedek etkisi)`);
+    }
+
+    // Uzatma (OT) Beklenen Değeri
     const otProbDec = l.otBaseProb * Math.exp(-0.5 * Math.pow(spread / 9.5, 2));
     const otExpectedPts = otProbDec * l.avgOtPts;
     let total = regTotal + otExpectedPts;
 
+    // Standart Sapmalar
     const varScale = Math.max(1.0, (h.varMult + a.varMult) / 2);
     const sigM = l.baseStd * 0.75 * varScale;
     const sigT = l.baseStd * varScale;
 
-    const notes = [...h.notes, ...a.notes];
-
+    // Piyasa (Sharp Bookmaker) Power De-Vigged Çapalaması
     const ml = markets.find(m => m.type === 'ML' && m.home > 1 && m.away > 1);
     const full = markets.find(m => m.type === 'FULL_TOTAL');
     const marketWeight = synthetic ? 0.90 : 0.60;
 
     if (ml) {
-      const pm = (1 / ml.home) / (1 / ml.home + 1 / ml.away);
+      const [pm] = devigTwoWay(ml.home, ml.away);
       const modelOnlyHome = Phi(spread / sigM) * 100;
-      notes.push(`Piyasa (marjsız) ev %${(pm * 100).toFixed(1)} | Model tek başına %${modelOnlyHome.toFixed(1)}`);
+      notes.push(`Power De-Vig Ev: %${(pm * 100).toFixed(1)} | Model tek başına: %${modelOnlyHome.toFixed(1)}`);
       spread = marketWeight * inv(pm) * sigM + (1 - marketWeight) * spread;
     }
 
@@ -1408,8 +1442,10 @@ window.addEventListener("DOMContentLoaded", () => {
       periodsExp[k] = total * s;
     });
 
+    // Güven katsayılı +EV & Çeyrek Kelly
     const recs = [];
     const minEv = num($('inMinEv')?.value) || 0.03;
+    const kellyConf = synthetic ? 0.15 : (varScale > 1.05 ? 0.18 : 0.25);
     const add = (market, pick, line, odds, p, imp) => {
       const ev = p * odds - 1;
       if (ev >= minEv) {
@@ -1417,7 +1453,7 @@ window.addEventListener("DOMContentLoaded", () => {
           market, pick, line, odds,
           modelProb: p * 100, impProb: imp * 100,
           edge: (p - imp) * 100, ev: ev * 100,
-          stakePct: Math.min(3, Math.max(0, ev / (odds - 1)) * 25)
+          stakePct: Math.min(3, Math.max(0, ev / (odds - 1)) * 100 * kellyConf)
         });
       }
     };
@@ -1425,15 +1461,17 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!synthetic || ml || full?.real) {
       const pH = Phi(spread / sigM);
       if (ml) {
-        add('ML', 'MS 1', '', ml.home, pH, 1 / ml.home);
-        add('ML', 'MS 2', '', ml.away, 1 - pH, 1 / ml.away);
+        const [imp1, imp2] = devigTwoWay(ml.home, ml.away);
+        add('ML', 'MS 1', '', ml.home, pH, imp1);
+        add('ML', 'MS 2', '', ml.away, 1 - pH, imp2);
       }
       for (const m of markets) {
         if (!share[m.type] || !(m.over > 1 && m.under > 1) || m.real === false) continue;
         const [s, k] = share[m.type];
         const p = Phi((total * s - m.line) / (sigT * k));
-        add(m.type, 'ÜST', m.line, m.over, p, 1 / m.over);
-        add(m.type, 'ALT', m.line, m.under, 1 - p, 1 / m.under);
+        const [impO, impU] = devigTwoWay(m.over, m.under);
+        add(m.type, 'ÜST', m.line, m.over, p, impO);
+        add(m.type, 'ALT', m.line, m.under, 1 - p, impU);
       }
     }
 
