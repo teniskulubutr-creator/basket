@@ -6,6 +6,7 @@ const BASKET_API_KEY = process.env.API_BASKETBALL_KEY || '';
 const OUT_FILE = 'stats.json';
 const LIVE_FILE = 'live.json';
 const NBA_AVG_PACE = 99.2;
+const MAX_AB_ODDS_CALLS = Number(process.env.MAX_AB_ODDS_CALLS || 35); // Günlük API-Basketball kotasını koruma limiti
 
 const normName = s => String(s || '')
   .toLowerCase()
@@ -287,6 +288,74 @@ async function fetchApiBasketballStandings() {
   return map;
 }
 
+// YENİ: API-Basketball maç oranlarını çekme (/odds?game=ID)
+async function fetchApiBasketballOddsForGame(gameId) {
+  const empty = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: 0, overOdds: null, underOdds: null };
+  if (!BASKET_API_KEY || !gameId) return empty;
+
+  try {
+    const url = `https://v1.basketball.api-sports.io/odds?game=${gameId}`;
+    const res = await fetch(url, { headers: { 'x-apisports-key': BASKET_API_KEY } });
+    if (!res.ok) return empty;
+
+    const data = await res.json();
+    const item = data.response?.[0];
+    const bms = item?.bookmakers || [];
+    if (!bms.length) return empty;
+
+    const bm = bms[0];
+    const bets = bm.bets || [];
+    const out = { ...empty };
+
+    for (const bet of bets) {
+      const bName = String(bet.name || '').toLowerCase();
+      const vals = bet.values || [];
+
+      // Home/Away (Moneyline)
+      if ((bName.includes('home/away') || bName.includes('winner')) && !out.ml1) {
+        const h = vals.find(v => String(v.value).toLowerCase() === 'home');
+        const a = vals.find(v => String(v.value).toLowerCase() === 'away');
+        if (h && Number(h.odd) > 1) out.ml1 = Number(h.odd);
+        if (a && Number(a.odd) > 1) out.ml2 = Number(a.odd);
+      }
+
+      // Asian Handicap / Spread
+      if ((bName.includes('asian handicap') || bName.includes('handicap')) && out.spreadLine === null) {
+        const h = vals.find(v => String(v.value).toLowerCase().startsWith('home'));
+        const a = vals.find(v => String(v.value).toLowerCase().startsWith('away'));
+        if (h && Number(h.odd) > 1) {
+          const m = String(h.value).match(/([+-]?\d+(?:\.\d+)?)/);
+          if (m) {
+            out.spreadLine = Number(m[1]);
+            out.spreadOdds1 = Number(h.odd);
+          }
+        }
+        if (a && Number(a.odd) > 1) out.spreadOdds2 = Number(a.odd);
+      }
+
+      // Over/Under (Totals)
+      if (bName.includes('over/under') && !out.totalLine) {
+        const ov = vals.find(v => String(v.value).toLowerCase().startsWith('over'));
+        const un = vals.find(v => String(v.value).toLowerCase().startsWith('under'));
+        if (ov && Number(ov.odd) > 1) {
+          const m = String(ov.value).match(/(\d+(?:\.\d+)?)/);
+          if (m && Number(m[1]) > 100) {
+            out.totalLine = Number(m[1]);
+            out.overOdds = Number(ov.odd);
+          }
+        }
+        if (un && Number(un.odd) > 1 && out.totalLine > 100) {
+          out.underOdds = Number(un.odd);
+        }
+      }
+    }
+    return out;
+  } catch (err) {
+    console.warn(`API-Basketball odds hatasi (game ${gameId}):`, err.message);
+    return empty;
+  }
+}
+
 function findTeamStats(rawName, standingsMap = {}, apiBasketMap = {}, leagueKey = '') {
   const rawNorm = normName(rawName);
   const n = TEAM_ALIASES[rawNorm] || rawNorm;
@@ -452,11 +521,13 @@ async function fetchPlayerProps(sportKey, eventId) {
   }
 }
 
-async function fetchApiBasketballFixtures(apiBasketMap, standingsMap) {
+async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs) {
   const fixtures = [];
   if (!BASKET_API_KEY) return fixtures;
 
   const dates = [getDateStr(0), getDateStr(1)];
+  let oddsCalls = 0;
+
   for (const lg of API_BASKETBALL_LEAGUES) {
     for (const date of dates) {
       try {
@@ -479,8 +550,18 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap) {
           const awayName = g?.teams?.away?.name;
           if (!homeName || !awayName) continue;
 
+          const pairKey = `${normName(homeName)}-${normName(awayName)}`;
+          if (existingPairs.has(pairKey)) continue;
+
           const hs = findTeamStats(homeName, standingsMap, apiBasketMap, lg.name);
           const as = findTeamStats(awayName, standingsMap, apiBasketMap, lg.name);
+
+          // Sadece The Odds API'de olmayan maçlar için API-Basketball'dan oran çek (kota korumalı)
+          let abOdds = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: 0, overOdds: null, underOdds: null };
+          if (oddsCalls < MAX_AB_ODDS_CALLS && g?.id) {
+            abOdds = await fetchApiBasketballOddsForGame(g.id);
+            oddsCalls++;
+          }
 
           fixtures.push({
             id: `ab-${g.id}`,
@@ -490,14 +571,7 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap) {
             commenceTime: g.date,
             homeScore: g?.scores?.home?.total ?? null,
             awayScore: g?.scores?.away?.total ?? null,
-            ml1: null,
-            ml2: null,
-            spreadLine: null,
-            spreadOdds1: null,
-            spreadOdds2: null,
-            totalLine: 0,
-            overOdds: null,
-            underOdds: null,
+            ...abOdds,
             homeOrtg: hs?.ortg ?? null,
             homeDrtg: hs?.drtg ?? null,
             homePace: hs?.pace ?? lg.pace,
@@ -508,13 +582,14 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap) {
             isSynthetic: !(hs && as),
             props: []
           });
+          existingPairs.add(pairKey);
         }
       } catch (err) {
         console.warn(`API-Basketball fixture hatasi (${lg.name} ${date}):`, err.message);
       }
     }
   }
-  console.log(`API-Basketball fikstur: ${fixtures.length} mac bulundu.`);
+  console.log(`API-Basketball fikstur: ${fixtures.length} ek mac bulundu (${oddsCalls} oran sorgusu yapildi).`);
   return fixtures;
 }
 
@@ -637,19 +712,13 @@ async function fetchOdds(standingsMap, apiBasketMap) {
       console.warn(`The Odds API sports HTTP ${spRes.status}`);
     }
   } else {
-    console.log('ODDS_API_KEY tanimli degil, API-Basketball fikstur yedegi kullanilacak.');
+    console.log('ODDS_API_KEY tanimli degil, API-Basketball fikstur ve oran yedegi kullanilacak.');
   }
 
-  // The Odds API'den gelmeyen ligler (ACB, LBA, BSL vb.) için API-Basketball fikstür yedeği
-  const abFixtures = await fetchApiBasketballFixtures(apiBasketMap, standingsMap);
+  // The Odds API'den gelmeyen ligler (ACB, LBA, BSL, EuroCup vb.) için API-Basketball fikstür + oran yedeği
   const existingPairs = new Set(matches.map(m => `${normName(m.homeTeam)}-${normName(m.awayTeam)}`));
-  for (const f of abFixtures) {
-    const pairKey = `${normName(f.homeTeam)}-${normName(f.awayTeam)}`;
-    if (!existingPairs.has(pairKey)) {
-      matches.push(f);
-      existingPairs.add(pairKey);
-    }
-  }
+  const abFixtures = await fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs);
+  matches.push(...abFixtures);
 
   // hasStats: true maçları en başa al, ardından tarihe göre sırala
   matches.sort((a, b) => {
@@ -663,10 +732,11 @@ async function fetchOdds(standingsMap, apiBasketMap) {
     updatedAt: new Date().toISOString(),
     count: matches.length,
     matchedCount: matches.filter(m => m.hasStats).length,
+    oddsMatchedCount: matches.filter(m => m.ml1 || m.totalLine > 100).length,
     teams,
     matches
   }, null, 2));
-  console.log(`Toplam ${matches.length} mac (${matches.filter(m => m.hasStats).length} eslesen) ${OUT_FILE} dosyasina yazildi.`);
+  console.log(`Toplam ${matches.length} mac (${matches.filter(m => m.hasStats).length} ist. eslesen, ${matches.filter(m => m.ml1 || m.totalLine > 100).length} oranli) ${OUT_FILE} dosyasina yazildi.`);
 }
 
 async function main() {
