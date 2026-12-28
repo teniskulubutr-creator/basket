@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.469.0/dist/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -671,7 +671,9 @@ function renderMatchList() {
       </div>`;
   }).join("");
 
-  lucide.createIcons();
+  if (window.lucide && typeof lucide.createIcons === "function") {
+    lucide.createIcons();
+  }
   list.querySelectorAll(".btn-analyze-match").forEach(btn => {
     btn.addEventListener("click", () => {
       const m = state.matches.find(x => x.id === btn.dataset.matchId);
@@ -1292,7 +1294,9 @@ window.addEventListener("DOMContentLoaded", () => {
   renderMatchList();
   renderInjuryList();
   renderClvSummary();
-  lucide.createIcons();
+  if (window.lucide && typeof lucide.createIcons === "function") {
+    lucide.createIcons();
+  }
 
   // Sayfa açılır açılmaz güncel maçları otomatik çek
   fetchLiveEspnScoreboard();
