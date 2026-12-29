@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T18:01:08.858Z",
+  "updatedAt": "2026-12-29T18:32:29.410Z",
   "events": [
     {
       "id": "401910211",
@@ -33,7 +33,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 203.5
+      "totalLine": 202.5
     },
     {
       "id": "401910213",
@@ -50,7 +50,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 223.5
+      "totalLine": 221.5
     },
     {
       "id": "401910214",
@@ -67,7 +67,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 230.5
+      "totalLine": 229.5
     },
     {
       "id": "401910215",
@@ -135,7 +135,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 231.5
+      "totalLine": 229.5
     },
     {
       "id": "401910219",
