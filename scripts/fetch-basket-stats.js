@@ -22,12 +22,14 @@ const TEAM_ALIASES = {
   "southeastmelbourne": "southeastmelbournephoenix",
   "virtussegafredobologna": "virtusbologna",
   "fenerbahcesk": "fenerbahce",
+  "fenerbahcebeko": "fenerbahce",
   "saskibaskonia": "baskonia",
   "kkpartizannis": "partizan",
   "zalgiris": "zalgiriskaunas",
   "fcbarcelonabasquet": "fcbarcelona",
   "asvellyonvilleurbanne": "asvel",
   "fcbayernmunchen": "bayernmunich",
+  "bayernmunchen": "bayernmunich",
   "besiktasjk": "besiktas",
   "pallacanestroolimpiamilano": "olimpiamilano",
   "paris": "parisbasketball",
@@ -38,7 +40,31 @@ const TEAM_ALIASES = {
   "basquetgirona": "girona",
   "leymabasquet": "leymacoruna",
   "unicajamalaga": "unicaja",
-  "dubaibasketball": "dubai"
+  "dubaibasketball": "dubai",
+  "venezia": "reyervenezia",
+  "tortona": "derthona",
+  "germani": "brescia",
+  "jlbourg": "bourg",
+  "skknights": "seoulskknights",
+  "hyundaimobis": "ulsanhyundaimobis",
+  "lgsakers": "changwonlgsakers",
+  "ktsonicboom": "suwonktsonicboom",
+  "kccegis": "busankcc",
+  "dbpromy": "wonjudbpromy"
+};
+
+const canonicalKey = raw => {
+  const n = normName(raw);
+  return TEAM_ALIASES[n] || n;
+};
+
+const resolveLeague = (rawLeague, homeTeam, awayTeam) => {
+  const h = canonicalKey(homeTeam);
+  const a = canonicalKey(awayTeam);
+  if ((h === 'besiktas' || a === 'besiktas') && String(rawLeague).toLowerCase().includes('euroleague')) {
+    return 'Basketball EuroCup';
+  }
+  return rawLeague;
 };
 
 const TEAM_STATS = {
@@ -90,7 +116,6 @@ const TEAM_STATS = {
   "bourg": { ortg: 111.5, drtg: 109.2, pace: 72.5 },
 
   // --- Türkiye BSL ---
-  "fenerbahcebeko": { ortg: 116.0, drtg: 107.5, pace: 73.2 },
   "galatasaray": { ortg: 112.0, drtg: 110.5, pace: 73.8 },
   "karsiyaka": { ortg: 113.0, drtg: 110.0, pace: 74.0 },
   "tofas": { ortg: 112.5, drtg: 111.2, pace: 74.2 },
@@ -118,16 +143,11 @@ const TEAM_STATS = {
   "andorra": { ortg: 110.2, drtg: 112.8, pace: 73.8 },
   "forcalleida": { ortg: 108.8, drtg: 113.5, pace: 73.5 },
   "obradoiro": { ortg: 109.5, drtg: 112.5, pace: 72.8 },
-  "leymabasquet": { ortg: 108.5, drtg: 115.0, pace: 74.2 },
-  "basquetgirona": { ortg: 109.5, drtg: 114.0, pace: 74.0 },
-  "valenciabasket": { ortg: 114.0, drtg: 107.5, pace: 73.2 },
 
   // --- Almanya BBL ---
-  "bayernmunchen": { ortg: 116.0, drtg: 108.0, pace: 72.5 },
   "ratiopharmulm": { ortg: 114.5, drtg: 109.8, pace: 75.0 },
   "telekombasketsbonn": { ortg: 113.0, drtg: 111.0, pace: 74.8 },
   "chemnitz": { ortg: 112.5, drtg: 110.5, pace: 73.8 },
-  "mhpriesen": { ortg: 111.8, drtg: 111.2, pace: 74.2 },
   "ludwigsburg": { ortg: 111.5, drtg: 111.5, pace: 74.0 },
   "oldenburg": { ortg: 112.0, drtg: 112.5, pace: 74.5 },
   "vechta": { ortg: 111.2, drtg: 112.0, pace: 74.0 },
@@ -141,14 +161,11 @@ const TEAM_STATS = {
   "gottingen": { ortg: 108.0, drtg: 115.0, pace: 74.5 },
 
   // --- İtalya LBA ---
-  "germani": { ortg: 114.0, drtg: 109.0, pace: 72.8 },
   "brescia": { ortg: 114.0, drtg: 109.0, pace: 72.8 },
   "trapani": { ortg: 115.0, drtg: 110.0, pace: 74.0 },
   "trento": { ortg: 113.2, drtg: 109.5, pace: 73.2 },
   "reyervenezia": { ortg: 112.0, drtg: 110.2, pace: 72.0 },
-  "venezia": { ortg: 112.0, drtg: 110.2, pace: 72.0 },
   "derthona": { ortg: 111.5, drtg: 110.5, pace: 72.2 },
-  "tortona": { ortg: 111.5, drtg: 110.5, pace: 72.2 },
   "reggiana": { ortg: 111.0, drtg: 111.0, pace: 72.5 },
   "trieste": { ortg: 112.5, drtg: 112.0, pace: 73.5 },
   "sassari": { ortg: 110.5, drtg: 112.5, pace: 73.0 },
@@ -161,7 +178,6 @@ const TEAM_STATS = {
 
   // --- Fransa LNB Pro A ---
   "cholet": { ortg: 112.8, drtg: 108.5, pace: 73.5 },
-  "jlbourg": { ortg: 112.5, drtg: 109.0, pace: 73.0 },
   "strasbourg": { ortg: 110.8, drtg: 110.5, pace: 72.8 },
   "nanterre": { ortg: 111.5, drtg: 111.2, pace: 74.0 },
   "dijon": { ortg: 110.5, drtg: 110.8, pace: 72.2 },
@@ -176,18 +192,12 @@ const TEAM_STATS = {
 
   // --- Güney Kore KBL ---
   "seoulskknights": { ortg: 112.5, drtg: 106.0, pace: 77.0 },
-  "skknights": { ortg: 112.5, drtg: 106.0, pace: 77.0 },
   "ulsanhyundaimobis": { ortg: 111.5, drtg: 107.5, pace: 76.8 },
-  "hyundaimobis": { ortg: 111.5, drtg: 107.5, pace: 76.8 },
   "changwonlgsakers": { ortg: 110.8, drtg: 107.8, pace: 76.0 },
-  "lgsakers": { ortg: 110.8, drtg: 107.8, pace: 76.0 },
   "suwonktsonicboom": { ortg: 110.0, drtg: 108.5, pace: 76.2 },
-  "ktsonicboom": { ortg: 110.0, drtg: 108.5, pace: 76.2 },
   "busankcc": { ortg: 110.5, drtg: 109.5, pace: 77.2 },
-  "kccegis": { ortg: 110.5, drtg: 109.5, pace: 77.2 },
   "daegukogas": { ortg: 109.8, drtg: 108.8, pace: 75.8 },
   "wonjudbpromy": { ortg: 110.2, drtg: 109.0, pace: 76.5 },
-  "dbpromy": { ortg: 110.2, drtg: 109.0, pace: 76.5 },
   "anyangjungkwanjang": { ortg: 108.5, drtg: 110.5, pace: 76.0 },
   "goyangsono": { ortg: 108.0, drtg: 111.2, pace: 76.8 },
   "seoulsamsungthunders": { ortg: 107.2, drtg: 112.0, pace: 76.0 },
@@ -274,9 +284,7 @@ async function fetchApiBasketballStandings() {
             gp,
             source: 'api_basketball'
           };
-          const norm = normName(teamName);
-          map[norm] = obj;
-          if (TEAM_ALIASES[norm]) map[TEAM_ALIASES[norm]] = obj;
+          map[canonicalKey(teamName)] = obj;
           count++;
         }
       }
@@ -288,9 +296,9 @@ async function fetchApiBasketballStandings() {
   return map;
 }
 
-// YENİ: API-Basketball maç oranlarını çekme (/odds?game=ID)
+// API-Basketball maç oranlarını çekme (/odds?game=ID)
 async function fetchApiBasketballOddsForGame(gameId) {
-  const empty = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: 0, overOdds: null, underOdds: null };
+  const empty = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
   if (!BASKET_API_KEY || !gameId) return empty;
 
   try {
@@ -311,7 +319,6 @@ async function fetchApiBasketballOddsForGame(gameId) {
       const bName = String(bet.name || '').toLowerCase();
       const vals = bet.values || [];
 
-      // Home/Away (Moneyline)
       if ((bName.includes('home/away') || bName.includes('winner')) && !out.ml1) {
         const h = vals.find(v => String(v.value).toLowerCase() === 'home');
         const a = vals.find(v => String(v.value).toLowerCase() === 'away');
@@ -319,7 +326,6 @@ async function fetchApiBasketballOddsForGame(gameId) {
         if (a && Number(a.odd) > 1) out.ml2 = Number(a.odd);
       }
 
-      // Asian Handicap / Spread
       if ((bName.includes('asian handicap') || bName.includes('handicap')) && out.spreadLine === null) {
         const h = vals.find(v => String(v.value).toLowerCase().startsWith('home'));
         const a = vals.find(v => String(v.value).toLowerCase().startsWith('away'));
@@ -333,8 +339,7 @@ async function fetchApiBasketballOddsForGame(gameId) {
         if (a && Number(a.odd) > 1) out.spreadOdds2 = Number(a.odd);
       }
 
-      // Over/Under (Totals)
-      if (bName.includes('over/under') && !out.totalLine) {
+      if (bName.includes('over/under') && out.totalLine === null) {
         const ov = vals.find(v => String(v.value).toLowerCase().startsWith('over'));
         const un = vals.find(v => String(v.value).toLowerCase().startsWith('under'));
         if (ov && Number(ov.odd) > 1) {
@@ -344,7 +349,7 @@ async function fetchApiBasketballOddsForGame(gameId) {
             out.overOdds = Number(ov.odd);
           }
         }
-        if (un && Number(un.odd) > 1 && out.totalLine > 100) {
+        if (un && Number(un.odd) > 1 && out.totalLine !== null) {
           out.underOdds = Number(un.odd);
         }
       }
@@ -357,8 +362,7 @@ async function fetchApiBasketballOddsForGame(gameId) {
 }
 
 function findTeamStats(rawName, standingsMap = {}, apiBasketMap = {}, leagueKey = '') {
-  const rawNorm = normName(rawName);
-  const n = TEAM_ALIASES[rawNorm] || rawNorm;
+  const n = canonicalKey(rawName);
   if (!n) return null;
 
   const isNba = leagueKey === 'basketball_nba';
@@ -373,7 +377,6 @@ function findTeamStats(rawName, standingsMap = {}, apiBasketMap = {}, leagueKey 
     return null;
   }
 
-  // 1. Öncelik: API-Basketball gerçek sezon verisi
   if (apiBasketMap[n]) return { ...apiBasketMap[n], source: 'api_basketball' };
   for (const [k, v] of Object.entries(apiBasketMap)) {
     if (Math.min(n.length, k.length) >= 5 && (n.includes(k) || k.includes(n))) {
@@ -381,7 +384,6 @@ function findTeamStats(rawName, standingsMap = {}, apiBasketMap = {}, leagueKey 
     }
   }
 
-  // 2. Öncelik (Yedek): Statik TEAM_STATS
   if (TEAM_STATS[n]) return { ...TEAM_STATS[n], source: 'static' };
   for (const [k, v] of Object.entries(TEAM_STATS)) {
     if (Math.min(n.length, k.length) >= 5 && (n.includes(k) || k.includes(n))) {
@@ -419,8 +421,7 @@ async function fetchEspnNbaStandings() {
             drtg: Number((pAg * scale).toFixed(1)),
             gp
           };
-          map[normName(name)] = obj;
-          if (ent.team?.shortDisplayName) map[normName(ent.team.shortDisplayName)] = obj;
+          map[canonicalKey(name)] = obj;
         }
       }
     };
@@ -458,8 +459,8 @@ async function fetchEspnLive(standingsMap) {
       }
       const homeTeam = home.team?.displayName || 'Ev Sahibi';
       const awayTeam = away.team?.displayName || 'Deplasman';
-      const hs = standingsMap[normName(homeTeam)];
-      const as = standingsMap[normName(awayTeam)];
+      const hs = standingsMap[canonicalKey(homeTeam)];
+      const as = standingsMap[canonicalKey(awayTeam)];
 
       return {
         id: ev.id,
@@ -550,14 +551,14 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPa
           const awayName = g?.teams?.away?.name;
           if (!homeName || !awayName) continue;
 
-          const pairKey = `${normName(homeName)}-${normName(awayName)}`;
+          const pairKey = `${canonicalKey(homeName)}-${canonicalKey(awayName)}`;
           if (existingPairs.has(pairKey)) continue;
 
           const hs = findTeamStats(homeName, standingsMap, apiBasketMap, lg.name);
           const as = findTeamStats(awayName, standingsMap, apiBasketMap, lg.name);
+          if (!(hs && as)) continue;
 
-          // Sadece The Odds API'de olmayan maçlar için API-Basketball'dan oran çek (kota korumalı)
-          let abOdds = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: 0, overOdds: null, underOdds: null };
+          let abOdds = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
           if (oddsCalls < MAX_AB_ODDS_CALLS && g?.id) {
             abOdds = await fetchApiBasketballOddsForGame(g.id);
             oddsCalls++;
@@ -565,21 +566,21 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPa
 
           fixtures.push({
             id: `ab-${g.id}`,
-            league: lg.name,
+            league: resolveLeague(lg.name, homeName, awayName),
             homeTeam: homeName,
             awayTeam: awayName,
             commenceTime: g.date,
             homeScore: g?.scores?.home?.total ?? null,
             awayScore: g?.scores?.away?.total ?? null,
             ...abOdds,
-            homeOrtg: hs?.ortg ?? null,
-            homeDrtg: hs?.drtg ?? null,
-            homePace: hs?.pace ?? lg.pace,
-            awayOrtg: as?.ortg ?? null,
-            awayDrtg: as?.drtg ?? null,
-            awayPace: as?.pace ?? lg.pace,
-            hasStats: !!(hs && as),
-            isSynthetic: !(hs && as),
+            homeOrtg: hs.ortg,
+            homeDrtg: hs.drtg,
+            homePace: hs.pace ?? lg.pace,
+            awayOrtg: as.ortg,
+            awayDrtg: as.drtg,
+            awayPace: as.pace ?? lg.pace,
+            hasStats: true,
+            isSynthetic: false,
             props: []
           });
           existingPairs.add(pairKey);
@@ -596,13 +597,16 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPa
 async function fetchOdds(standingsMap, apiBasketMap) {
   const teams = {};
   for (const [k, v] of Object.entries(TEAM_STATS)) {
-    teams[k] = { name: k, ortg: v.ortg, drtg: v.drtg, pace: v.pace, source: 'static' };
+    const ck = canonicalKey(k);
+    teams[ck] = { name: ck, ortg: v.ortg, drtg: v.drtg, pace: v.pace, source: 'static' };
   }
   for (const [k, v] of Object.entries(apiBasketMap)) {
-    teams[k] = { name: v.name || k, ortg: v.ortg, drtg: v.drtg, pace: v.pace, gp: v.gp || 1, source: 'api_basketball' };
+    const ck = canonicalKey(k);
+    teams[ck] = { name: v.name || ck, ortg: v.ortg, drtg: v.drtg, pace: v.pace, gp: v.gp || 1, source: 'api_basketball' };
   }
   for (const [k, v] of Object.entries(standingsMap)) {
-    teams[k] = { name: k, ortg: v.ortg, drtg: v.drtg, pace: NBA_AVG_PACE, gp: v.gp || 1, source: 'espn_nba' };
+    const ck = canonicalKey(k);
+    teams[ck] = { name: ck, ortg: v.ortg, drtg: v.drtg, pace: NBA_AVG_PACE, gp: v.gp || 1, source: 'espn_nba' };
   }
 
   let matches = [];
@@ -639,10 +643,14 @@ async function fetchOdds(standingsMap, apiBasketMap) {
         const events = await res.json();
 
         for (const ev of events.slice(0, 15)) {
+          const hs = findTeamStats(ev.home_team, standingsMap, apiBasketMap, sp.key);
+          const as = findTeamStats(ev.away_team, standingsMap, apiBasketMap, sp.key);
+          if (!(hs && as)) continue;
+
           const bm = (ev.bookmakers && ev.bookmakers[0]) || null;
           let ml1 = null, ml2 = null;
           let spreadLine = null, spreadOdds1 = null, spreadOdds2 = null;
-          let totalLine = 0, overOdds = null, underOdds = null;
+          let totalLine = null, overOdds = null, underOdds = null;
 
           if (bm && Array.isArray(bm.markets)) {
             const h2h = bm.markets.find(m => m.key === 'h2h');
@@ -667,24 +675,21 @@ async function fetchOdds(standingsMap, apiBasketMap) {
                 totalLine = Number(ov.point);
                 overOdds = Number(ov.price);
               }
-              if (un && totalLine > 100) {
+              if (un && totalLine !== null) {
                 underOdds = Number(un.price);
               }
             }
           }
 
-          const hs = findTeamStats(ev.home_team, standingsMap, apiBasketMap, sp.key);
-          const as = findTeamStats(ev.away_team, standingsMap, apiBasketMap, sp.key);
-          const hasStats = !!(hs && as);
-
-          if (hs) teams[normName(ev.home_team)] = { name: ev.home_team, league: sp.title, ...hs };
-          if (as) teams[normName(ev.away_team)] = { name: ev.away_team, league: sp.title, ...as };
+          const fixedLeague = resolveLeague(sp.title, ev.home_team, ev.away_team);
+          teams[canonicalKey(ev.home_team)] = { name: ev.home_team, league: fixedLeague, ...hs };
+          teams[canonicalKey(ev.away_team)] = { name: ev.away_team, league: fixedLeague, ...as };
 
           const props = sp.key === 'basketball_nba' ? await fetchPlayerProps(sp.key, ev.id) : [];
 
           matches.push({
             id: `auto-${ev.id}`,
-            league: sp.title,
+            league: fixedLeague,
             homeTeam: ev.home_team,
             awayTeam: ev.away_team,
             commenceTime: ev.commence_time,
@@ -696,14 +701,14 @@ async function fetchOdds(standingsMap, apiBasketMap) {
             totalLine,
             overOdds,
             underOdds,
-            homeOrtg: hs?.ortg ?? null,
-            homeDrtg: hs?.drtg ?? null,
-            homePace: hs?.pace ?? null,
-            awayOrtg: as?.ortg ?? null,
-            awayDrtg: as?.drtg ?? null,
-            awayPace: as?.pace ?? null,
-            hasStats,
-            isSynthetic: !hasStats,
+            homeOrtg: hs.ortg,
+            homeDrtg: hs.drtg,
+            homePace: hs.pace,
+            awayOrtg: as.ortg,
+            awayDrtg: as.drtg,
+            awayPace: as.pace,
+            hasStats: true,
+            isSynthetic: false,
             props
           });
         }
@@ -715,28 +720,24 @@ async function fetchOdds(standingsMap, apiBasketMap) {
     console.log('ODDS_API_KEY tanimli degil, API-Basketball fikstur ve oran yedegi kullanilacak.');
   }
 
-  // The Odds API'den gelmeyen ligler (ACB, LBA, BSL, EuroCup vb.) için API-Basketball fikstür + oran yedeği
-  const existingPairs = new Set(matches.map(m => `${normName(m.homeTeam)}-${normName(m.awayTeam)}`));
+  const existingPairs = new Set(matches.map(m => `${canonicalKey(m.homeTeam)}-${canonicalKey(m.awayTeam)}`));
   const abFixtures = await fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs);
   matches.push(...abFixtures);
 
-  // hasStats: true maçları en başa al, ardından tarihe göre sırala
-  matches.sort((a, b) => {
-    const ha = a.hasStats ? 1 : 0;
-    const hb = b.hasStats ? 1 : 0;
-    if (ha !== hb) return hb - ha;
-    return new Date(a.commenceTime || 0) - new Date(b.commenceTime || 0);
-  });
+  matches.sort((a, b) => new Date(a.commenceTime || 0) - new Date(b.commenceTime || 0));
+
+  const matchedCount = matches.length;
+  const oddsMatchedCount = matches.filter(m => m.ml1 || (m.totalLine !== null && m.totalLine > 100)).length;
 
   fs.writeFileSync(OUT_FILE, JSON.stringify({
     updatedAt: new Date().toISOString(),
     count: matches.length,
-    matchedCount: matches.filter(m => m.hasStats).length,
-    oddsMatchedCount: matches.filter(m => m.ml1 || m.totalLine > 100).length,
+    matchedCount,
+    oddsMatchedCount,
     teams,
     matches
   }, null, 2));
-  console.log(`Toplam ${matches.length} mac (${matches.filter(m => m.hasStats).length} ist. eslesen, ${matches.filter(m => m.ml1 || m.totalLine > 100).length} oranli) ${OUT_FILE} dosyasina yazildi.`);
+  console.log(`Toplam ${matches.length} mac (${matchedCount} ist. eslesen, ${oddsMatchedCount} oranli) ${OUT_FILE} dosyasina yazildi.`);
 }
 
 async function main() {
