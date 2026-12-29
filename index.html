@@ -747,7 +747,8 @@ function renderMatchList() {
       document.getElementById("clvClose").value = cur?.close ?? "";
       document.getElementById("clvModal").classList.remove("hidden");
     });
-  });function renderAnalysisResult(res) {
+  });
+}function renderAnalysisResult(res) {
   const panel = document.getElementById("analysisResultPanel");
   panel.classList.remove("hidden");
 
@@ -1059,7 +1060,7 @@ async function fetchLiveEspnScoreboard() {
               seasonPace: aPace, recentPace: aRecPace,
               seasonOrtg: aO, recentOrtg: Number(m.awayRecentOrtg ?? aJson?.recentOrtg ?? aO),
               seasonDrtg: aD, recentDrtg: Number(m.awayRecentDrtg ?? aJson?.recentDrtg ?? aD),
-              efg: Number(m.awayEfg ?? aJson?.efg ?? 0.52), oppEfg: Number(m.awayOppEfg ?? aJson?.oppEfg ?? 0.52),
+              efg: Number(m.awayEfg ?? aJson?.efg ?? 0.52), oppEfg: Number(m.awayOppEfg ?? hJson?.oppEfg ?? 0.52),
               tov: Number(m.awayTov ?? aJson?.tov ?? 0.14), oppTov: Number(m.awayOppTov ?? aJson?.oppTov ?? 0.14),
               orb: Number(m.awayOrb ?? aJson?.orb ?? 0.25), drb: Number(m.awayDrb ?? aJson?.drb ?? 0.75),
               ftr: Number(m.awayFtr ?? aJson?.ftr ?? 0.25), oppFtr: Number(m.awayOppFtr ?? aJson?.oppFtr ?? 0.25),
