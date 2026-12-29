@@ -747,8 +747,7 @@ function renderMatchList() {
       document.getElementById("clvClose").value = cur?.close ?? "";
       document.getElementById("clvModal").classList.remove("hidden");
     });
-  });
-}function renderAnalysisResult(res) {
+  });function renderAnalysisResult(res) {
   const panel = document.getElementById("analysisResultPanel");
   panel.classList.remove("hidden");
 
@@ -1036,7 +1035,7 @@ async function fetchLiveEspnScoreboard() {
           const aPace = Number(m.awayPace ?? aJson?.pace ?? l.avgPace);
           const aRecPace = Number(m.awayRecentPace ?? aJson?.recentPace ?? aPace);
           const hasRealOdds = m.totalLine != null && Number(m.totalLine) > 100 && Number(m.overOdds) > 1 && Number(m.underOdds) > 1;
-          const lineGuess = (m.totalLine != null && Number(m.totalLine) > 100) ? Number(m.totalLine) : Math.round((l.avgPace / 100) * (l.avgOrtg * 2)) + 0.5;
+          const lineGuess = (m.totalLine != null && Number(m.totalLine) > 100) ? Number(m.totalLine) : null;
           const ts = m.commenceTime ? Date.parse(m.commenceTime) : null;
           return {
             id: m.id || `stat-${idx}`, league: state.activeLeague, ts,
@@ -1068,8 +1067,8 @@ async function fetchLiveEspnScoreboard() {
               injuries: Array.isArray(m.awayInjuries) ? m.awayInjuries : []
             },
             markets: [
-              { type: "FULL_TOTAL", line: lineGuess, over: hasRealOdds ? Number(m.overOdds) : 1.90, under: hasRealOdds ? Number(m.underOdds) : 1.90, real: hasRealOdds },
-              { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90, real: false }
+              { type: "FULL_TOTAL", line: lineGuess, over: hasRealOdds ? Number(m.overOdds) : null, under: hasRealOdds ? Number(m.underOdds) : null, real: hasRealOdds },
+              { type: "1H_TOTAL", line: lineGuess != null ? Math.round(lineGuess * 0.5) + 0.5 : null, over: null, under: null, real: false }
             ]
           };
         });
@@ -1933,3 +1932,4 @@ window.addEventListener("DOMContentLoaded", () => {
 </script>
 </body>
 </html>
+}
