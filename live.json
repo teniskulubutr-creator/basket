@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T19:30:08.246Z",
+  "updatedAt": "2026-12-29T21:19:24.614Z",
   "events": [
     {
       "id": "401910211",
@@ -33,7 +33,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 203.5
+      "totalLine": 204.5
     },
     {
       "id": "401910213",
@@ -135,7 +135,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 228.5
+      "totalLine": 227.5
     },
     {
       "id": "401910219",
