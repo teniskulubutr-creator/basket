@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-28T21:10:14.435Z",
+  "updatedAt": "2026-12-29T00:46:02.917Z",
   "events": [
     {
       "id": "401910207",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/28 - 7:30 PM EST",
+      "state": "in",
+      "detail": "9:15 - 1st",
       "homeTeam": "Toronto Raptors",
       "awayTeam": "New Orleans Pelicans",
       "homeOrtg": 111.3,
       "homeDrtg": 112.7,
       "awayOrtg": 113.2,
       "awayDrtg": 119.4,
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 8,
+      "scoreA": 5,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 222.5
+      "remMin": 9.3,
+      "totalLine": 224.5
     },
     {
       "id": "401910208",
@@ -50,7 +50,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 219.5
+      "totalLine": 220.5
     },
     {
       "id": "401910210",
