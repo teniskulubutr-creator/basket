@@ -84,18 +84,18 @@ const calibrateStats = (stats, leagueName = '') => {
   if (lg.includes('euroleague') && !lg.includes('women') && !lg.includes('kadin')) {
     return {
       ...stats,
-      ortg: Number((stats.ortg + 3.5).toFixed(1)),
-      drtg: Number((stats.drtg + 3.5).toFixed(1)),
-      pace: Number((stats.pace + 3.8).toFixed(1))
+      ortg: Number((stats.ortg + 1.2).toFixed(1)),
+      drtg: Number((stats.drtg + 1.2).toFixed(1)),
+      pace: Number((stats.pace + 1.5).toFixed(1))
     };
   }
 
   if (lg.includes('eurocup')) {
     return {
       ...stats,
-      ortg: Number((stats.ortg + 2.5).toFixed(1)),
-      drtg: Number((stats.drtg + 2.5).toFixed(1)),
-      pace: Number((stats.pace + 2.5).toFixed(1))
+      ortg: Number((stats.ortg + 1.0).toFixed(1)),
+      drtg: Number((stats.drtg + 1.0).toFixed(1)),
+      pace: Number((stats.pace + 1.2).toFixed(1))
     };
   }
 
