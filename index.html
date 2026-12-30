@@ -748,7 +748,9 @@ function renderMatchList() {
       document.getElementById("clvModal").classList.remove("hidden");
     });
   });
-}function renderAnalysisResult(res) {
+}
+
+function renderAnalysisResult(res) {
   const panel = document.getElementById("analysisResultPanel");
   panel.classList.remove("hidden");
 
@@ -780,7 +782,7 @@ function renderMatchList() {
   document.getElementById("resPace").textContent = res.expPace.toFixed(1);
 
   const labelMap = {
-    Q1_TOTAL: res.league.periodType === "half" ? "1. Devre" : "1. Periyot",
+    Q1_TOTAL: res.league.periodType === "half" ? "1. Devre (İlk Yarı)" : "1. Periyot",
     Q2_TOTAL: res.league.periodType === "half" ? "2. Devre" : "2. Periyot",
     Q3_TOTAL: "3. Periyot", Q4_TOTAL: "4. Periyot",
     "1H_TOTAL": "İlk Yarı (1Y)", FULL_TOTAL: "Tam Maç"
@@ -971,8 +973,12 @@ async function fetchEspnNbaStats() {
         if (ppg != null && oppg != null) {
           const pFor = ppg > 150 ? ppg / gp : ppg;
           const pAg = oppg > 150 ? oppg / gp : oppg;
-          const scale = 100 / l.avgPace;
-          const obj = { ortg: Number((pFor * scale).toFixed(1)), drtg: Number((pAg * scale).toFixed(1)), pace: l.avgPace };
+          const estTotal = pFor + pAg;
+          // YENİ: Sabit 99.2 yerine takımın hücum+savunma toplamına göre dinamik tempo
+          const leagueAvgTotal = (l.avgPace / 100) * (l.avgOrtg * 2);
+          const dynPace = Number((l.avgPace * Math.max(0.90, Math.min(1.12, estTotal / leagueAvgTotal))).toFixed(1));
+          const scale = 100 / dynPace;
+          const obj = { ortg: Number((pFor * scale).toFixed(1)), drtg: Number((pAg * scale).toFixed(1)), pace: dynPace };
           map[canonicalKey(name)] = obj;
           if (ent.team?.shortDisplayName) map[canonicalKey(ent.team.shortDisplayName)] = obj;
         }
@@ -1335,12 +1341,11 @@ window.addEventListener("DOMContentLoaded", () => {
     lucide.createIcons();
   }
 
-  // Sayfa açılır açılmaz güncel maçları otomatik çek
   fetchLiveEspnScoreboard();
 });
 </script>
 <script>
-// ==================== 8. COURTSCI EK MODÜLÜ (SHARP DE-VIG, BLOWOUT SÖNÜMLEME, FAIR ODDS & CANLI MOMENTUM) ====================
+// ==================== 8. COURTSCI EK MODÜLÜ (SHARP DE-VIG, BLOWOUT SÖNÜMLEME, ADAPTİF AĞIRLIK & CANLI REGRESYON) ====================
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -1455,20 +1460,32 @@ window.addEventListener("DOMContentLoaded", () => {
       spread = marketWeight * inv(pm) * sigM + (1 - marketWeight) * spread;
     }
 
+    // YENİ: Adaptif Hibrit Ağırlık Kalibrasyonu (±3.5 ve ±5.0 sayı sapmalarında ham modele daha fazla ağırlık)
     if (full && full.real !== false && full.line > 0) {
-      const diffLine = full.line - total;
-      if (Math.abs(diffLine) >= 2.0) {
-        notes.push(`Büro baremi (${full.line}) ile ham model (${total.toFixed(1)}) farkı: ${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı`);
+      const diffLine = total - full.line; // Pozitif = Model > Büro (Üst yönlü)
+      const absDiff = Math.abs(diffLine);
+      let totMarketW = marketWeight;
+      if (!synthetic) {
+        if (absDiff >= 5.0) {
+          totMarketW = 0.45;
+          notes.push(`🔥 Çok Yüksek Sapma (${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı): Büro ağırlığı %45'e düşürüldü`);
+        } else if (absDiff >= 3.5) {
+          totMarketW = 0.52;
+          notes.push(`⚡ Yüksek Güvenli Sapma (${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı): Büro ağırlığı %52'ye düşürüldü`);
+        } else if (absDiff >= 2.0) {
+          notes.push(`Büro baremi (${full.line}) ile ham model (${total.toFixed(1)}) farkı: ${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı`);
+        }
       }
-      total = marketWeight * full.line + (1 - marketWeight) * total;
+      total = totMarketW * full.line + (1 - totMarketW) * total;
     } else if (synthetic && !ml) {
       notes.push('Takım verisi ve büro oranı yok: barem lig ortalaması + saha avantajıyla üretildi.');
     }
 
-    const share = {
-      FULL_TOTAL: [1.0, 1.0],
-      '1H_TOTAL': [0.495, 0.70]
-    };
+    // YENİ: NCAA (2 devreli lig) için ayrı İlk Yarı (1Y) kartı üretmeden tek net 1. Devre / 2. Devre gösterimi
+    const share = { FULL_TOTAL: [1.0, 1.0] };
+    if (l.periodType !== 'half') {
+      share['1H_TOTAL'] = [0.495, 0.70];
+    }
     l.periodWeights.forEach((x, i) => {
       share[`Q${i + 1}_TOTAL`] = [x, l.numPeriods === 4 ? 0.52 : 0.72];
     });
@@ -1538,7 +1555,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!grid || !res?.periodsExp) return;
     const isHalf = res.league?.periodType === 'half';
     const labelMap = {
-      Q1_TOTAL: isHalf ? '1. Devre' : '1. Periyot',
+      Q1_TOTAL: isHalf ? '1. Devre (İlk Yarı)' : '1. Periyot',
       Q2_TOTAL: isHalf ? '2. Devre' : '2. Periyot',
       Q3_TOTAL: '3. Periyot',
       Q4_TOTAL: '4. Periyot',
@@ -1724,8 +1741,8 @@ window.addEventListener("DOMContentLoaded", () => {
     const reasons = [];
 
     if (LIVE_BOX.h && LIVE_BOX.a) {
-      const { fg: hFg, p3: h3p, tov: hTov, reb: hReb, ast: hAst, foul: hFoul } = LIVE_BOX.h;
-      const { fg: aFg, p3: a3p, tov: aTov, reb: aReb, ast: aAst, foul: aFoul } = LIVE_BOX.a;
+      const { fg: hFg, p3: h3p, tov: hTov, reb: hReb, orb: hOrb, ast: hAst, foul: hFoul } = LIVE_BOX.h;
+      const { fg: aFg, p3: a3p, tov: aTov, reb: aReb, orb: aOrb, ast: aAst, foul: aFoul } = LIVE_BOX.a;
 
       if (hFg && aFg) {
         const dFg = hFg - aFg;
@@ -1757,6 +1774,18 @@ window.addEventListener("DOMContentLoaded", () => {
         momTotal += 2.5;
         reasons.push('Yüksek faul sayısı (serbest atıştan ek sayı)');
       }
+
+      // YENİ: 2. Yarı Şut Regresyonu vs. İkinci Şans Baskısı Kontrolü
+      const extremeShooting = (h3p >= 45 || a3p >= 45 || hFg >= 54 || aFg >= 54);
+      const totalOrb = (hOrb || 0) + (aOrb || 0);
+      const totalFouls = (hFoul || 0) + (aFoul || 0);
+      if (extremeShooting) {
+        if (totalOrb >= 14 || totalFouls >= 24) {
+          reasons.push(`⚠️ Yüksek şut yüzdesi var ama hücum ribaundu/faul yoğunluğu (${totalOrb} ORB / ${totalFouls} Faul) nedeniyle Alt riskli!`);
+        } else {
+          reasons.push(`📉 Aşırı şut verimliliği sürdürülebilir değil; 2. yarıda normalleşme (Alt regresyonu) beklenir.`);
+        }
+      }
     }
 
     const curTotal = h + a;
@@ -1769,7 +1798,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const projTotal = curTotal + perMin * rem + momTotal * Math.max(0.2, f);
     const liveLine = half(projTotal);
 
-    const proj1H = projTotal * 0.495;
+    const proj1H = projTotal * (l.periodType === 'half' ? 0.478 : 0.495);
     const projQ = projTotal / l.numPeriods;
     const h1Lo = half(proj1H - 1.5).toFixed(1), h1Hi = half(proj1H + 1.5).toFixed(1);
     const qLo = half(projQ - 1.0).toFixed(1), qHi = half(projQ + 1.0).toFixed(1);
@@ -1872,6 +1901,7 @@ window.addEventListener("DOMContentLoaded", () => {
           fg: parseStat(st, /fieldGoalPct|^FG$/i),
           p3: parseStat(st, /threePointFieldGoalPct|^3PT$/i),
           reb: parseStat(st, /totalRebounds|^Rebounds$/i),
+          orb: parseStat(st, /offensiveRebounds|Offensive Rebounds/i),
           ast: parseStat(st, /^assists$|^Assists$/i),
           tov: parseStat(st, /totalTurnovers|^Turnovers$/i),
           foul: parseStat(st, /fouls/i)
