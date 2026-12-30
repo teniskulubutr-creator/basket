@@ -674,6 +674,7 @@ function renderMatchList() {
           <span class="font-semibold text-orange-400">${m.time}</span>
           <div class="flex gap-1.5 flex-wrap justify-end">
             ${hasScore ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">CANLI SKOR</span>' : ''}
+            ${m.refBook ? `<span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-semibold">Ref: ${m.refBook}</span>` : ''}
             ${matched ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">📐 İst. Eşleşti</span>' : '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">İst. Yok</span>'}
             ${clvObj ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">CLV ${clvObj.clvPct >= 0 ? '+' : ''}${clvObj.clvPct}%</span>` : ''}
             ${injCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 font-semibold">${injCount} Sakatlık</span>` : ''}
@@ -771,10 +772,24 @@ function renderAnalysisResult(res) {
 
   const fairRow = document.getElementById("resFairOddsRow");
   if (fairRow) {
-    const fH = (100 / Math.max(1, res.homeWinProb)).toFixed(2);
-    const fA = (100 / Math.max(1, res.awayWinProb)).toFixed(2);
+    const fH = 100 / Math.max(1, res.homeWinProb);
+    const fA = 100 / Math.max(1, res.awayWinProb);
     const hcp = (Math.round(res.spread * 2) / 2).toFixed(1);
-    fairRow.innerHTML = `<span>Adil Oran MS1: <strong class="text-white">${fH}</strong></span><span>Ana Handikap: <strong class="text-amber-300">${Number(hcp) >= 0 ? '-' : '+'}${Math.abs(Number(hcp)).toFixed(1)}</strong></span><span>Adil Oran MS2: <strong class="text-white">${fA}</strong></span>`;
+    const minH = (fH * 1.03).toFixed(2);
+    const minA = (fA * 1.03).toFixed(2);
+    fairRow.innerHTML = `
+      <div class="w-full space-y-1">
+        <div class="flex justify-between">
+          <span>Adil MS1: <strong class="text-white">${fH.toFixed(2)}</strong></span>
+          <span>Handikap: <strong class="text-amber-300">${Number(hcp) >= 0 ? '-' : '+'}${Math.abs(Number(hcp)).toFixed(1)}</strong></span>
+          <span>Adil MS2: <strong class="text-white">${fA.toFixed(2)}</strong></span>
+        </div>
+        <div class="flex justify-between text-[10px] text-emerald-400">
+          <span>Oyna MS1 ≥ <strong>${minH}</strong></span>
+          <span class="text-slate-400">(+%3 EV Eşiği)</span>
+          <span>Oyna MS2 ≥ <strong>${minA}</strong></span>
+        </div>
+      </div>`;
   }
 
   document.getElementById("resTotalScore").textContent = res.expTotal.toFixed(1);
@@ -1045,6 +1060,7 @@ async function fetchLiveEspnScoreboard() {
           const ts = m.commenceTime ? Date.parse(m.commenceTime) : null;
           return {
             id: m.id || `stat-${state.activeLeague}-${idx}`, league: state.activeLeague, ts,
+            refBook: m.refBook || null,
             time: ts ? new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
             hasStats: hasReal, isSynthetic: !hasReal && !!m.isSynthetic, homeScore: m.homeScore ?? null, awayScore: m.awayScore ?? null,
             props: Array.isArray(m.props) ? m.props : [],
@@ -1460,7 +1476,6 @@ window.addEventListener("DOMContentLoaded", () => {
       spread = marketWeight * inv(pm) * sigM + (1 - marketWeight) * spread;
     }
 
-    // DÜZELTİLDİ: Sapma büyüdüğünde kendi eksik/statik tahminine değil, büroya daha fazla güven (sahte Alt/Üst sinyallerini engelle)
     if (full && full.real !== false && full.line > 0) {
       const diffLine = total - full.line;
       const absDiff = Math.abs(diffLine);
@@ -1666,7 +1681,14 @@ window.addEventListener("DOMContentLoaded", () => {
       };
 
       const list = data.filter(e => e.bookmakers?.length && isUpcomingTs(e.commence_time)).map(e => {
-        const bm = e.bookmakers[0];
+        // Önce Pinnacle (en düşük marjlı sharp büro), yoksa diğer EU büroları
+        const bm =
+          e.bookmakers.find(b => b.key === 'pinnacle') ||
+          e.bookmakers.find(b => b.key === 'betfair_ex_eu') ||
+          e.bookmakers.find(b => b.key === 'unibet_eu') ||
+          e.bookmakers[0];
+        const refBook = bm.title || bm.key || 'EU';
+
         const get = (k, n) => bm.markets?.find(x => x.key === k)?.outcomes?.find(o => o.name === n);
         const h2hH = get('h2h', e.home_team)?.price;
         const h2hA = get('h2h', e.away_team)?.price;
@@ -1686,6 +1708,7 @@ window.addEventListener("DOMContentLoaded", () => {
           id: 'od' + e.id,
           league: L,
           ts,
+          refBook,
           hasStats: hasRealStats,
           isSynthetic: !hasRealStats,
           markets,
@@ -1973,7 +1996,6 @@ window.addEventListener("DOMContentLoaded", () => {
     const minEv = parseFloat(document.getElementById("inMinEv")?.value || "0.03");
     const isTrMode = minEv < 0;
 
-    // DÜZELTİLDİ: İsim yerine doğrudan matchId ile eşleştirme
     const m = res.matchId
       ? (state.matches || []).find(x => x.id === res.matchId)
       : (state.matches || []).find(x => x.home?.name === res.homeName && x.away?.name === res.awayName);
