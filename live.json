@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:38:24.415Z",
+  "updatedAt": "2026-12-30T06:05:44.792Z",
   "events": [
     {
       "id": "401910211",
@@ -141,17 +141,17 @@
       "id": "401910219",
       "league": "NBA",
       "state": "in",
-      "detail": "11:23 - 4th",
+      "detail": "1:54 - 4th",
       "homeTeam": "Los Angeles Lakers",
       "awayTeam": "Houston Rockets",
       "homeOrtg": 117.4,
       "homeDrtg": 113.3,
       "awayOrtg": 118.7,
       "awayDrtg": 110.2,
-      "scoreH": 94,
-      "scoreA": 83,
+      "scoreH": 126,
+      "scoreA": 104,
       "period": 4,
-      "remMin": 11.4,
+      "remMin": 1.9,
       "totalLine": 224.5
     }
   ]
