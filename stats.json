@@ -1,2390 +1,787 @@
-{
-  "updatedAt": "2026-12-30T14:40:21.086Z",
-  "count": 14,
-  "matchedCount": 14,
-  "oddsMatchedCount": 14,
-  "unmatchedCount": 50,
-  "unmatched": [
-    "basketball_ncaab: Akron Zips",
-    "basketball_ncaab: American Eagles",
-    "basketball_ncaab: Army Knights",
-    "basketball_ncaab: Boston Univ. Terriers",
-    "basketball_ncaab: California Golden Bears",
-    "basketball_ncaab: Chattanooga Mocs",
-    "basketball_ncaab: DePaul Blue Demons",
-    "basketball_ncaab: East Tennessee St Buccaneers",
-    "basketball_ncaab: Furman Paladins",
-    "basketball_ncaab: Holy Cross Crusaders",
-    "basketball_ncaab: Lafayette Leopards",
-    "basketball_ncaab: Lehigh Mountain Hawks",
-    "basketball_ncaab: Loyola (MD) Greyhounds",
-    "basketball_ncaab: Massachusetts Minutemen",
-    "basketball_ncaab: Mercer Bears",
-    "basketball_ncaab: Michigan Wolverines",
-    "basketball_ncaab: Navy Midshipmen",
-    "basketball_ncaab: Nebraska Cornhuskers",
-    "basketball_ncaab: New Haven Chargers",
-    "basketball_ncaab: North Carolina Tar Heels",
-    "basketball_ncaab: Notre Dame Fighting Irish",
-    "basketball_ncaab: Ohio State Buckeyes",
-    "basketball_ncaab: Oregon Ducks",
-    "basketball_ncaab: Rice Owls",
-    "basketball_ncaab: Seton Hall Pirates",
-    "basketball_ncaab: Stanford Cardinal",
-    "basketball_ncaab: Temple Owls",
-    "basketball_ncaab: Toledo Rockets",
-    "basketball_ncaab: VMI Keydets",
-    "basketball_ncaab: Western Carolina Catamounts",
-    "basketball_wncaab: Arizona St Sun Devils",
-    "basketball_wncaab: BYU Cougars",
-    "basketball_wncaab: Bucknell Bison",
-    "basketball_wncaab: Cincinnati Bearcats",
-    "basketball_wncaab: Colgate Raiders",
-    "basketball_wncaab: Colorado Buffaloes",
-    "basketball_wncaab: Creighton Bluejays",
-    "basketball_wncaab: Georgetown Hoyas",
-    "basketball_wncaab: Iowa State Cyclones",
-    "basketball_wncaab: Kansas Jayhawks",
-    "basketball_wncaab: Kansas St Wildcats",
-    "basketball_wncaab: Maryland Terrapins",
-    "basketball_wncaab: Minnesota Golden Gophers",
-    "basketball_wncaab: Northwestern Wildcats",
-    "basketball_wncaab: Seton Hall Pirates",
-    "basketball_wncaab: TCU Horned Frogs",
-    "basketball_wncaab: UCF Knights",
-    "basketball_wncaab: UCLA Bruins",
-    "basketball_wncaab: Villanova Wildcats",
-    "basketball_wncaab: West Virginia Mountaineers"
-  ],
-  "teams": {
-    "sydneykings": {
-      "name": "sydneykings",
-      "ortg": 115.5,
-      "drtg": 105.9,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "melbourneunited": {
-      "name": "melbourneunited",
-      "ortg": 121,
-      "drtg": 112.7,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "tasmaniajackjumpers": {
-      "name": "Tasmania JackJumpers",
-      "league": "NBL",
-      "ortg": 112.7,
-      "drtg": 110,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "cairnstaipans": {
-      "name": "Cairns Taipans",
-      "league": "NBL",
-      "ortg": 113.8,
-      "drtg": 117.4,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "perthwildcats": {
-      "name": "Perth Wildcats",
-      "league": "NBL",
-      "ortg": 117,
-      "drtg": 118.5,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "adelaide36ers": {
-      "name": "adelaide36ers",
-      "ortg": 110.5,
-      "drtg": 111.2,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "illawarrahawks": {
-      "name": "Illawarra Hawks",
-      "league": "NBL",
-      "ortg": 117.7,
-      "drtg": 122.7,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "brisbanebullets": {
-      "name": "brisbanebullets",
-      "ortg": 113.9,
-      "drtg": 120.5,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "newzealandbreakers": {
-      "name": "New Zealand Breakers",
-      "league": "NBL",
-      "ortg": 110.1,
-      "drtg": 111.4,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "southeastmelbournephoenix": {
-      "name": "S.E. Melbourne Phoenix",
-      "league": "NBL",
-      "ortg": 115.1,
-      "drtg": 116.7,
-      "pace": 82.9,
-      "source": "static"
-    },
-    "fenerbahce": {
-      "name": "fenerbahce",
-      "ortg": 115,
-      "drtg": 111.5,
-      "pace": 71.2,
-      "source": "static"
-    },
-    "anadoluefes": {
-      "name": "Anadolu Efes",
-      "league": "Basketball Euroleague",
-      "ortg": 114.5,
-      "drtg": 112.5,
-      "pace": 71.5,
-      "source": "static"
-    },
-    "realmadrid": {
-      "name": "realmadrid",
-      "ortg": 117,
-      "drtg": 110.5,
-      "pace": 72,
-      "source": "static"
-    },
-    "fcbarcelona": {
-      "name": "FC Barcelona Bàsquet",
-      "league": "Basketball Euroleague",
-      "ortg": 115.5,
-      "drtg": 111,
-      "pace": 71.2,
-      "source": "static"
-    },
-    "olympiacos": {
-      "name": "Olympiacos",
-      "league": "Basketball Euroleague",
-      "ortg": 114.8,
-      "drtg": 109.8,
-      "pace": 70.5,
-      "source": "static"
-    },
-    "panathinaikos": {
-      "name": "panathinaikos",
-      "ortg": 116.2,
-      "drtg": 110.2,
-      "pace": 71.8,
-      "source": "static"
-    },
-    "monaco": {
-      "name": "monaco",
-      "ortg": 115.2,
-      "drtg": 112,
-      "pace": 72.2,
-      "source": "static"
-    },
-    "olimpiamilano": {
-      "name": "Pallacanestro Olimpia Milano",
-      "league": "Basketball Euroleague",
-      "ortg": 112.8,
-      "drtg": 112,
-      "pace": 70,
-      "source": "static"
-    },
-    "baskonia": {
-      "name": "baskonia",
-      "ortg": 114,
-      "drtg": 114.8,
-      "pace": 72.8,
-      "source": "static"
-    },
-    "maccabitelaviv": {
-      "name": "maccabitelaviv",
-      "ortg": 115,
-      "drtg": 115.5,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "zalgiriskaunas": {
-      "name": "zalgiriskaunas",
-      "ortg": 112.5,
-      "drtg": 112.8,
-      "pace": 70.2,
-      "source": "static"
-    },
-    "partizan": {
-      "name": "partizan",
-      "ortg": 114.2,
-      "drtg": 113.5,
-      "pace": 71.4,
-      "source": "static"
-    },
-    "crvenazvezda": {
-      "name": "KK Crvena zvezda",
-      "league": "Basketball Euroleague",
-      "ortg": 113.5,
-      "drtg": 112.2,
-      "pace": 71,
-      "source": "static"
-    },
-    "bayernmunich": {
-      "name": "FC Bayern München",
-      "league": "Basketball EuroCup",
-      "ortg": 112.8,
-      "drtg": 113,
-      "pace": 70.8,
-      "source": "static"
-    },
-    "virtusbologna": {
-      "name": "Virtus Segafredo Bologna",
-      "league": "Basketball Euroleague",
-      "ortg": 112,
-      "drtg": 112.5,
-      "pace": 70.5,
-      "source": "static"
-    },
-    "asvel": {
-      "name": "ASVEL Lyon Villeurbanne",
-      "league": "Basketball Euroleague",
-      "ortg": 110.2,
-      "drtg": 115.5,
-      "pace": 71,
-      "source": "static"
-    },
-    "parisbasketball": {
-      "name": "Paris Basketball",
-      "league": "Basketball Euroleague",
-      "ortg": 114,
-      "drtg": 113.2,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "albaberlin": {
-      "name": "albaberlin",
-      "ortg": 109.5,
-      "drtg": 116.5,
-      "pace": 72,
-      "source": "static"
-    },
-    "dubai": {
-      "name": "dubai",
-      "ortg": 111.5,
-      "drtg": 112,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "besiktas": {
-      "name": "Beşiktaş J.K.",
-      "league": "Basketball EuroCup",
-      "ortg": 111.5,
-      "drtg": 109,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "bahcesehir": {
-      "name": "bahcesehir",
-      "ortg": 112,
-      "drtg": 108.5,
-      "pace": 72,
-      "source": "static"
-    },
-    "turktelekom": {
-      "name": "turktelekom",
-      "ortg": 110.5,
-      "drtg": 110,
-      "pace": 72.8,
-      "source": "static"
-    },
-    "valencia": {
-      "name": "valencia",
-      "ortg": 114,
-      "drtg": 107.5,
-      "pace": 73.2,
-      "source": "static"
-    },
-    "grancanaria": {
-      "name": "grancanaria",
-      "ortg": 112.5,
-      "drtg": 108.8,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "hapoeltelaviv": {
-      "name": "hapoeltelaviv",
-      "ortg": 113.5,
-      "drtg": 109.2,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "hapoeljerusalem": {
-      "name": "hapoeljerusalem",
-      "ortg": 111.8,
-      "drtg": 109.5,
-      "pace": 72.2,
-      "source": "static"
-    },
-    "joventutbadalona": {
-      "name": "joventutbadalona",
-      "ortg": 110.8,
-      "drtg": 110.2,
-      "pace": 72.6,
-      "source": "static"
-    },
-    "cedevitaolimpija": {
-      "name": "cedevitaolimpija",
-      "ortg": 110.2,
-      "drtg": 111,
-      "pace": 73,
-      "source": "static"
-    },
-    "buducnost": {
-      "name": "buducnost",
-      "ortg": 111,
-      "drtg": 109.8,
-      "pace": 72.4,
-      "source": "static"
-    },
-    "ulm": {
-      "name": "ulm",
-      "ortg": 112.2,
-      "drtg": 110.5,
-      "pace": 74,
-      "source": "static"
-    },
-    "bourg": {
-      "name": "bourg",
-      "ortg": 111.5,
-      "drtg": 109.2,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "galatasaray": {
-      "name": "galatasaray",
-      "ortg": 112,
-      "drtg": 110.5,
-      "pace": 73.8,
-      "source": "static"
-    },
-    "karsiyaka": {
-      "name": "karsiyaka",
-      "ortg": 113,
-      "drtg": 110,
-      "pace": 74,
-      "source": "static"
-    },
-    "tofas": {
-      "name": "tofas",
-      "ortg": 112.5,
-      "drtg": 111.2,
-      "pace": 74.2,
-      "source": "static"
-    },
-    "darussafaka": {
-      "name": "darussafaka",
-      "ortg": 109.8,
-      "drtg": 112,
-      "pace": 73,
-      "source": "static"
-    },
-    "bursaspor": {
-      "name": "bursaspor",
-      "ortg": 110.5,
-      "drtg": 111.8,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "petkimspor": {
-      "name": "petkimspor",
-      "ortg": 111,
-      "drtg": 110.5,
-      "pace": 73.2,
-      "source": "static"
-    },
-    "manisa": {
-      "name": "manisa",
-      "ortg": 110.2,
-      "drtg": 112.5,
-      "pace": 73.8,
-      "source": "static"
-    },
-    "mersin": {
-      "name": "mersin",
-      "ortg": 109.5,
-      "drtg": 111.5,
-      "pace": 73,
-      "source": "static"
-    },
-    "merkezefendi": {
-      "name": "merkezefendi",
-      "ortg": 108.8,
-      "drtg": 113,
-      "pace": 74,
-      "source": "static"
-    },
-    "buyukcekmece": {
-      "name": "buyukcekmece",
-      "ortg": 109.2,
-      "drtg": 112.8,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "yalovaspor": {
-      "name": "yalovaspor",
-      "ortg": 108,
-      "drtg": 114,
-      "pace": 73,
-      "source": "static"
-    },
-    "unicaja": {
-      "name": "unicaja",
-      "ortg": 116,
-      "drtg": 109,
-      "pace": 74.8,
-      "source": "static"
-    },
-    "tenerife": {
-      "name": "tenerife",
-      "ortg": 115.5,
-      "drtg": 110.5,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "ucammurcia": {
-      "name": "ucammurcia",
-      "ortg": 112.5,
-      "drtg": 109.8,
-      "pace": 73.8,
-      "source": "static"
-    },
-    "manresa": {
-      "name": "manresa",
-      "ortg": 112,
-      "drtg": 111.5,
-      "pace": 75.5,
-      "source": "static"
-    },
-    "zaragoza": {
-      "name": "zaragoza",
-      "ortg": 111.8,
-      "drtg": 113,
-      "pace": 74.5,
-      "source": "static"
-    },
-    "bilbao": {
-      "name": "bilbao",
-      "ortg": 110.5,
-      "drtg": 112.2,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "breogan": {
-      "name": "breogan",
-      "ortg": 109,
-      "drtg": 113.5,
-      "pace": 73.2,
-      "source": "static"
-    },
-    "girona": {
-      "name": "girona",
-      "ortg": 109.5,
-      "drtg": 114,
-      "pace": 74,
-      "source": "static"
-    },
-    "granada": {
-      "name": "granada",
-      "ortg": 108.8,
-      "drtg": 114.5,
-      "pace": 73.8,
-      "source": "static"
-    },
-    "leymacoruna": {
-      "name": "leymacoruna",
-      "ortg": 108.5,
-      "drtg": 115,
-      "pace": 74.2,
-      "source": "static"
-    },
-    "spburgos": {
-      "name": "spburgos",
-      "ortg": 110.5,
-      "drtg": 112,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "andorra": {
-      "name": "andorra",
-      "ortg": 110.2,
-      "drtg": 112.8,
-      "pace": 73.8,
-      "source": "static"
-    },
-    "forcalleida": {
-      "name": "forcalleida",
-      "ortg": 108.8,
-      "drtg": 113.5,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "obradoiro": {
-      "name": "obradoiro",
-      "ortg": 109.5,
-      "drtg": 112.5,
-      "pace": 72.8,
-      "source": "static"
-    },
-    "ratiopharmulm": {
-      "name": "ratiopharmulm",
-      "ortg": 114.5,
-      "drtg": 109.8,
-      "pace": 75,
-      "source": "static"
-    },
-    "telekombasketsbonn": {
-      "name": "telekombasketsbonn",
-      "ortg": 113,
-      "drtg": 111,
-      "pace": 74.8,
-      "source": "static"
-    },
-    "chemnitz": {
-      "name": "chemnitz",
-      "ortg": 112.5,
-      "drtg": 110.5,
-      "pace": 73.8,
-      "source": "static"
-    },
-    "ludwigsburg": {
-      "name": "ludwigsburg",
-      "ortg": 111.5,
-      "drtg": 111.5,
-      "pace": 74,
-      "source": "static"
-    },
-    "oldenburg": {
-      "name": "oldenburg",
-      "ortg": 112,
-      "drtg": 112.5,
-      "pace": 74.5,
-      "source": "static"
-    },
-    "vechta": {
-      "name": "vechta",
-      "ortg": 111.2,
-      "drtg": 112,
-      "pace": 74,
-      "source": "static"
-    },
-    "bamberg": {
-      "name": "bamberg",
-      "ortg": 110.5,
-      "drtg": 112.8,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "wurzburg": {
-      "name": "wurzburg",
-      "ortg": 111,
-      "drtg": 111.8,
-      "pace": 73.2,
-      "source": "static"
-    },
-    "braunschweig": {
-      "name": "braunschweig",
-      "ortg": 110.2,
-      "drtg": 112.5,
-      "pace": 74.2,
-      "source": "static"
-    },
-    "rostock": {
-      "name": "rostock",
-      "ortg": 109.8,
-      "drtg": 113,
-      "pace": 74.8,
-      "source": "static"
-    },
-    "heidelberg": {
-      "name": "heidelberg",
-      "ortg": 109.5,
-      "drtg": 113.5,
-      "pace": 74,
-      "source": "static"
-    },
-    "hamburgtowers": {
-      "name": "hamburgtowers",
-      "ortg": 109,
-      "drtg": 114,
-      "pace": 75.2,
-      "source": "static"
-    },
-    "frankfurt": {
-      "name": "frankfurt",
-      "ortg": 108.5,
-      "drtg": 113.2,
-      "pace": 72.8,
-      "source": "static"
-    },
-    "gottingen": {
-      "name": "gottingen",
-      "ortg": 108,
-      "drtg": 115,
-      "pace": 74.5,
-      "source": "static"
-    },
-    "brescia": {
-      "name": "brescia",
-      "ortg": 114,
-      "drtg": 109,
-      "pace": 72.8,
-      "source": "static"
-    },
-    "trapani": {
-      "name": "trapani",
-      "ortg": 115,
-      "drtg": 110,
-      "pace": 74,
-      "source": "static"
-    },
-    "trento": {
-      "name": "trento",
-      "ortg": 113.2,
-      "drtg": 109.5,
-      "pace": 73.2,
-      "source": "static"
-    },
-    "reyervenezia": {
-      "name": "reyervenezia",
-      "ortg": 112,
-      "drtg": 110.2,
-      "pace": 72,
-      "source": "static"
-    },
-    "derthona": {
-      "name": "derthona",
-      "ortg": 111.5,
-      "drtg": 110.5,
-      "pace": 72.2,
-      "source": "static"
-    },
-    "reggiana": {
-      "name": "reggiana",
-      "ortg": 111,
-      "drtg": 111,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "trieste": {
-      "name": "trieste",
-      "ortg": 112.5,
-      "drtg": 112,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "sassari": {
-      "name": "sassari",
-      "ortg": 110.5,
-      "drtg": 112.5,
-      "pace": 73,
-      "source": "static"
-    },
-    "treviso": {
-      "name": "treviso",
-      "ortg": 110,
-      "drtg": 113,
-      "pace": 72.8,
-      "source": "static"
-    },
-    "varese": {
-      "name": "varese",
-      "ortg": 111.2,
-      "drtg": 114.5,
-      "pace": 75,
-      "source": "static"
-    },
-    "napoli": {
-      "name": "napoli",
-      "ortg": 109.5,
-      "drtg": 113.8,
-      "pace": 73,
-      "source": "static"
-    },
-    "cremona": {
-      "name": "cremona",
-      "ortg": 108.8,
-      "drtg": 112.8,
-      "pace": 71.8,
-      "source": "static"
-    },
-    "scafati": {
-      "name": "scafati",
-      "ortg": 109,
-      "drtg": 113.5,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "pistoia": {
-      "name": "pistoia",
-      "ortg": 108.5,
-      "drtg": 114,
-      "pace": 72.2,
-      "source": "static"
-    },
-    "cholet": {
-      "name": "cholet",
-      "ortg": 112.8,
-      "drtg": 108.5,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "strasbourg": {
-      "name": "strasbourg",
-      "ortg": 110.8,
-      "drtg": 110.5,
-      "pace": 72.8,
-      "source": "static"
-    },
-    "nanterre": {
-      "name": "nanterre",
-      "ortg": 111.5,
-      "drtg": 111.2,
-      "pace": 74,
-      "source": "static"
-    },
-    "dijon": {
-      "name": "dijon",
-      "ortg": 110.5,
-      "drtg": 110.8,
-      "pace": 72.2,
-      "source": "static"
-    },
-    "saintquentin": {
-      "name": "saintquentin",
-      "ortg": 109.8,
-      "drtg": 109.5,
-      "pace": 71.8,
-      "source": "static"
-    },
-    "gravelines": {
-      "name": "gravelines",
-      "ortg": 109,
-      "drtg": 111.5,
-      "pace": 72.5,
-      "source": "static"
-    },
-    "lemans": {
-      "name": "lemans",
-      "ortg": 111.2,
-      "drtg": 111.8,
-      "pace": 73.5,
-      "source": "static"
-    },
-    "nancy": {
-      "name": "nancy",
-      "ortg": 110,
-      "drtg": 112,
-      "pace": 73.2,
-      "source": "static"
-    },
-    "limoges": {
-      "name": "limoges",
-      "ortg": 109.5,
-      "drtg": 112.2,
-      "pace": 72.8,
-      "source": "static"
-    },
-    "chalon": {
-      "name": "chalon",
-      "ortg": 109.2,
-      "drtg": 112.8,
-      "pace": 73,
-      "source": "static"
-    },
-    "leportel": {
-      "name": "leportel",
-      "ortg": 108.5,
-      "drtg": 113,
-      "pace": 72,
-      "source": "static"
-    },
-    "larochelle": {
-      "name": "larochelle",
-      "ortg": 107.5,
-      "drtg": 113.5,
-      "pace": 71.5,
-      "source": "static"
-    },
-    "seoulskknights": {
-      "name": "seoulskknights",
-      "ortg": 112.5,
-      "drtg": 106,
-      "pace": 77,
-      "source": "static"
-    },
-    "ulsanhyundaimobis": {
-      "name": "ulsanhyundaimobis",
-      "ortg": 111.5,
-      "drtg": 107.5,
-      "pace": 76.8,
-      "source": "static"
-    },
-    "changwonlgsakers": {
-      "name": "changwonlgsakers",
-      "ortg": 110.8,
-      "drtg": 107.8,
-      "pace": 76,
-      "source": "static"
-    },
-    "suwonktsonicboom": {
-      "name": "suwonktsonicboom",
-      "ortg": 110,
-      "drtg": 108.5,
-      "pace": 76.2,
-      "source": "static"
-    },
-    "busankcc": {
-      "name": "busankcc",
-      "ortg": 110.5,
-      "drtg": 109.5,
-      "pace": 77.2,
-      "source": "static"
-    },
-    "daegukogas": {
-      "name": "daegukogas",
-      "ortg": 109.8,
-      "drtg": 108.8,
-      "pace": 75.8,
-      "source": "static"
-    },
-    "wonjudbpromy": {
-      "name": "wonjudbpromy",
-      "ortg": 110.2,
-      "drtg": 109,
-      "pace": 76.5,
-      "source": "static"
-    },
-    "anyangjungkwanjang": {
-      "name": "anyangjungkwanjang",
-      "ortg": 108.5,
-      "drtg": 110.5,
-      "pace": 76,
-      "source": "static"
-    },
-    "goyangsono": {
-      "name": "goyangsono",
-      "ortg": 108,
-      "drtg": 111.2,
-      "pace": 76.8,
-      "source": "static"
-    },
-    "seoulsamsungthunders": {
-      "name": "seoulsamsungthunders",
-      "ortg": 107.2,
-      "drtg": 112,
-      "pace": 76,
-      "source": "static"
-    },
-    "liaoning": {
-      "name": "liaoning",
-      "ortg": 114,
-      "drtg": 105,
-      "pace": 91.5,
-      "source": "static"
-    },
-    "guangdong": {
-      "name": "guangdong",
-      "ortg": 113.5,
-      "drtg": 107.5,
-      "pace": 93,
-      "source": "static"
-    },
-    "zhejiang": {
-      "name": "zhejiang",
-      "ortg": 113,
-      "drtg": 106.8,
-      "pace": 92.5,
-      "source": "static"
-    },
-    "xinjiang": {
-      "name": "xinjiang",
-      "ortg": 112.5,
-      "drtg": 106.2,
-      "pace": 92,
-      "source": "static"
-    },
-    "beijing": {
-      "name": "beijing",
-      "ortg": 110.5,
-      "drtg": 108,
-      "pace": 91,
-      "source": "static"
-    },
-    "shanghai": {
-      "name": "shanghai",
-      "ortg": 111.5,
-      "drtg": 109.5,
-      "pace": 93.5,
-      "source": "static"
-    },
-    "fenerbahcewomen": {
-      "name": "fenerbahcewomen",
-      "ortg": 111,
-      "drtg": 95.5,
-      "pace": 72,
-      "source": "static"
-    },
-    "cbkmesin": {
-      "name": "cbkmesin",
-      "ortg": 105.5,
-      "drtg": 98.5,
-      "pace": 70.5,
-      "source": "static"
-    },
-    "zvvzuskprague": {
-      "name": "zvvzuskprague",
-      "ortg": 106,
-      "drtg": 97.5,
-      "pace": 71,
-      "source": "static"
-    },
-    "bourges": {
-      "name": "bourges",
-      "ortg": 101.5,
-      "drtg": 100.5,
-      "pace": 70,
-      "source": "static"
-    },
-    "berettaschio": {
-      "name": "berettaschio",
-      "ortg": 102.5,
-      "drtg": 99.5,
-      "pace": 70.2,
-      "source": "static"
-    },
-    "milwaukeebucks": {
-      "name": "milwaukeebucks",
-      "ortg": 109.4,
-      "drtg": 120.5,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "brooklynnets": {
-      "name": "brooklynnets",
-      "ortg": 110.9,
-      "drtg": 115.5,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "washingtonwizards": {
-      "name": "Washington Wizards",
-      "league": "NBA",
-      "ortg": 110.1,
-      "drtg": 116.2,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "torontoraptors": {
-      "name": "Toronto Raptors",
-      "league": "NBA",
-      "ortg": 111.2,
-      "drtg": 112.2,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "chicagobulls": {
-      "name": "Chicago Bulls",
-      "league": "NBA",
-      "ortg": 116.3,
-      "drtg": 119.5,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "charlottehornets": {
-      "name": "charlottehornets",
-      "ortg": 106.5,
-      "drtg": 109,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "clevelandcavaliers": {
-      "name": "clevelandcavaliers",
-      "ortg": 116.6,
-      "drtg": 117.9,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "indianapacers": {
-      "name": "indianapacers",
-      "ortg": 114.6,
-      "drtg": 114.2,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "newyorkknicks": {
-      "name": "New York Knicks",
-      "league": "NBA",
-      "ortg": 109.7,
-      "drtg": 107.6,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "orlandomagic": {
-      "name": "orlandomagic",
-      "ortg": 109.1,
-      "drtg": 108.6,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "atlantahawks": {
-      "name": "atlantahawks",
-      "ortg": 114.3,
-      "drtg": 113,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "detroitpistons": {
-      "name": "Detroit Pistons",
-      "league": "NBA",
-      "ortg": 112.1,
-      "drtg": 108.8,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "miamiheat": {
-      "name": "miamiheat",
-      "ortg": 118,
-      "drtg": 118.5,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "philadelphia76ers": {
-      "name": "Philadelphia 76ers",
-      "league": "NBA",
-      "ortg": 112.4,
-      "drtg": 112.3,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "bostonceltics": {
-      "name": "Boston Celtics",
-      "league": "NBA",
-      "ortg": 115.7,
-      "drtg": 105.2,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "sacramentokings": {
-      "name": "sacramentokings",
-      "ortg": 107.3,
-      "drtg": 120.1,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "laclippers": {
-      "name": "laclippers",
-      "ortg": 109.5,
-      "drtg": 117.2,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "neworleanspelicans": {
-      "name": "New Orleans Pelicans",
-      "league": "NBA",
-      "ortg": 112.7,
-      "drtg": 119.1,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "utahjazz": {
-      "name": "Utah Jazz",
-      "league": "NBA",
-      "ortg": 112.7,
-      "drtg": 118.3,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "goldenstatewarriors": {
-      "name": "Golden State Warriors",
-      "league": "NBA",
-      "ortg": 113.5,
-      "drtg": 114.3,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "phoenixsuns": {
-      "name": "Phoenix Suns",
-      "league": "NBA",
-      "ortg": 112.8,
-      "drtg": 114.4,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "portlandtrailblazers": {
-      "name": "portlandtrailblazers",
-      "ortg": 113.9,
-      "drtg": 111.7,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "denvernuggets": {
-      "name": "denvernuggets",
-      "ortg": 116.8,
-      "drtg": 115.1,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "oklahomacitythunder": {
-      "name": "oklahomacitythunder",
-      "ortg": 114.4,
-      "drtg": 111.1,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "dallasmavericks": {
-      "name": "dallasmavericks",
-      "ortg": 115.4,
-      "drtg": 112.3,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "memphisgrizzlies": {
-      "name": "memphisgrizzlies",
-      "ortg": 115.8,
-      "drtg": 109.8,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "minnesotatimberwolves": {
-      "name": "minnesotatimberwolves",
-      "ortg": 115.8,
-      "drtg": 109.2,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "houstonrockets": {
-      "name": "Houston Rockets",
-      "league": "NBA",
-      "ortg": 118.5,
-      "drtg": 110.9,
-      "gp": 1,
-      "pace": 99.2,
-      "source": "espn_nba"
-    },
-    "losangeleslakers": {
-      "name": "losangeleslakers",
-      "ortg": 117.9,
-      "drtg": 113.3,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    },
-    "sanantoniospurs": {
-      "name": "sanantoniospurs",
-      "ortg": 116.5,
-      "drtg": 105.8,
-      "pace": 99.2,
-      "gp": 1,
-      "source": "espn_nba"
-    }
-  },
-  "matches": [
-    {
-      "id": "auto-203d275cfb5d9df0f71128509ef9bef8",
-      "league": "Basketball Euroleague",
-      "homeTeam": "Anadolu Efes",
-      "awayTeam": "FC Barcelona Bàsquet",
-      "commenceTime": "2026-12-30T17:30:00Z",
-      "ml1": 1.56,
-      "ml2": 2.54,
-      "spreadLine": -3.5,
-      "spreadOdds1": 1.81,
-      "spreadOdds2": 1.93,
-      "totalLine": 173.5,
-      "overOdds": 1.9,
-      "underOdds": 1.84,
-      "homeOrtg": 114.5,
-      "homeDrtg": 112.5,
-      "homePace": 71.5,
-      "awayOrtg": 115.5,
-      "awayDrtg": 111,
-      "awayPace": 71.2,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    },
-    {
-      "id": "auto-4e95ffcf3172f1913a2f19055a53c1a3",
-      "league": "Basketball Euroleague",
-      "homeTeam": "ASVEL Lyon Villeurbanne",
-      "awayTeam": "Olympiacos",
-      "commenceTime": "2026-12-30T19:00:00Z",
-      "ml1": 5.4,
-      "ml2": 1.18,
-      "spreadLine": 11.5,
-      "spreadOdds1": 1.87,
-      "spreadOdds2": 1.87,
-      "totalLine": 170.5,
-      "overOdds": 1.89,
-      "underOdds": 1.85,
-      "homeOrtg": 110.2,
-      "homeDrtg": 115.5,
-      "homePace": 71,
-      "awayOrtg": 114.8,
-      "awayDrtg": 109.8,
-      "awayPace": 70.5,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    },
-    {
-      "id": "auto-1ed684c85a453acdae58f39ac0351b4d",
-      "league": "Basketball EuroCup",
-      "homeTeam": "FC Bayern München",
-      "awayTeam": "Beşiktaş J.K.",
-      "commenceTime": "2026-12-30T19:00:00Z",
-      "ml1": 1.38,
-      "ml2": 2.8,
-      "spreadLine": null,
-      "spreadOdds1": null,
-      "spreadOdds2": null,
-      "totalLine": null,
-      "overOdds": null,
-      "underOdds": null,
-      "homeOrtg": 112.8,
-      "homeDrtg": 113,
-      "homePace": 70.8,
-      "awayOrtg": 111.5,
-      "awayDrtg": 109,
-      "awayPace": 72.5,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    },
-    {
-      "id": "auto-ae9418c003f2ef25fca0475d187d4086",
-      "league": "Basketball Euroleague",
-      "homeTeam": "Virtus Segafredo Bologna",
-      "awayTeam": "Pallacanestro Olimpia Milano",
-      "commenceTime": "2026-12-30T19:30:00Z",
-      "ml1": 1.67,
-      "ml2": 2.29,
-      "spreadLine": -2.5,
-      "spreadOdds1": 1.85,
-      "spreadOdds2": 1.89,
-      "totalLine": 174.5,
-      "overOdds": 1.86,
-      "underOdds": 1.88,
-      "homeOrtg": 112,
-      "homeDrtg": 112.5,
-      "homePace": 70.5,
-      "awayOrtg": 112.8,
-      "awayDrtg": 112,
-      "awayPace": 70,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    },
-    {
-      "id": "auto-1a7f36b268c716b94643afcf7c046ce9",
-      "league": "Basketball Euroleague",
-      "homeTeam": "Paris Basketball",
-      "awayTeam": "KK Crvena zvezda",
-      "commenceTime": "2026-12-30T19:45:00Z",
-      "ml1": 1.66,
-      "ml2": 2.31,
-      "spreadLine": -2.5,
-      "spreadOdds1": 1.83,
-      "spreadOdds2": 1.91,
-      "totalLine": 179.5,
-      "overOdds": 1.87,
-      "underOdds": 1.87,
-      "homeOrtg": 114,
-      "homeDrtg": 113.2,
-      "homePace": 73.5,
-      "awayOrtg": 113.5,
-      "awayDrtg": 112.2,
-      "awayPace": 71,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    },
-    {
-      "id": "auto-9a72878e17a23550f37b45ef493181a6",
-      "league": "NBA",
-      "homeTeam": "Detroit Pistons",
-      "awayTeam": "New Orleans Pelicans",
-      "commenceTime": "2026-12-31T00:10:00Z",
-      "ml1": 1.25,
-      "ml2": 4,
-      "spreadLine": -9.5,
-      "spreadOdds1": 1.91,
-      "spreadOdds2": 1.91,
-      "totalLine": 220.5,
-      "overOdds": 1.91,
-      "underOdds": 1.91,
-      "homeOrtg": 112.1,
-      "homeDrtg": 108.8,
-      "homePace": 99.2,
-      "awayOrtg": 112.7,
-      "awayDrtg": 119.1,
-      "awayPace": 99.2,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": [
-        {
-          "player": "Jeremiah Fears",
-          "player_assists_line": 4.5,
-          "player_assists_over": 2.04,
-          "player_assists_under": 1.72,
-          "player_points_line": 13.5,
-          "player_points_over": 1.76,
-          "player_points_under": 2,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.71,
-          "player_rebounds_under": 2.06
-        },
-        {
-          "player": "Jalen Green",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.77,
-          "player_assists_under": 1.98,
-          "player_points_line": 15.5,
-          "player_points_over": 2.02,
-          "player_points_under": 1.74,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.56,
-          "player_rebounds_under": 2.34
-        },
-        {
-          "player": "Daniss Jenkins",
-          "player_assists_line": 5.5,
-          "player_assists_over": 2.3,
-          "player_assists_under": 1.57,
-          "player_points_line": 14.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.77,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.06,
-          "player_rebounds_under": 1.71
-        },
-        {
-          "player": "Duncan Robinson",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.04,
-          "player_assists_under": 1.72,
-          "player_points_line": 14.5,
-          "player_points_over": 1.78,
-          "player_points_under": 1.96,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.94,
-          "player_rebounds_under": 1.8
-        },
-        {
-          "player": "Zion Williamson",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.76,
-          "player_assists_under": 2,
-          "player_points_line": 21.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 2.18,
-          "player_rebounds_under": 1.63
-        },
-        {
-          "player": "Kevin Huerter",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.8,
-          "player_assists_under": 1.94,
-          "player_points_line": 11.5,
-          "player_points_over": 2.04,
-          "player_points_under": 1.72,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.04,
-          "player_rebounds_under": 1.72
-        },
-        {
-          "player": "Ausar Thompson",
-          "player_assists_line": 5.5,
-          "player_assists_over": 1.88,
-          "player_assists_under": 1.88,
-          "player_points_line": 11.5,
-          "player_points_over": 1.82,
-          "player_points_under": 1.93,
-          "player_rebounds_line": 8.5,
-          "player_rebounds_over": 2.18,
-          "player_rebounds_under": 1.63
-        },
-        {
-          "player": "Paul Reed Jr",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.2,
-          "player_assists_under": 1.62,
-          "player_points_line": 12.5,
-          "player_points_over": 1.89,
-          "player_points_under": 1.85,
-          "player_rebounds_line": 8.5,
-          "player_rebounds_over": 2.2,
-          "player_rebounds_under": 1.63
-        },
-        {
-          "player": "Isaiah Joe",
-          "player_assists_line": 3.5,
-          "player_assists_over": 2.2,
-          "player_assists_under": 1.62,
-          "player_points_line": 16.5,
-          "player_points_over": 2.02,
-          "player_points_under": 1.74,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.68,
-          "player_rebounds_under": 2.1
-        },
-        {
-          "player": "Saddiq Bey",
-          "player_points_line": 9.5,
-          "player_points_over": 1.76,
-          "player_points_under": 2,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.04,
-          "player_rebounds_under": 1.72
-        },
-        {
-          "player": "Derik Queen",
-          "player_points_line": 8.5,
-          "player_points_over": 1.82,
-          "player_points_under": 1.93,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.98,
-          "player_rebounds_under": 1.77
-        },
-        {
-          "player": "Michael Porter Jr.",
-          "player_points_line": 16.5,
-          "player_points_over": 1.82,
-          "player_points_under": 1.93,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 2.1,
-          "player_rebounds_under": 1.68
-        },
-        {
-          "player": "Jalen Duren",
-          "player_points_line": 11.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.89,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.93,
-          "player_rebounds_under": 1.82
-        }
-      ]
-    },
-    {
-      "id": "auto-4e10de9a396f152d6bb6b718c7a30d2f",
-      "league": "NBA",
-      "homeTeam": "Toronto Raptors",
-      "awayTeam": "Washington Wizards",
-      "commenceTime": "2026-12-31T00:40:00Z",
-      "ml1": 1.36,
-      "ml2": 3.3,
-      "spreadLine": -7.5,
-      "spreadOdds1": 1.91,
-      "spreadOdds2": 1.91,
-      "totalLine": 220,
-      "overOdds": 1.91,
-      "underOdds": 1.91,
-      "homeOrtg": 111.2,
-      "homeDrtg": 112.2,
-      "homePace": 99.2,
-      "awayOrtg": 110.1,
-      "awayDrtg": 116.2,
-      "awayPace": 99.2,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": [
-        {
-          "player": "R.J. Barrett",
-          "player_assists_line": 4.5,
-          "player_assists_over": 1.74,
-          "player_assists_under": 2.02,
-          "player_points_line": 23.5,
-          "player_points_over": 1.93,
-          "player_points_under": 1.82,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.69,
-          "player_rebounds_under": 2.08
-        },
-        {
-          "player": "Immanuel Quickley",
-          "player_assists_line": 7.5,
-          "player_assists_over": 2.16,
-          "player_assists_under": 1.65,
-          "player_points_line": 19.5,
-          "player_points_over": 1.78,
-          "player_points_under": 1.96,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.77,
-          "player_rebounds_under": 1.98
-        },
-        {
-          "player": "Collin Murray-Boyles",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.65,
-          "player_assists_under": 2.16,
-          "player_points_line": 15.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 2.08,
-          "player_rebounds_under": 1.69
-        },
-        {
-          "player": "Kyshawn George",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.89,
-          "player_assists_under": 1.85,
-          "player_points_line": 17.5,
-          "player_points_over": 1.96,
-          "player_points_under": 1.78,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.85,
-          "player_rebounds_under": 1.89
-        },
-        {
-          "player": "AJ Dybantsa",
-          "player_assists_line": 3.5,
-          "player_assists_over": 2.14,
-          "player_assists_under": 1.66,
-          "player_points_line": 19.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.89,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
-        },
-        {
-          "player": "Trae Young",
-          "player_assists_line": 8.5,
-          "player_assists_over": 2.14,
-          "player_assists_under": 1.66,
-          "player_points_line": 18.5,
-          "player_points_over": 1.8,
-          "player_points_under": 1.94,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.68,
-          "player_rebounds_under": 2.1
-        },
-        {
-          "player": "Alex Sarr",
-          "player_points_line": 13.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 2.12,
-          "player_rebounds_under": 1.68
-        },
-        {
-          "player": "Ja'Kobe Walter",
-          "player_points_line": 10.5,
-          "player_points_over": 1.76,
-          "player_points_under": 2,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.85,
-          "player_rebounds_under": 1.89
-        },
-        {
-          "player": "Jakob Poeltl",
-          "player_points_line": 12.5,
-          "player_points_over": 1.89,
-          "player_points_under": 1.85,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 1.74,
-          "player_rebounds_under": 2.02
-        },
-        {
-          "player": "Bilal Coulibaly",
-          "player_points_line": 7.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.89,
-          "player_rebounds_under": 1.85
-        }
-      ]
-    },
-    {
-      "id": "auto-79a6bc9f88e9fe5c3bd2da5b741ff0b6",
-      "league": "NBA",
-      "homeTeam": "Chicago Bulls",
-      "awayTeam": "Boston Celtics",
-      "commenceTime": "2026-12-31T01:10:00Z",
-      "ml1": 4.8,
-      "ml2": 1.18,
-      "spreadLine": 11.5,
-      "spreadOdds1": 2,
-      "spreadOdds2": 1.73,
-      "totalLine": 225.5,
-      "overOdds": 1.91,
-      "underOdds": 1.91,
-      "homeOrtg": 116.3,
-      "homeDrtg": 119.5,
-      "homePace": 99.2,
-      "awayOrtg": 115.7,
-      "awayDrtg": 105.2,
-      "awayPace": 99.2,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": [
-        {
-          "player": "Paul George",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.93,
-          "player_assists_under": 1.82,
-          "player_points_line": 18.5,
-          "player_points_over": 1.96,
-          "player_points_under": 1.78,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.78,
-          "player_rebounds_under": 1.96
-        },
-        {
-          "player": "Jayson Tatum",
-          "player_assists_line": 6.5,
-          "player_assists_over": 1.78,
-          "player_assists_under": 1.96,
-          "player_points_line": 27.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
-        },
-        {
-          "player": "Josh Giddey",
-          "player_assists_line": 7.5,
-          "player_assists_over": 1.85,
-          "player_assists_under": 1.89,
-          "player_points_line": 10.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.93,
-          "player_rebounds_under": 1.82
-        },
-        {
-          "player": "Payton Pritchard",
-          "player_assists_line": 4.5,
-          "player_assists_over": 1.88,
-          "player_assists_under": 1.88,
-          "player_points_line": 14.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.89,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.66,
-          "player_rebounds_under": 2.14
-        },
-        {
-          "player": "Neemias Queta",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.52,
-          "player_assists_under": 1.49,
-          "player_points_line": 12.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.89,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 1.85,
-          "player_rebounds_under": 1.89
-        },
-        {
-          "player": "Derrick White",
-          "player_assists_line": 4.5,
-          "player_assists_over": 1.62,
-          "player_assists_under": 2.22,
-          "player_points_line": 13.5,
-          "player_points_over": 1.83,
-          "player_points_under": 1.91,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.85,
-          "player_rebounds_under": 1.89
-        },
-        {
-          "player": "Baylor Scheierman",
-          "player_points_line": 6.5,
-          "player_points_over": 1.89,
-          "player_points_under": 1.85,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
-        },
-        {
-          "player": "Nic Claxton",
-          "player_points_line": 9.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 2.2,
-          "player_rebounds_under": 1.62
-        },
-        {
-          "player": "Norman Powell",
-          "player_points_line": 19.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.96,
-          "player_rebounds_under": 1.78
-        },
-        {
-          "player": "Mitchell Robinson",
-          "player_points_line": 5.5,
-          "player_points_over": 1.83,
-          "player_points_under": 1.91,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.76,
-          "player_rebounds_under": 2
-        },
-        {
-          "player": "Matas Buzelis",
-          "player_points_line": 13.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.89,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.65,
-          "player_rebounds_under": 2.16
-        },
-        {
-          "player": "Jordan Walsh",
-          "player_points_line": 5.5,
-          "player_points_over": 1.8,
-          "player_points_under": 1.94,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.89,
-          "player_rebounds_under": 1.85
-        },
-        {
-          "player": "Isaac Okoro",
-          "player_points_line": 6.5,
-          "player_points_over": 2.02,
-          "player_points_under": 1.74,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.98,
-          "player_rebounds_under": 1.77
-        }
-      ]
-    },
-    {
-      "id": "auto-3a1916abebfd93832e2e4509c09135a8",
-      "league": "NBA",
-      "homeTeam": "Utah Jazz",
-      "awayTeam": "New York Knicks",
-      "commenceTime": "2026-12-31T02:10:00Z",
-      "ml1": 2.77,
-      "ml2": 1.49,
-      "spreadLine": 4.5,
-      "spreadOdds1": 1.95,
-      "spreadOdds2": 1.87,
-      "totalLine": 226.5,
-      "overOdds": 1.91,
-      "underOdds": 1.91,
-      "homeOrtg": 112.7,
-      "homeDrtg": 118.3,
-      "homePace": 99.2,
-      "awayOrtg": 109.7,
-      "awayDrtg": 107.6,
-      "awayPace": 99.2,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": [
-        {
-          "player": "Jalen Brunson",
-          "player_assists_line": 6.5,
-          "player_assists_over": 1.89,
-          "player_assists_under": 1.85,
-          "player_points_line": 27.5,
-          "player_points_over": 1.94,
-          "player_points_under": 1.82,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.53,
-          "player_rebounds_under": 2.4
-        },
-        {
-          "player": "Mikal Bridges",
-          "player_assists_line": 3.5,
-          "player_assists_over": 2.42,
-          "player_assists_under": 1.52,
-          "player_points_line": 14.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
-        },
-        {
-          "player": "Karl-Anthony Towns",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.8,
-          "player_assists_under": 1.94,
-          "player_points_line": 20.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 13.5,
-          "player_rebounds_over": 2.12,
-          "player_rebounds_under": 1.68
-        },
-        {
-          "player": "Cam Thomas",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.76,
-          "player_assists_under": 2,
-          "player_points_line": 11.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88
-        },
-        {
-          "player": "Keyonte George",
-          "player_assists_line": 8.5,
-          "player_assists_over": 1.94,
-          "player_assists_under": 1.8,
-          "player_points_line": 17.5,
-          "player_points_over": 1.74,
-          "player_points_under": 2.02,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.96,
-          "player_rebounds_under": 1.78
-        },
-        {
-          "player": "Josh Hart",
-          "player_assists_line": 4.5,
-          "player_assists_over": 1.65,
-          "player_assists_under": 2.16,
-          "player_points_line": 8.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 2.18,
-          "player_rebounds_under": 1.63
-        },
-        {
-          "player": "OG Anunoby",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.54,
-          "player_assists_under": 1.48,
-          "player_points_line": 15.5,
-          "player_points_over": 1.82,
-          "player_points_under": 1.93,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 2.1,
-          "player_rebounds_under": 1.68
-        },
-        {
-          "player": "Lauri Markkanen",
-          "player_points_line": 19.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.77,
-          "player_rebounds_under": 1.98
-        },
-        {
-          "player": "Ace Bailey",
-          "player_points_line": 13.5,
-          "player_points_over": 1.91,
-          "player_points_under": 1.83,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 2.02,
-          "player_rebounds_under": 1.74
-        },
-        {
-          "player": "Jaxson Hayes",
-          "player_points_line": 9.5,
-          "player_points_over": 2,
-          "player_points_under": 1.76,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.66,
-          "player_rebounds_under": 2.14
-        },
-        {
-          "player": "Jaren Jackson Jr",
-          "player_points_line": 12.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 2.04,
-          "player_rebounds_under": 1.72
-        },
-        {
-          "player": "Landry Shamet",
-          "player_points_line": 9.5,
-          "player_points_over": 1.91,
-          "player_points_under": 1.83,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.4,
-          "player_rebounds_under": 1.53
-        },
-        {
-          "player": "Svi Mykhailiuk",
-          "player_points_line": 7.5,
-          "player_points_over": 1.89,
-          "player_points_under": 1.85,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.22,
-          "player_rebounds_under": 1.62
-        },
-        {
-          "player": "Brice Sensabaugh",
-          "player_points_line": 6.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98
-        }
-      ]
-    },
-    {
-      "id": "auto-2067f17f6f4960ab53cebd83111bac60",
-      "league": "NBA",
-      "homeTeam": "Phoenix Suns",
-      "awayTeam": "Philadelphia 76ers",
-      "commenceTime": "2026-12-31T02:10:00Z",
-      "ml1": 1.59,
-      "ml2": 2.31,
-      "spreadLine": null,
-      "spreadOdds1": null,
-      "spreadOdds2": null,
-      "totalLine": 219.5,
-      "overOdds": 1.87,
-      "underOdds": 1.83,
-      "homeOrtg": 112.8,
-      "homeDrtg": 114.4,
-      "homePace": 99.2,
-      "awayOrtg": 112.4,
-      "awayDrtg": 112.3,
-      "awayPace": 99.2,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": [
-        {
-          "player": "Jordan Goodwin",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.42,
-          "player_assists_under": 1.52,
-          "player_points_line": 8.5,
-          "player_points_over": 1.96,
-          "player_points_under": 1.78,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
-        },
-        {
-          "player": "Joel Embiid",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.77,
-          "player_assists_under": 1.98,
-          "player_points_line": 21.5,
-          "player_points_over": 2,
-          "player_points_under": 1.76,
-          "player_rebounds_line": 8.5,
-          "player_rebounds_over": 2.18,
-          "player_rebounds_under": 1.63
-        },
-        {
-          "player": "LeBron James",
-          "player_assists_line": 6.5,
-          "player_assists_over": 1.88,
-          "player_assists_under": 1.88,
-          "player_points_line": 18.5,
-          "player_points_over": 2,
-          "player_points_under": 1.76,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.94,
-          "player_rebounds_under": 1.8
-        },
-        {
-          "player": "Collin Gillespie",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.88,
-          "player_assists_under": 1.88,
-          "player_points_line": 10.5,
-          "player_points_over": 1.83,
-          "player_points_under": 1.91,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.16,
-          "player_rebounds_under": 1.65
-        },
-        {
-          "player": "Oso Ighodaro",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.38,
-          "player_assists_under": 1.54,
-          "player_points_line": 5.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.69,
-          "player_rebounds_under": 2.08
-        },
-        {
-          "player": "VJ Edgecombe",
-          "player_assists_line": 4.5,
-          "player_assists_over": 2.04,
-          "player_assists_under": 1.72,
-          "player_points_line": 14.5,
-          "player_points_over": 1.91,
-          "player_points_under": 1.83,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.94,
-          "player_rebounds_under": 1.8
-        },
-        {
-          "player": "Miles Bridges",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.14,
-          "player_assists_under": 1.66,
-          "player_points_line": 16.5,
-          "player_points_over": 1.78,
-          "player_points_under": 1.96,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 2.02,
-          "player_rebounds_under": 1.74
-        },
-        {
-          "player": "Dejounte Murray",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.6,
-          "player_assists_under": 2.26,
-          "player_points_line": 13.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 2.24,
-          "player_rebounds_under": 1.6
-        },
-        {
-          "player": "Devin Booker",
-          "player_assists_line": 4.5,
-          "player_assists_over": 1.68,
-          "player_assists_under": 2.1,
-          "player_points_line": 29.5,
-          "player_points_over": 1.93,
-          "player_points_under": 1.82,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.04,
-          "player_rebounds_under": 1.72
-        },
-        {
-          "player": "Tyrese Maxey",
-          "player_assists_line": 5.5,
-          "player_assists_over": 2.18,
-          "player_assists_under": 1.63,
-          "player_points_line": 25.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.85,
-          "player_rebounds_under": 1.88
-        },
-        {
-          "player": "Jaylen Brown",
-          "player_points_line": 20.5,
-          "player_points_over": 1.96,
-          "player_points_under": 1.78,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 2.18,
-          "player_rebounds_under": 1.63
-        },
-        {
-          "player": "Ryan Dunn",
-          "player_points_line": 5.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.71,
-          "player_rebounds_under": 2.06
-        },
-        {
-          "player": "Khaman Maluach",
-          "player_points_line": 8.5,
-          "player_points_over": 1.83,
-          "player_points_under": 1.91,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 2,
-          "player_rebounds_under": 1.76
-        }
-      ]
-    },
-    {
-      "id": "auto-9391e1cfef8d16e9f36568a37301f825",
-      "league": "NBA",
-      "homeTeam": "Golden State Warriors",
-      "awayTeam": "Houston Rockets",
-      "commenceTime": "2026-12-31T03:10:00Z",
-      "ml1": 3.15,
-      "ml2": 1.34,
-      "spreadLine": null,
-      "spreadOdds1": null,
-      "spreadOdds2": null,
-      "totalLine": null,
-      "overOdds": null,
-      "underOdds": null,
-      "homeOrtg": 113.5,
-      "homeDrtg": 114.3,
-      "homePace": 99.2,
-      "awayOrtg": 118.5,
-      "awayDrtg": 110.9,
-      "awayPace": 99.2,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": [
-        {
-          "player": "Reed Sheppard",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.85,
-          "player_assists_under": 1.89,
-          "player_points_line": 9.5,
-          "player_points_over": 1.82,
-          "player_points_under": 1.93,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.28,
-          "player_rebounds_under": 1.58
-        },
-        {
-          "player": "Gui Santos",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.78,
-          "player_assists_under": 1.96,
-          "player_points_line": 10.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.77,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 2.02,
-          "player_rebounds_under": 1.74
-        },
-        {
-          "player": "Marcus Smart",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.74,
-          "player_assists_under": 2.02,
-          "player_points_line": 9.5,
-          "player_points_over": 1.8,
-          "player_points_under": 1.94,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.82,
-          "player_rebounds_under": 1.93
-        },
-        {
-          "player": "Brandon Williams",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.72,
-          "player_assists_under": 2.04,
-          "player_points_line": 12.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.04,
-          "player_rebounds_under": 1.72
-        },
-        {
-          "player": "Kevin Durant",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.68,
-          "player_assists_under": 2.1,
-          "player_points_line": 21.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.77,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.98,
-          "player_rebounds_under": 1.77
-        },
-        {
-          "player": "Yaxel Lendeborg",
-          "player_assists_line": 4.5,
-          "player_assists_over": 1.76,
-          "player_assists_under": 2,
-          "player_points_line": 18.5,
-          "player_points_over": 1.93,
-          "player_points_under": 1.82,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.76,
-          "player_rebounds_under": 2
-        },
-        {
-          "player": "Brandin Podziemski",
-          "player_assists_line": 4.5,
-          "player_assists_over": 2.04,
-          "player_assists_under": 1.72,
-          "player_points_line": 16.5,
-          "player_points_over": 2,
-          "player_points_under": 1.76,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.94,
-          "player_rebounds_under": 1.8
-        },
-        {
-          "player": "Amen Thompson",
-          "player_assists_line": 4.5,
-          "player_assists_over": 2.24,
-          "player_assists_under": 1.6,
-          "player_points_line": 15.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.66,
-          "player_rebounds_under": 2.14
-        },
-        {
-          "player": "Alperen Sengun",
-          "player_assists_line": 7.5,
-          "player_assists_over": 2.08,
-          "player_assists_under": 1.69,
-          "player_points_line": 21.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.77,
-          "player_rebounds_line": 9.5,
-          "player_rebounds_over": 2,
-          "player_rebounds_under": 1.76
-        },
-        {
-          "player": "Jabari Smith Jr",
-          "player_points_line": 14.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.77,
-          "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.98,
-          "player_rebounds_under": 1.77
-        },
-        {
-          "player": "Charles Bassey",
-          "player_points_line": 11.5,
-          "player_points_over": 1.89,
-          "player_points_under": 1.85,
-          "player_rebounds_line": 8.5,
-          "player_rebounds_over": 1.69,
-          "player_rebounds_under": 2.08
-        },
-        {
-          "player": "Tari Eason",
-          "player_points_line": 10.5,
-          "player_points_over": 2,
-          "player_points_under": 1.76,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.82,
-          "player_rebounds_under": 1.93
-        },
-        {
-          "player": "Will Richard",
-          "player_points_line": 6.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.89,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.18,
-          "player_rebounds_under": 1.63
-        },
-        {
-          "player": "Georges Niang",
-          "player_points_line": 6.5,
-          "player_points_over": 1.78,
-          "player_points_under": 1.96,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.89,
-          "player_rebounds_under": 1.85
-        }
-      ]
-    },
-    {
-      "id": "auto-656a613e0c0be9959789610b49853fc3",
-      "league": "NBL",
-      "homeTeam": "Illawarra Hawks",
-      "awayTeam": "S.E. Melbourne Phoenix",
-      "commenceTime": "2026-12-31T06:36:00Z",
-      "ml1": 1.54,
-      "ml2": 2,
-      "spreadLine": null,
-      "spreadOdds1": null,
-      "spreadOdds2": null,
-      "totalLine": null,
-      "overOdds": null,
-      "underOdds": null,
-      "homeOrtg": 117.7,
-      "homeDrtg": 122.7,
-      "homePace": 82.9,
-      "awayOrtg": 115.1,
-      "awayDrtg": 116.7,
-      "awayPace": 82.9,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    },
-    {
-      "id": "auto-4d7f8788cd88334846908982599d323e",
-      "league": "NBL",
-      "homeTeam": "Cairns Taipans",
-      "awayTeam": "New Zealand Breakers",
-      "commenceTime": "2026-12-31T08:36:00Z",
-      "ml1": 1.49,
-      "ml2": 2.1,
-      "spreadLine": null,
-      "spreadOdds1": null,
-      "spreadOdds2": null,
-      "totalLine": null,
-      "overOdds": null,
-      "underOdds": null,
-      "homeOrtg": 113.8,
-      "homeDrtg": 117.4,
-      "homePace": 82.9,
-      "awayOrtg": 110.1,
-      "awayDrtg": 111.4,
-      "awayPace": 82.9,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    },
-    {
-      "id": "auto-77b0e238e3dfc24db06738dac91fd91f",
-      "league": "NBL",
-      "homeTeam": "Tasmania JackJumpers",
-      "awayTeam": "Perth Wildcats",
-      "commenceTime": "2027-01-01T08:30:00Z",
-      "ml1": 1.48,
-      "ml2": 2.05,
-      "spreadLine": null,
-      "spreadOdds1": null,
-      "spreadOdds2": null,
-      "totalLine": null,
-      "overOdds": null,
-      "underOdds": null,
-      "homeOrtg": 112.7,
-      "homeDrtg": 110,
-      "homePace": 82.9,
-      "awayOrtg": 117,
-      "awayDrtg": 118.5,
-      "awayPace": 82.9,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    }
-  ]
+// scripts/fetch-basket-stats.js
+const fs = require('fs');
+
+const API_KEY = process.env.ODDS_API_KEY || '';
+const BASKET_API_KEY = process.env.API_BASKETBALL_KEY || '';
+const OUT_FILE = 'stats.json';
+const LIVE_FILE = 'live.json';
+const NBA_AVG_PACE = 99.2;
+const MAX_AB_ODDS_CALLS = Number(process.env.MAX_AB_ODDS_CALLS || 35);
+const MAX_NBA_PROPS_CALLS = Number(process.env.MAX_NBA_PROPS_CALLS || 10);
+
+const NCAA_DEFAULTS = {
+  basketball_ncaab: { ortg: 104.5, drtg: 104.5, pace: 68.5, source: 'ncaa_default' },
+  basketball_wncaab: { ortg: 96.0, drtg: 96.0, pace: 67.5, source: 'wncaa_default' }
+};
+
+const normName = s => String(s || '')
+  .toLowerCase()
+  .replace(/ı/g, 'i')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/\bs\.?\s*e\.?\b/g, 'southeast')
+  .replace(/\b(bc|kk|bk|sc|club|basketball|basket|basquet|jk|sk|nis|segafredo|pallacanestro)\b/g, ' ')
+  .replace(/[^a-z0-9]/g, '');
+
+const TEAM_ALIASES = {
+  "semelbournephoenix": "southeastmelbournephoenix",
+  "southeastmelbourne": "southeastmelbournephoenix",
+  "virtussegafredobologna": "virtusbologna",
+  "fenerbahcesk": "fenerbahce",
+  "fenerbahcebeko": "fenerbahce",
+  "saskibaskonia": "baskonia",
+  "kkpartizannis": "partizan",
+  "zalgiris": "zalgiriskaunas",
+  "fcbarcelonabasquet": "fcbarcelona",
+  "asvellyonvilleurbanne": "asvel",
+  "fcbayernmunchen": "bayernmunich",
+  "bayernmunchen": "bayernmunich",
+  "besiktasjk": "besiktas",
+  "pallacanestroolimpiamilano": "olimpiamilano",
+  "paris": "parisbasketball",
+  "sanpabloburgos": "spburgos",
+  "morabancandorra": "andorra",
+  "lleida": "forcalleida",
+  "valenciabasket": "valencia",
+  "basquetgirona": "girona",
+  "leymabasquet": "leymacoruna",
+  "unicajamalaga": "unicaja",
+  "dubaibasketball": "dubai",
+  "venezia": "reyervenezia",
+  "tortona": "derthona",
+  "germani": "brescia",
+  "jlbourg": "bourg",
+  "skknights": "seoulskknights",
+  "hyundaimobis": "ulsanhyundaimobis",
+  "lgsakers": "changwonlgsakers",
+  "ktsonicboom": "suwonktsonicboom",
+  "kccegis": "busankcc",
+  "dbpromy": "wonjudbpromy"
+};
+
+const canonicalKey = raw => {
+  const n = normName(raw);
+  return TEAM_ALIASES[n] || n;
+};
+
+const resolveLeague = (rawLeague, homeTeam, awayTeam) => {
+  const h = canonicalKey(homeTeam);
+  const a = canonicalKey(awayTeam);
+  if ((h === 'besiktas' || a === 'besiktas') && String(rawLeague).toLowerCase().includes('euroleague')) {
+    return 'Basketball EuroCup';
+  }
+  return rawLeague;
+};
+
+const TEAM_STATS = {
+  // --- NBL (Avustralya) — 2026-27 Gerçek Veriler (Pace: 82.9) ---
+  "sydneykings": { ortg: 115.5, drtg: 105.9, pace: 82.9 },
+  "melbourneunited": { ortg: 121.0, drtg: 112.7, pace: 82.9 },
+  "tasmaniajackjumpers": { ortg: 112.7, drtg: 110.0, pace: 82.9 },
+  "cairnstaipans": { ortg: 113.8, drtg: 117.4, pace: 82.9 },
+  "perthwildcats": { ortg: 117.0, drtg: 118.5, pace: 82.9 },
+  "adelaide36ers": { ortg: 110.5, drtg: 111.2, pace: 82.9 },
+  "illawarrahawks": { ortg: 117.7, drtg: 122.7, pace: 82.9 },
+  "brisbanebullets": { ortg: 113.9, drtg: 120.5, pace: 82.9 },
+  "newzealandbreakers": { ortg: 110.1, drtg: 111.4, pace: 82.9 },
+  "southeastmelbournephoenix": { ortg: 115.1, drtg: 116.7, pace: 82.9 },
+
+  // --- EuroLeague ---
+  "fenerbahce": { ortg: 115.0, drtg: 111.5, pace: 71.2 },
+  "anadoluefes": { ortg: 114.5, drtg: 112.5, pace: 71.5 },
+  "realmadrid": { ortg: 117.0, drtg: 110.5, pace: 72.0 },
+  "fcbarcelona": { ortg: 115.5, drtg: 111.0, pace: 71.2 },
+  "olympiacos": { ortg: 114.8, drtg: 109.8, pace: 70.5 },
+  "panathinaikos": { ortg: 116.2, drtg: 110.2, pace: 71.8 },
+  "monaco": { ortg: 115.2, drtg: 112.0, pace: 72.2 },
+  "olimpiamilano": { ortg: 112.8, drtg: 112.0, pace: 70.0 },
+  "baskonia": { ortg: 114.0, drtg: 114.8, pace: 72.8 },
+  "maccabitelaviv": { ortg: 115.0, drtg: 115.5, pace: 72.5 },
+  "zalgiriskaunas": { ortg: 112.5, drtg: 112.8, pace: 70.2 },
+  "partizan": { ortg: 114.2, drtg: 113.5, pace: 71.4 },
+  "crvenazvezda": { ortg: 113.5, drtg: 112.2, pace: 71.0 },
+  "bayernmunich": { ortg: 112.8, drtg: 113.0, pace: 70.8 },
+  "virtusbologna": { ortg: 112.0, drtg: 112.5, pace: 70.5 },
+  "asvel": { ortg: 110.2, drtg: 115.5, pace: 71.0 },
+  "parisbasketball": { ortg: 114.0, drtg: 113.2, pace: 73.5 },
+  "albaberlin": { ortg: 109.5, drtg: 116.5, pace: 72.0 },
+  "dubai": { ortg: 111.5, drtg: 112.0, pace: 72.5 },
+
+  // --- EuroCup ---
+  "besiktas": { ortg: 111.5, drtg: 109.0, pace: 72.5 },
+  "bahcesehir": { ortg: 112.0, drtg: 108.5, pace: 72.0 },
+  "turktelekom": { ortg: 110.5, drtg: 110.0, pace: 72.8 },
+  "valencia": { ortg: 114.0, drtg: 107.5, pace: 73.2 },
+  "grancanaria": { ortg: 112.5, drtg: 108.8, pace: 72.5 },
+  "hapoeltelaviv": { ortg: 113.5, drtg: 109.2, pace: 73.5 },
+  "hapoeljerusalem": { ortg: 111.8, drtg: 109.5, pace: 72.2 },
+  "joventutbadalona": { ortg: 110.8, drtg: 110.2, pace: 72.6 },
+  "cedevitaolimpija": { ortg: 110.2, drtg: 111.0, pace: 73.0 },
+  "buducnost": { ortg: 111.0, drtg: 109.8, pace: 72.4 },
+  "ulm": { ortg: 112.2, drtg: 110.5, pace: 74.0 },
+  "bourg": { ortg: 111.5, drtg: 109.2, pace: 72.5 },
+
+  // --- Türkiye BSL ---
+  "galatasaray": { ortg: 112.0, drtg: 110.5, pace: 73.8 },
+  "karsiyaka": { ortg: 113.0, drtg: 110.0, pace: 74.0 },
+  "tofas": { ortg: 112.5, drtg: 111.2, pace: 74.2 },
+  "darussafaka": { ortg: 109.8, drtg: 112.0, pace: 73.0 },
+  "bursaspor": { ortg: 110.5, drtg: 111.8, pace: 73.5 },
+  "petkimspor": { ortg: 111.0, drtg: 110.5, pace: 73.2 },
+  "manisa": { ortg: 110.2, drtg: 112.5, pace: 73.8 },
+  "mersin": { ortg: 109.5, drtg: 111.5, pace: 73.0 },
+  "merkezefendi": { ortg: 108.8, drtg: 113.0, pace: 74.0 },
+  "buyukcekmece": { ortg: 109.2, drtg: 112.8, pace: 73.5 },
+  "yalovaspor": { ortg: 108.0, drtg: 114.0, pace: 73.0 },
+
+  // --- İspanya ACB ---
+  "unicaja": { ortg: 116.0, drtg: 109.0, pace: 74.8 },
+  "tenerife": { ortg: 115.5, drtg: 110.5, pace: 72.5 },
+  "ucammurcia": { ortg: 112.5, drtg: 109.8, pace: 73.8 },
+  "manresa": { ortg: 112.0, drtg: 111.5, pace: 75.5 },
+  "zaragoza": { ortg: 111.8, drtg: 113.0, pace: 74.5 },
+  "bilbao": { ortg: 110.5, drtg: 112.2, pace: 73.5 },
+  "breogan": { ortg: 109.0, drtg: 113.5, pace: 73.2 },
+  "girona": { ortg: 109.5, drtg: 114.0, pace: 74.0 },
+  "granada": { ortg: 108.8, drtg: 114.5, pace: 73.8 },
+  "leymacoruna": { ortg: 108.5, drtg: 115.0, pace: 74.2 },
+  "spburgos": { ortg: 110.5, drtg: 112.0, pace: 73.5 },
+  "andorra": { ortg: 110.2, drtg: 112.8, pace: 73.8 },
+  "forcalleida": { ortg: 108.8, drtg: 113.5, pace: 73.5 },
+  "obradoiro": { ortg: 109.5, drtg: 112.5, pace: 72.8 },
+
+  // --- Almanya BBL ---
+  "ratiopharmulm": { ortg: 114.5, drtg: 109.8, pace: 75.0 },
+  "telekombasketsbonn": { ortg: 113.0, drtg: 111.0, pace: 74.8 },
+  "chemnitz": { ortg: 112.5, drtg: 110.5, pace: 73.8 },
+  "ludwigsburg": { ortg: 111.5, drtg: 111.5, pace: 74.0 },
+  "oldenburg": { ortg: 112.0, drtg: 112.5, pace: 74.5 },
+  "vechta": { ortg: 111.2, drtg: 112.0, pace: 74.0 },
+  "bamberg": { ortg: 110.5, drtg: 112.8, pace: 73.5 },
+  "wurzburg": { ortg: 111.0, drtg: 111.8, pace: 73.2 },
+  "braunschweig": { ortg: 110.2, drtg: 112.5, pace: 74.2 },
+  "rostock": { ortg: 109.8, drtg: 113.0, pace: 74.8 },
+  "heidelberg": { ortg: 109.5, drtg: 113.5, pace: 74.0 },
+  "hamburgtowers": { ortg: 109.0, drtg: 114.0, pace: 75.2 },
+  "frankfurt": { ortg: 108.5, drtg: 113.2, pace: 72.8 },
+  "gottingen": { ortg: 108.0, drtg: 115.0, pace: 74.5 },
+
+  // --- İtalya LBA ---
+  "brescia": { ortg: 114.0, drtg: 109.0, pace: 72.8 },
+  "trapani": { ortg: 115.0, drtg: 110.0, pace: 74.0 },
+  "trento": { ortg: 113.2, drtg: 109.5, pace: 73.2 },
+  "reyervenezia": { ortg: 112.0, drtg: 110.2, pace: 72.0 },
+  "derthona": { ortg: 111.5, drtg: 110.5, pace: 72.2 },
+  "reggiana": { ortg: 111.0, drtg: 111.0, pace: 72.5 },
+  "trieste": { ortg: 112.5, drtg: 112.0, pace: 73.5 },
+  "sassari": { ortg: 110.5, drtg: 112.5, pace: 73.0 },
+  "treviso": { ortg: 110.0, drtg: 113.0, pace: 72.8 },
+  "varese": { ortg: 111.2, drtg: 114.5, pace: 75.0 },
+  "napoli": { ortg: 109.5, drtg: 113.8, pace: 73.0 },
+  "cremona": { ortg: 108.8, drtg: 112.8, pace: 71.8 },
+  "scafati": { ortg: 109.0, drtg: 113.5, pace: 72.5 },
+  "pistoia": { ortg: 108.5, drtg: 114.0, pace: 72.2 },
+
+  // --- Fransa LNB Pro A ---
+  "cholet": { ortg: 112.8, drtg: 108.5, pace: 73.5 },
+  "strasbourg": { ortg: 110.8, drtg: 110.5, pace: 72.8 },
+  "nanterre": { ortg: 111.5, drtg: 111.2, pace: 74.0 },
+  "dijon": { ortg: 110.5, drtg: 110.8, pace: 72.2 },
+  "saintquentin": { ortg: 109.8, drtg: 109.5, pace: 71.8 },
+  "gravelines": { ortg: 109.0, drtg: 111.5, pace: 72.5 },
+  "lemans": { ortg: 111.2, drtg: 111.8, pace: 73.5 },
+  "nancy": { ortg: 110.0, drtg: 112.0, pace: 73.2 },
+  "limoges": { ortg: 109.5, drtg: 112.2, pace: 72.8 },
+  "chalon": { ortg: 109.2, drtg: 112.8, pace: 73.0 },
+  "leportel": { ortg: 108.5, drtg: 113.0, pace: 72.0 },
+  "larochelle": { ortg: 107.5, drtg: 113.5, pace: 71.5 },
+
+  // --- Güney Kore KBL ---
+  "seoulskknights": { ortg: 112.5, drtg: 106.0, pace: 77.0 },
+  "ulsanhyundaimobis": { ortg: 111.5, drtg: 107.5, pace: 76.8 },
+  "changwonlgsakers": { ortg: 110.8, drtg: 107.8, pace: 76.0 },
+  "suwonktsonicboom": { ortg: 110.0, drtg: 108.5, pace: 76.2 },
+  "busankcc": { ortg: 110.5, drtg: 109.5, pace: 77.2 },
+  "daegukogas": { ortg: 109.8, drtg: 108.8, pace: 75.8 },
+  "wonjudbpromy": { ortg: 110.2, drtg: 109.0, pace: 76.5 },
+  "anyangjungkwanjang": { ortg: 108.5, drtg: 110.5, pace: 76.0 },
+  "goyangsono": { ortg: 108.0, drtg: 111.2, pace: 76.8 },
+  "seoulsamsungthunders": { ortg: 107.2, drtg: 112.0, pace: 76.0 },
+
+  // --- Çin CBA ---
+  "liaoning": { ortg: 114.0, drtg: 105.0, pace: 91.5 },
+  "guangdong": { ortg: 113.5, drtg: 107.5, pace: 93.0 },
+  "zhejiang": { ortg: 113.0, drtg: 106.8, pace: 92.5 },
+  "xinjiang": { ortg: 112.5, drtg: 106.2, pace: 92.0 },
+  "beijing": { ortg: 110.5, drtg: 108.0, pace: 91.0 },
+  "shanghai": { ortg: 111.5, drtg: 109.5, pace: 93.5 },
+
+  // --- EuroLeague Kadınlar ---
+  "fenerbahcewomen": { ortg: 111.0, drtg: 95.5, pace: 72.0 },
+  "cbkmesin": { ortg: 105.5, drtg: 98.5, pace: 70.5 },
+  "zvvzuskprague": { ortg: 106.0, drtg: 97.5, pace: 71.0 },
+  "bourges": { ortg: 101.5, drtg: 100.5, pace: 70.0 },
+  "berettaschio": { ortg: 102.5, drtg: 99.5, pace: 70.2 }
+};
+
+const API_BASKETBALL_LEAGUES = [
+  { id: 120, name: 'EuroLeague', pace: 71.2 },
+  { id: 194, name: 'EuroCup', pace: 73.0 },
+  { id: 104, name: 'Turkey BSL', pace: 73.8 },
+  { id: 117, name: 'Spain ACB', pace: 74.5 },
+  { id: 40, name: 'Germany BBL', pace: 74.0 },
+  { id: 52, name: 'Italy LBA', pace: 72.5 },
+  { id: 2, name: 'France LNB', pace: 73.2 },
+  { id: 1, name: 'Australia NBL', pace: 82.9 },
+  { id: 23, name: 'Korea KBL', pace: 76.5 },
+  { id: 19, name: 'China CBA', pace: 92.5 }
+];
+
+function getDateStr(offsetDays = 0) {
+  const d = new Date(Date.now() + offsetDays * 86400000);
+  return d.toISOString().slice(0, 10);
 }
+
+async function fetchApiBasketballStandings() {
+  const map = {};
+  if (!BASKET_API_KEY) {
+    console.log('API_BASKETBALL_KEY tanimli degil, statik TEAM_STATS kullanilacak.');
+    return map;
+  }
+
+  const season = '2026-2027';
+  console.log(`API-Basketball standings cekiliyor (${season})...`);
+
+  for (const lg of API_BASKETBALL_LEAGUES) {
+    try {
+      const url = `https://v1.basketball.api-sports.io/standings?league=${lg.id}&season=${season}`;
+      const res = await fetch(url, {
+        headers: { 'x-apisports-key': BASKET_API_KEY }
+      });
+      if (!res.ok) {
+        console.warn(`API-Basketball ${lg.name} HTTP ${res.status}`);
+        continue;
+      }
+      const data = await res.json();
+      if (data.errors && Object.keys(data.errors).length > 0) {
+        console.warn(`API-Basketball standings hata (${lg.name}):`, JSON.stringify(data.errors));
+      }
+      const groups = data.response || [];
+      let count = 0;
+
+      for (const grp of groups) {
+        const rows = Array.isArray(grp) ? grp : [grp];
+        for (const row of rows) {
+          const teamName = row?.team?.name;
+          const gp = Number(row?.games?.played || 0);
+          const ptsFor = Number(row?.points?.for || 0);
+          const ptsAg = Number(row?.points?.against || 0);
+          if (!teamName || gp < 1 || ptsFor <= 0 || ptsAg <= 0) continue;
+
+          const pFor = ptsFor / gp;
+          const pAg = ptsAg / gp;
+          const scale = 100 / lg.pace;
+          const obj = {
+            name: teamName,
+            ortg: Number((pFor * scale).toFixed(1)),
+            drtg: Number((pAg * scale).toFixed(1)),
+            pace: lg.pace,
+            gp,
+            source: 'api_basketball'
+          };
+          map[canonicalKey(teamName)] = obj;
+          count++;
+        }
+      }
+      console.log(`API-Basketball ${lg.name}: ${count} takim guncellendi.`);
+    } catch (err) {
+      console.error(`API-Basketball ${lg.name} hatasi:`, err.message);
+    }
+  }
+  return map;
+}
+
+async function fetchApiBasketballOddsForGame(gameId) {
+  const empty = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
+  if (!BASKET_API_KEY || !gameId) return empty;
+
+  try {
+    const url = `https://v1.basketball.api-sports.io/odds?game=${gameId}`;
+    const res = await fetch(url, { headers: { 'x-apisports-key': BASKET_API_KEY } });
+    if (!res.ok) return empty;
+
+    const data = await res.json();
+    const item = data.response?.[0];
+    const bms = item?.bookmakers || [];
+    if (!bms.length) return empty;
+
+    const bm = bms[0];
+    const bets = bm.bets || [];
+    const out = { ...empty };
+
+    for (const bet of bets) {
+      const bName = String(bet.name || '').toLowerCase();
+      const vals = bet.values || [];
+
+      if ((bName.includes('home/away') || bName.includes('winner')) && !out.ml1) {
+        const h = vals.find(v => String(v.value).toLowerCase() === 'home');
+        const a = vals.find(v => String(v.value).toLowerCase() === 'away');
+        if (h && Number(h.odd) > 1) out.ml1 = Number(h.odd);
+        if (a && Number(a.odd) > 1) out.ml2 = Number(a.odd);
+      }
+
+      if ((bName.includes('asian handicap') || bName.includes('handicap')) && out.spreadLine === null) {
+        const h = vals.find(v => String(v.value).toLowerCase().startsWith('home'));
+        const a = vals.find(v => String(v.value).toLowerCase().startsWith('away'));
+        if (h && Number(h.odd) > 1) {
+          const m = String(h.value).match(/([+-]?\d+(?:\.\d+)?)/);
+          if (m) {
+            out.spreadLine = Number(m[1]);
+            out.spreadOdds1 = Number(h.odd);
+          }
+        }
+        if (a && Number(a.odd) > 1) out.spreadOdds2 = Number(a.odd);
+      }
+
+      if (bName.includes('over/under') && out.totalLine === null) {
+        const ov = vals.find(v => String(v.value).toLowerCase().startsWith('over'));
+        const un = vals.find(v => String(v.value).toLowerCase().startsWith('under'));
+        if (ov && Number(ov.odd) > 1) {
+          const m = String(ov.value).match(/(\d+(?:\.\d+)?)/);
+          if (m && Number(m[1]) > 100) {
+            out.totalLine = Number(m[1]);
+            out.overOdds = Number(ov.odd);
+          }
+        }
+        if (un && Number(un.odd) > 1 && out.totalLine !== null) {
+          out.underOdds = Number(un.odd);
+        }
+      }
+    }
+    return out;
+  } catch (err) {
+    console.warn(`API-Basketball odds hatasi (game ${gameId}):`, err.message);
+    return empty;
+  }
+}
+
+function findTeamStats(rawName, standingsMap = {}, apiBasketMap = {}, leagueKey = '') {
+  const n = canonicalKey(rawName);
+  if (!n) return null;
+
+  const isNba = leagueKey === 'basketball_nba';
+
+  if (isNba) {
+    if (standingsMap[n]) return { ...standingsMap[n], pace: NBA_AVG_PACE, source: 'espn_nba' };
+    for (const [k, v] of Object.entries(standingsMap)) {
+      if (Math.min(n.length, k.length) >= 5 && (n.includes(k) || k.includes(n))) {
+        return { ...v, pace: NBA_AVG_PACE, source: 'espn_nba_fuzzy' };
+      }
+    }
+    return null;
+  }
+
+  if (apiBasketMap[n]) return { ...apiBasketMap[n], source: 'api_basketball' };
+  for (const [k, v] of Object.entries(apiBasketMap)) {
+    if (Math.min(n.length, k.length) >= 5 && (n.includes(k) || k.includes(n))) {
+      return { ...v, source: 'api_basketball_fuzzy' };
+    }
+  }
+
+  if (TEAM_STATS[n]) return { ...TEAM_STATS[n], source: 'static' };
+  for (const [k, v] of Object.entries(TEAM_STATS)) {
+    if (Math.min(n.length, k.length) >= 5 && (n.includes(k) || k.includes(n))) {
+      return { ...v, source: 'static_fuzzy' };
+    }
+  }
+
+  if (NCAA_DEFAULTS[leagueKey]) {
+    return { ...NCAA_DEFAULTS[leagueKey] };
+  }
+
+  return null;
+}
+
+async function fetchEspnNbaStandings() {
+  const map = {};
+  try {
+    const res = await fetch(`https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?_=${Date.now()}`);
+    if (!res.ok) throw new Error(`Standings HTTP ${res.status}`);
+    const data = await res.json();
+
+    const parseEntries = (entries = []) => {
+      for (const ent of entries) {
+        const name = ent.team?.displayName || ent.team?.name;
+        if (!name) continue;
+        const stats = ent.stats || [];
+        const getStat = (n) => {
+          const f = stats.find(x => x.name === n);
+          return f ? Number(f.value) : null;
+        };
+        const ppg = getStat('avgPointsFor') ?? getStat('pointsFor');
+        const oppg = getStat('avgPointsAgainst') ?? getStat('pointsAgainst');
+        const gp = getStat('gamesPlayed') || 1;
+        if (ppg != null && oppg != null) {
+          const pFor = ppg > 150 ? ppg / gp : ppg;
+          const pAg = oppg > 150 ? oppg / gp : oppg;
+          const scale = 100 / NBA_AVG_PACE;
+          const obj = {
+            ortg: Number((pFor * scale).toFixed(1)),
+            drtg: Number((pAg * scale).toFixed(1)),
+            gp
+          };
+          map[canonicalKey(name)] = obj;
+        }
+      }
+    };
+
+    for (const grp of (data.children || [])) {
+      if (grp.standings?.entries) parseEntries(grp.standings.entries);
+      for (const sub of (grp.children || [])) {
+        if (sub.standings?.entries) parseEntries(sub.standings.entries);
+      }
+    }
+    console.log(`ESPN Standings: ${Object.keys(map).length} takim anahtari yuklendi.`);
+  } catch (err) {
+    console.error('ESPN Standings hatasi:', err.message);
+  }
+  return map;
+}
+
+async function fetchEspnLive(standingsMap) {
+  try {
+    const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?_=${Date.now()}`);
+    if (!res.ok) throw new Error(`ESPN HTTP ${res.status}`);
+    const data = await res.json();
+    const events = (data.events || []).map(ev => {
+      const comp = ev.competitions && ev.competitions[0];
+      const home = comp?.competitors?.find(c => c.homeAway === 'home') || {};
+      const away = comp?.competitors?.find(c => c.homeAway === 'away') || {};
+      const st = ev.status || {};
+      const oddsTot = comp?.odds?.[0]?.overUnder || 0;
+      const period = Number(st.period || 1);
+      const clockStr = String(st.displayClock || '12:00');
+      let remMin = 12;
+      if (clockStr.includes(':')) {
+        const [mm, ss] = clockStr.split(':').map(Number);
+        remMin = Number(((mm || 0) + (ss || 0) / 60).toFixed(1));
+      }
+      const homeTeam = home.team?.displayName || 'Ev Sahibi';
+      const awayTeam = away.team?.displayName || 'Deplasman';
+      const hs = standingsMap[canonicalKey(homeTeam)];
+      const as = standingsMap[canonicalKey(awayTeam)];
+
+      return {
+        id: ev.id,
+        league: 'NBA',
+        state: st.type?.state || 'pre',
+        detail: st.type?.shortDetail || '',
+        homeTeam,
+        awayTeam,
+        homeOrtg: hs?.ortg ?? null,
+        homeDrtg: hs?.drtg ?? null,
+        awayOrtg: as?.ortg ?? null,
+        awayDrtg: as?.drtg ?? null,
+        scoreH: Number(home.score || 0),
+        scoreA: Number(away.score || 0),
+        period: Math.min(4, Math.max(1, period)),
+        remMin: Math.min(12, Math.max(0, remMin)),
+        totalLine: Number(oddsTot || 224.5)
+      };
+    });
+    fs.writeFileSync(LIVE_FILE, JSON.stringify({ updatedAt: new Date().toISOString(), events }, null, 2));
+    console.log(`ESPN'den ${events.length} NBA maci ${LIVE_FILE} dosyasina yazildi.`);
+  } catch (err) {
+    console.error('ESPN hatasi:', err.message);
+  }
+}
+
+async function fetchPlayerProps(sportKey, eventId) {
+  if (!API_KEY || sportKey !== 'basketball_nba') return [];
+  try {
+    const markets = 'player_points,player_rebounds,player_assists';
+    const url = `https://api.the-odds-api.com/v4/sports/${sportKey}/events/${eventId}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=us&markets=${markets}&oddsFormat=decimal`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      console.warn(`Props HTTP ${res.status} (${sportKey} ${eventId})`);
+      return [];
+    }
+    const data = await res.json();
+    const bm = (data.bookmakers && data.bookmakers[0]) || null;
+    if (!bm || !Array.isArray(bm.markets)) return [];
+
+    const propsMap = {};
+    for (const m of bm.markets) {
+      for (const o of (m.outcomes || [])) {
+        const player = o.description;
+        if (!player) continue;
+        if (!propsMap[player]) propsMap[player] = { player };
+        if (String(o.name).toLowerCase() === 'over') {
+          propsMap[player][`${m.key}_line`] = Number(o.point);
+          propsMap[player][`${m.key}_over`] = Number(o.price);
+        } else if (String(o.name).toLowerCase() === 'under') {
+          propsMap[player][`${m.key}_under`] = Number(o.price);
+        }
+      }
+    }
+    return Object.values(propsMap);
+  } catch (err) {
+    console.warn(`Props hatasi (${eventId}):`, err.message);
+    return [];
+  }
+}
+
+async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs, unmatched) {
+  const fixtures = [];
+  if (!BASKET_API_KEY) return fixtures;
+
+  const dates = [getDateStr(0), getDateStr(1)];
+  let oddsCalls = 0;
+
+  for (const lg of API_BASKETBALL_LEAGUES) {
+    for (const date of dates) {
+      try {
+        const url = `https://v1.basketball.api-sports.io/games?league=${lg.id}&season=2026-2027&date=${date}`;
+        const res = await fetch(url, {
+          headers: { 'x-apisports-key': BASKET_API_KEY }
+        });
+        if (!res.ok) {
+          console.warn(`API-Basketball fikstur HTTP ${res.status} (${lg.name} ${date})`);
+          continue;
+        }
+        const data = await res.json();
+        if (data.errors && Object.keys(data.errors).length > 0) {
+          console.warn(`API-Basketball fikstur hata (${lg.name} ${date}):`, JSON.stringify(data.errors));
+        }
+        const games = data.response || [];
+
+        for (const g of games) {
+          const homeName = g?.teams?.home?.name;
+          const awayName = g?.teams?.away?.name;
+          if (!homeName || !awayName) continue;
+
+          const pairKey = `${canonicalKey(homeName)}-${canonicalKey(awayName)}`;
+          if (existingPairs.has(pairKey)) continue;
+
+          const hs = findTeamStats(homeName, standingsMap, apiBasketMap, lg.name);
+          const as = findTeamStats(awayName, standingsMap, apiBasketMap, lg.name);
+          if (!(hs && as)) {
+            if (!hs) unmatched.add(`ab-${lg.name}: ${homeName}`);
+            if (!as) unmatched.add(`ab-${lg.name}: ${awayName}`);
+            continue;
+          }
+
+          let abOdds = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
+          if (oddsCalls < MAX_AB_ODDS_CALLS && g?.id) {
+            abOdds = await fetchApiBasketballOddsForGame(g.id);
+            oddsCalls++;
+          }
+
+          fixtures.push({
+            id: `ab-${g.id}`,
+            league: resolveLeague(lg.name, homeName, awayName),
+            homeTeam: homeName,
+            awayTeam: awayName,
+            commenceTime: g.date,
+            homeScore: g?.scores?.home?.total ?? null,
+            awayScore: g?.scores?.away?.total ?? null,
+            ...abOdds,
+            homeOrtg: hs.ortg,
+            homeDrtg: hs.drtg,
+            homePace: hs.pace ?? lg.pace,
+            awayOrtg: as.ortg,
+            awayDrtg: as.drtg,
+            awayPace: as.pace ?? lg.pace,
+            hasStats: true,
+            isSynthetic: false,
+            props: []
+          });
+          existingPairs.add(pairKey);
+        }
+      } catch (err) {
+        console.warn(`API-Basketball fixture hatasi (${lg.name} ${date}):`, err.message);
+      }
+    }
+  }
+  console.log(`API-Basketball fikstur: ${fixtures.length} ek mac bulundu (${oddsCalls} oran sorgusu yapildi).`);
+  return fixtures;
+}
+
+async function fetchOdds(standingsMap, apiBasketMap) {
+  const teams = {};
+  for (const [k, v] of Object.entries(TEAM_STATS)) {
+    const ck = canonicalKey(k);
+    teams[ck] = { name: ck, ortg: v.ortg, drtg: v.drtg, pace: v.pace, source: 'static' };
+  }
+  for (const [k, v] of Object.entries(apiBasketMap)) {
+    const ck = canonicalKey(k);
+    teams[ck] = { name: v.name || ck, ortg: v.ortg, drtg: v.drtg, pace: v.pace, gp: v.gp || 1, source: 'api_basketball' };
+  }
+  for (const [k, v] of Object.entries(standingsMap)) {
+    const ck = canonicalKey(k);
+    teams[ck] = { name: ck, ortg: v.ortg, drtg: v.drtg, pace: NBA_AVG_PACE, gp: v.gp || 1, source: 'espn_nba' };
+  }
+
+  let matches = [];
+  const unmatched = new Set();
+
+  if (API_KEY) {
+    console.log('Aktif basketbol ligleri aliniyor...');
+    const spRes = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(API_KEY)}`);
+    if (spRes.ok) {
+      const allSports = await spRes.json();
+      const basketSports = allSports.filter(s => String(s.group || '').toLowerCase() === 'basketball' && s.active);
+
+      const keywords = [
+        'nba', 'euroleague', 'eurocup', 'nbl', 'ncaab',
+        'turkey', 'bsl', 'spain', 'acb', 'endesa', 'leb',
+        'italy', 'lba', 'lega', 'serie', 'germany', 'bbl', 'prob',
+        'france', 'lnb', 'korea', 'kbl', 'china', 'cba', 'aba',
+        'greece', 'heba', 'poland', 'plk', 'denmark', 'basketligaen',
+        'czech', 'sweden', 'britain', 'slb', 'slovakia', 'extraliga',
+        'estonia', 'latvia', 'bnxt', 'russia'
+      ];
+      const selected = basketSports.filter(s => {
+        const hay = `${s.key} ${s.title}`.toLowerCase();
+        return keywords.some(kw => hay.includes(kw));
+      });
+      const toFetch = (selected.length ? selected : basketSports).slice(0, 25);
+
+      let nbaPropsCalls = 0;
+
+      for (const sp of toFetch) {
+        const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=eu&markets=h2h,spreads,totals&oddsFormat=decimal`;
+        const res = await fetch(url);
+        if (!res.ok) {
+          console.warn(`The Odds API ${sp.key} HTTP ${res.status}`);
+          continue;
+        }
+        const events = await res.json();
+
+        for (const ev of events.slice(0, 15)) {
+          const hs = findTeamStats(ev.home_team, standingsMap, apiBasketMap, sp.key);
+          const as = findTeamStats(ev.away_team, standingsMap, apiBasketMap, sp.key);
+          if (!(hs && as)) {
+            if (!hs) unmatched.add(`${sp.key}: ${ev.home_team}`);
+            if (!as) unmatched.add(`${sp.key}: ${ev.away_team}`);
+            continue;
+          }
+
+          const bm = (ev.bookmakers && ev.bookmakers[0]) || null;
+          let ml1 = null, ml2 = null;
+          let spreadLine = null, spreadOdds1 = null, spreadOdds2 = null;
+          let totalLine = null, overOdds = null, underOdds = null;
+
+          if (bm && Array.isArray(bm.markets)) {
+            const h2h = bm.markets.find(m => m.key === 'h2h');
+            if (h2h?.outcomes) {
+              const o1 = h2h.outcomes.find(o => o.name === ev.home_team);
+              const o2 = h2h.outcomes.find(o => o.name === ev.away_team);
+              if (o1 && Number(o1.price) > 1) ml1 = Number(o1.price);
+              if (o2 && Number(o2.price) > 1) ml2 = Number(o2.price);
+            }
+            const spM = bm.markets.find(m => m.key === 'spreads');
+            if (spM?.outcomes) {
+              const s1 = spM.outcomes.find(o => o.name === ev.home_team);
+              const s2 = spM.outcomes.find(o => o.name === ev.away_team);
+              if (s1) { spreadLine = Number(s1.point); spreadOdds1 = Number(s1.price); }
+              if (s2) { spreadOdds2 = Number(s2.price); }
+            }
+            const totM = bm.markets.find(m => m.key === 'totals');
+            if (totM?.outcomes) {
+              const ov = totM.outcomes.find(o => String(o.name).toLowerCase() === 'over');
+              const un = totM.outcomes.find(o => String(o.name).toLowerCase() === 'under');
+              if (ov && Number(ov.point) > 100) {
+                totalLine = Number(ov.point);
+                overOdds = Number(ov.price);
+              }
+              if (un && totalLine !== null) {
+                underOdds = Number(un.price);
+              }
+            }
+          }
+
+          const isNcaaDefault = hs.source === 'ncaa_default' || hs.source === 'wncaa_default';
+          const fixedLeague = resolveLeague(sp.title, ev.home_team, ev.away_team);
+
+          if (!isNcaaDefault) {
+            teams[canonicalKey(ev.home_team)] = { name: ev.home_team, league: fixedLeague, ...hs };
+            teams[canonicalKey(ev.away_team)] = { name: ev.away_team, league: fixedLeague, ...as };
+          }
+
+          const props = (sp.key === 'basketball_nba' && nbaPropsCalls < MAX_NBA_PROPS_CALLS)
+            ? (nbaPropsCalls++, await fetchPlayerProps(sp.key, ev.id))
+            : [];
+
+          matches.push({
+            id: `auto-${ev.id}`,
+            league: fixedLeague,
+            homeTeam: ev.home_team,
+            awayTeam: ev.away_team,
+            commenceTime: ev.commence_time,
+            ml1,
+            ml2,
+            spreadLine,
+            spreadOdds1,
+            spreadOdds2,
+            totalLine,
+            overOdds,
+            underOdds,
+            homeOrtg: hs.ortg,
+            homeDrtg: hs.drtg,
+            homePace: hs.pace,
+            awayOrtg: as.ortg,
+            awayDrtg: as.drtg,
+            awayPace: as.pace,
+            hasStats: !isNcaaDefault,
+            isSynthetic: isNcaaDefault,
+            props
+          });
+        }
+      }
+    } else {
+      console.warn(`The Odds API sports HTTP ${spRes.status}`);
+    }
+  } else {
+    console.log('ODDS_API_KEY tanimli degil, API-Basketball fikstur ve oran yedegi kullanilacak.');
+  }
+
+  const existingPairs = new Set(matches.map(m => `${canonicalKey(m.homeTeam)}-${canonicalKey(m.awayTeam)}`));
+  const abFixtures = await fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs, unmatched);
+  matches.push(...abFixtures);
+
+  matches.sort((a, b) => new Date(a.commenceTime || 0) - new Date(b.commenceTime || 0));
+
+  const matchedCount = matches.filter(m => m.hasStats).length;
+  const oddsMatchedCount = matches.filter(m => m.ml1 || (m.totalLine !== null && m.totalLine > 100)).length;
+  const unmatchedList = Array.from(unmatched).sort();
+
+  if (unmatchedList.length) {
+    console.log(`Eslesmeyen takimlar (${unmatchedList.length}):`, unmatchedList.slice(0, 20).join(' | '));
+  }
+
+  fs.writeFileSync(OUT_FILE, JSON.stringify({
+    updatedAt: new Date().toISOString(),
+    count: matches.length,
+    matchedCount,
+    oddsMatchedCount,
+    unmatchedCount: unmatchedList.length,
+    unmatched: unmatchedList,
+    teams,
+    matches
+  }, null, 2));
+  console.log(`Toplam ${matches.length} mac (${matchedCount} ist. eslesen, ${oddsMatchedCount} oranli, ${unmatchedList.length} eslesmeyen) ${OUT_FILE} dosyasina yazildi.`);
+}
+
+async function main() {
+  const [standingsMap, apiBasketMap] = await Promise.all([
+    fetchEspnNbaStandings(),
+    fetchApiBasketballStandings()
+  ]);
+  await Promise.all([
+    fetchEspnLive(standingsMap),
+    fetchOdds(standingsMap, apiBasketMap)
+  ]);
+}
+
+main().catch(err => { console.error(err); process.exit(1); });
