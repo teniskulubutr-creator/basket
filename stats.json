@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T21:36:33.961Z",
-  "count": 38,
-  "matchedCount": 11,
+  "updatedAt": "2026-12-30T21:52:46.376Z",
+  "count": 37,
+  "matchedCount": 10,
   "oddsMatchedCount": 36,
   "unmatchedCount": 0,
   "unmatched": [],
@@ -132,11 +132,10 @@
       "source": "static"
     },
     "olimpiamilano": {
-      "name": "Pallacanestro Olimpia Milano",
-      "league": "Basketball Euroleague",
-      "ortg": 116.3,
-      "drtg": 115.5,
-      "pace": 73.8,
+      "name": "olimpiamilano",
+      "ortg": 112.8,
+      "drtg": 112,
+      "pace": 70,
       "source": "static"
     },
     "baskonia": {
@@ -170,9 +169,9 @@
     "crvenazvezda": {
       "name": "KK Crvena zvezda",
       "league": "Basketball Euroleague",
-      "ortg": 117,
-      "drtg": 115.7,
-      "pace": 74.8,
+      "ortg": 114.7,
+      "drtg": 113.4,
+      "pace": 72.5,
       "source": "static"
     },
     "bayernmunich": {
@@ -183,11 +182,10 @@
       "source": "static"
     },
     "virtusbologna": {
-      "name": "Virtus Segafredo Bologna",
-      "league": "Basketball Euroleague",
-      "ortg": 115.5,
-      "drtg": 116,
-      "pace": 74.3,
+      "name": "virtusbologna",
+      "ortg": 112,
+      "drtg": 112.5,
+      "pace": 70.5,
       "source": "static"
     },
     "asvel": {
@@ -200,9 +198,9 @@
     "parisbasketball": {
       "name": "Paris Basketball",
       "league": "Basketball Euroleague",
-      "ortg": 117.5,
-      "drtg": 116.7,
-      "pace": 77.3,
+      "ortg": 115.2,
+      "drtg": 114.4,
+      "pace": 75,
       "source": "static"
     },
     "albaberlin": {
@@ -1160,51 +1158,26 @@
   },
   "matches": [
     {
-      "id": "auto-ae9418c003f2ef25fca0475d187d4086",
-      "league": "Basketball Euroleague",
-      "homeTeam": "Virtus Segafredo Bologna",
-      "awayTeam": "Pallacanestro Olimpia Milano",
-      "commenceTime": "2026-12-30T19:30:00Z",
-      "refBook": "Pinnacle",
-      "ml1": null,
-      "ml2": null,
-      "spreadLine": 15,
-      "spreadOdds1": 1.9,
-      "spreadOdds2": 1.84,
-      "totalLine": null,
-      "overOdds": null,
-      "underOdds": null,
-      "homeOrtg": 115.5,
-      "homeDrtg": 116,
-      "homePace": 74.3,
-      "awayOrtg": 116.3,
-      "awayDrtg": 115.5,
-      "awayPace": 73.8,
-      "hasStats": true,
-      "isSynthetic": false,
-      "props": []
-    },
-    {
       "id": "auto-1a7f36b268c716b94643afcf7c046ce9",
       "league": "Basketball Euroleague",
       "homeTeam": "Paris Basketball",
       "awayTeam": "KK Crvena zvezda",
       "commenceTime": "2026-12-30T19:46:00Z",
-      "refBook": "Betfair",
-      "ml1": 2.92,
-      "ml2": 1.47,
-      "spreadLine": null,
-      "spreadOdds1": null,
-      "spreadOdds2": null,
-      "totalLine": null,
-      "overOdds": null,
-      "underOdds": null,
-      "homeOrtg": 117.5,
-      "homeDrtg": 116.7,
-      "homePace": 77.3,
-      "awayOrtg": 117,
-      "awayDrtg": 115.7,
-      "awayPace": 74.8,
+      "refBook": "Pinnacle",
+      "ml1": 6.54,
+      "ml2": 1.12,
+      "spreadLine": 6.5,
+      "spreadOdds1": 1.84,
+      "spreadOdds2": 1.98,
+      "totalLine": 164,
+      "overOdds": 1.81,
+      "underOdds": 1.93,
+      "homeOrtg": 115.2,
+      "homeDrtg": 114.4,
+      "homePace": 75,
+      "awayOrtg": 114.7,
+      "awayDrtg": 113.4,
+      "awayPace": 72.5,
       "hasStats": true,
       "isSynthetic": false,
       "props": []
@@ -1216,14 +1189,14 @@
       "awayTeam": "California Golden Bears",
       "commenceTime": "2026-12-30T21:00:00Z",
       "refBook": "Pinnacle",
-      "ml1": 1.23,
-      "ml2": 4.43,
-      "spreadLine": -8.5,
-      "spreadOdds1": 1.9,
-      "spreadOdds2": 1.95,
-      "totalLine": 158,
-      "overOdds": 1.98,
-      "underOdds": 1.88,
+      "ml1": 1.15,
+      "ml2": 5.66,
+      "spreadLine": -10,
+      "spreadOdds1": 1.86,
+      "spreadOdds2": 1.93,
+      "totalLine": 162,
+      "overOdds": 1.88,
+      "underOdds": 1.9,
       "homeOrtg": 104.5,
       "homeDrtg": 104.5,
       "homePace": 68.5,
@@ -1241,14 +1214,14 @@
       "awayTeam": "Seton Hall Pirates",
       "commenceTime": "2026-12-30T21:00:00Z",
       "refBook": "Pinnacle",
-      "ml1": 1.95,
-      "ml2": 1.87,
-      "spreadLine": 1,
-      "spreadOdds1": 1.85,
-      "spreadOdds2": 1.93,
-      "totalLine": 120.5,
-      "overOdds": 1.91,
-      "underOdds": 1.88,
+      "ml1": 1.26,
+      "ml2": 4.08,
+      "spreadLine": -7,
+      "spreadOdds1": 1.94,
+      "spreadOdds2": 1.91,
+      "totalLine": 111,
+      "overOdds": 1.98,
+      "underOdds": 1.87,
       "homeOrtg": 104.5,
       "homeDrtg": 104.5,
       "homePace": 68.5,
@@ -1266,8 +1239,8 @@
       "awayTeam": "Lafayette Leopards",
       "commenceTime": "2026-12-30T21:00:00Z",
       "refBook": "Paddy Power",
-      "ml1": 2.5,
-      "ml2": 1.5,
+      "ml1": 1.57,
+      "ml2": 2.25,
       "spreadLine": null,
       "spreadOdds1": null,
       "spreadOdds2": null,
@@ -1316,14 +1289,14 @@
       "awayTeam": "Oregon Ducks",
       "commenceTime": "2026-12-30T21:05:00Z",
       "refBook": "Pinnacle",
-      "ml1": 1.39,
-      "ml2": 3.13,
-      "spreadLine": -5.5,
-      "spreadOdds1": 1.92,
-      "spreadOdds2": 1.93,
-      "totalLine": 168,
-      "overOdds": 1.93,
-      "underOdds": 1.92,
+      "ml1": 1.32,
+      "ml2": 3.45,
+      "spreadLine": -6,
+      "spreadOdds1": 1.88,
+      "spreadOdds2": 1.91,
+      "totalLine": 172.5,
+      "overOdds": 1.92,
+      "underOdds": 1.87,
       "homeOrtg": 104.5,
       "homeDrtg": 104.5,
       "homePace": 68.5,
@@ -1340,15 +1313,15 @@
       "homeTeam": "Lehigh Mountain Hawks",
       "awayTeam": "American Eagles",
       "commenceTime": "2026-12-30T21:30:00Z",
-      "refBook": "Pinnacle",
-      "ml1": 2.19,
-      "ml2": 1.72,
-      "spreadLine": 2.5,
-      "spreadOdds1": 1.88,
-      "spreadOdds2": 1.97,
-      "totalLine": 142,
-      "overOdds": 1.88,
-      "underOdds": 1.94,
+      "refBook": "Paddy Power",
+      "ml1": 1.91,
+      "ml2": 1.8,
+      "spreadLine": null,
+      "spreadOdds1": null,
+      "spreadOdds2": null,
+      "totalLine": null,
+      "overOdds": null,
+      "underOdds": null,
       "homeOrtg": 104.5,
       "homeDrtg": 104.5,
       "homePace": 68.5,
@@ -1396,9 +1369,9 @@
       "spreadLine": -1,
       "spreadOdds1": 1.9,
       "spreadOdds2": 1.95,
-      "totalLine": 154,
-      "overOdds": 1.9,
-      "underOdds": 1.92,
+      "totalLine": 155.5,
+      "overOdds": 1.97,
+      "underOdds": 1.85,
       "homeOrtg": 104.5,
       "homeDrtg": 104.5,
       "homePace": 68.5,
@@ -1736,14 +1709,14 @@
         {
           "player": "Jeremiah Fears",
           "player_assists_line": 4.5,
-          "player_assists_over": 1.87,
-          "player_assists_under": 1.9,
+          "player_assists_over": 1.88,
+          "player_assists_under": 1.88,
           "player_points_line": 15.5,
           "player_points_over": 2,
           "player_points_under": 1.78,
           "player_rebounds_line": 4.5,
-          "player_rebounds_over": 2.34,
-          "player_rebounds_under": 1.58
+          "player_rebounds_over": 2.32,
+          "player_rebounds_under": 1.59
         },
         {
           "player": "Jalen Green",
@@ -1751,32 +1724,32 @@
           "player_assists_over": 1.88,
           "player_assists_under": 1.88,
           "player_points_line": 16.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
+          "player_points_over": 1.93,
+          "player_points_under": 1.85,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.24,
-          "player_rebounds_under": 1.63
+          "player_rebounds_over": 2.26,
+          "player_rebounds_under": 1.62
         },
         {
           "player": "Daniss Jenkins",
           "player_assists_line": 5.5,
-          "player_assists_over": 2.08,
-          "player_assists_under": 1.72,
+          "player_assists_over": 2.1,
+          "player_assists_under": 1.71,
           "player_points_line": 14.5,
-          "player_points_over": 1.94,
+          "player_points_over": 1.96,
           "player_points_under": 1.83,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.14,
-          "player_rebounds_under": 1.68
+          "player_rebounds_over": 2.12,
+          "player_rebounds_under": 1.7
         },
         {
           "player": "Duncan Robinson",
           "player_assists_line": 2.5,
-          "player_assists_over": 2.04,
-          "player_assists_under": 1.76,
+          "player_assists_over": 2.06,
+          "player_assists_under": 1.74,
           "player_points_line": 14.5,
-          "player_points_over": 1.82,
-          "player_points_under": 1.96,
+          "player_points_over": 1.8,
+          "player_points_under": 1.98,
           "player_rebounds_line": 2.5,
           "player_rebounds_over": 1.94,
           "player_rebounds_under": 1.83
@@ -1790,20 +1763,20 @@
           "player_points_over": 1.87,
           "player_points_under": 1.9,
           "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.98,
-          "player_rebounds_under": 1.8
+          "player_rebounds_over": 1.96,
+          "player_rebounds_under": 1.82
         },
         {
           "player": "Kevin Huerter",
           "player_assists_line": 3.5,
-          "player_assists_over": 1.8,
-          "player_assists_under": 1.98,
-          "player_points_line": 11.5,
-          "player_points_over": 2.08,
-          "player_points_under": 1.72,
+          "player_assists_over": 1.82,
+          "player_assists_under": 1.96,
+          "player_points_line": 10.5,
+          "player_points_over": 1.78,
+          "player_points_under": 2,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.12,
-          "player_rebounds_under": 1.7
+          "player_rebounds_over": 2.08,
+          "player_rebounds_under": 1.72
         },
         {
           "player": "Ausar Thompson",
@@ -1820,11 +1793,11 @@
         {
           "player": "Paul Reed Jr",
           "player_assists_line": 2.5,
-          "player_assists_over": 2.26,
-          "player_assists_under": 1.62,
+          "player_assists_over": 2.28,
+          "player_assists_under": 1.61,
           "player_points_line": 11.5,
-          "player_points_over": 1.82,
-          "player_points_under": 1.96,
+          "player_points_over": 1.83,
+          "player_points_under": 1.94,
           "player_rebounds_line": 7.5,
           "player_rebounds_over": 2.02,
           "player_rebounds_under": 1.77
@@ -1835,8 +1808,8 @@
           "player_assists_over": 2.24,
           "player_assists_under": 1.63,
           "player_points_line": 16.5,
-          "player_points_over": 2.02,
-          "player_points_under": 1.77,
+          "player_points_over": 2,
+          "player_points_under": 1.78,
           "player_rebounds_line": 2.5,
           "player_rebounds_over": 1.7,
           "player_rebounds_under": 2.12
@@ -1856,17 +1829,17 @@
           "player_points_over": 1.9,
           "player_points_under": 1.87,
           "player_rebounds_line": 6.5,
-          "player_rebounds_over": 2.28,
-          "player_rebounds_under": 1.61
+          "player_rebounds_over": 2.26,
+          "player_rebounds_under": 1.62
         },
         {
           "player": "Jalen Duren",
           "player_points_line": 11.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.93,
+          "player_points_over": 1.82,
+          "player_points_under": 1.96,
           "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.94,
-          "player_rebounds_under": 1.83
+          "player_rebounds_over": 1.98,
+          "player_rebounds_under": 1.8
         },
         {
           "player": "DeAndre Jordan",
@@ -1888,9 +1861,9 @@
       "spreadLine": 10.5,
       "spreadOdds1": 1.83,
       "spreadOdds2": 1.83,
-      "totalLine": 131.5,
-      "overOdds": 1.8,
-      "underOdds": 1.91,
+      "totalLine": 132.5,
+      "overOdds": 1.91,
+      "underOdds": 1.8,
       "homeOrtg": 96,
       "homeDrtg": 96,
       "homePace": 67.5,
@@ -1928,8 +1901,8 @@
         {
           "player": "Collin Murray-Boyles",
           "player_assists_line": 2.5,
-          "player_assists_over": 1.64,
-          "player_assists_under": 2.22,
+          "player_assists_over": 1.65,
+          "player_assists_under": 2.2,
           "player_points_line": 15.5,
           "player_points_over": 1.88,
           "player_points_under": 1.88,
@@ -1940,8 +1913,8 @@
         {
           "player": "AJ Dybantsa",
           "player_assists_line": 3.5,
-          "player_assists_over": 1.98,
-          "player_assists_under": 1.8,
+          "player_assists_over": 2,
+          "player_assists_under": 1.78,
           "player_points_line": 19.5,
           "player_points_over": 1.83,
           "player_points_under": 1.94,
@@ -1952,44 +1925,44 @@
         {
           "player": "R.J. Barrett",
           "player_assists_line": 4.5,
-          "player_assists_over": 1.77,
-          "player_assists_under": 2.02,
+          "player_assists_over": 1.76,
+          "player_assists_under": 2.04,
           "player_points_line": 23.5,
           "player_points_over": 1.94,
           "player_points_under": 1.83,
           "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.7,
-          "player_rebounds_under": 2.12
+          "player_rebounds_over": 1.72,
+          "player_rebounds_under": 2.08
         },
         {
           "player": "Immanuel Quickley",
           "player_assists_line": 7.5,
-          "player_assists_over": 2.2,
-          "player_assists_under": 1.65,
+          "player_assists_over": 2.22,
+          "player_assists_under": 1.64,
           "player_points_line": 19.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.93,
+          "player_points_over": 1.93,
+          "player_points_under": 1.85,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
-        },
-        {
-          "player": "Carlton Carrington",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.63,
-          "player_assists_under": 2.24,
-          "player_points_line": 8.5,
-          "player_points_over": 1.9,
-          "player_points_under": 1.87,
-          "player_rebounds_line": 2.5,
           "player_rebounds_over": 1.87,
           "player_rebounds_under": 1.9
         },
         {
+          "player": "Carlton Carrington",
+          "player_assists_line": 2.5,
+          "player_assists_over": 1.64,
+          "player_assists_under": 2.22,
+          "player_points_line": 8.5,
+          "player_points_over": 1.94,
+          "player_points_under": 1.83,
+          "player_rebounds_line": 2.5,
+          "player_rebounds_over": 1.85,
+          "player_rebounds_under": 1.93
+        },
+        {
           "player": "Trae Young",
           "player_assists_line": 8.5,
-          "player_assists_over": 1.96,
-          "player_assists_under": 1.82,
+          "player_assists_over": 2,
+          "player_assists_under": 1.78,
           "player_points_line": 19.5,
           "player_points_over": 1.88,
           "player_points_under": 1.88,
@@ -2009,11 +1982,11 @@
         {
           "player": "Tre Johnson",
           "player_points_line": 12.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.8,
+          "player_points_over": 2,
+          "player_points_under": 1.78,
           "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.2,
-          "player_rebounds_under": 1.65
+          "player_rebounds_over": 2.16,
+          "player_rebounds_under": 1.68
         },
         {
           "player": "Ja'Kobe Walter",
@@ -2022,25 +1995,25 @@
           "player_points_under": 2,
           "player_rebounds_line": 3.5,
           "player_rebounds_over": 1.87,
-          "player_rebounds_under": 1.88
+          "player_rebounds_under": 1.9
         },
         {
           "player": "Jakob Poeltl",
           "player_points_line": 12.5,
-          "player_points_over": 1.9,
-          "player_points_under": 1.87,
+          "player_points_over": 1.88,
+          "player_points_under": 1.88,
           "player_rebounds_line": 8.5,
-          "player_rebounds_over": 2.06,
-          "player_rebounds_under": 1.74
+          "player_rebounds_over": 2.08,
+          "player_rebounds_under": 1.72
         },
         {
           "player": "Bilal Coulibaly",
           "player_points_line": 8.5,
-          "player_points_over": 1.9,
-          "player_points_under": 1.87,
+          "player_points_over": 1.88,
+          "player_points_under": 1.88,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.6,
-          "player_rebounds_under": 2.3
+          "player_rebounds_over": 1.62,
+          "player_rebounds_under": 2.26
         }
       ]
     },
@@ -2105,35 +2078,35 @@
         {
           "player": "Paul George",
           "player_assists_line": 3.5,
-          "player_assists_over": 1.96,
-          "player_assists_under": 1.82,
+          "player_assists_over": 1.94,
+          "player_assists_under": 1.83,
           "player_points_line": 18.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.8,
+          "player_points_over": 2,
+          "player_points_under": 1.78,
           "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.82,
-          "player_rebounds_under": 1.96
+          "player_rebounds_over": 1.83,
+          "player_rebounds_under": 1.94
         },
         {
           "player": "Jayson Tatum",
           "player_assists_line": 6.5,
-          "player_assists_over": 1.96,
-          "player_assists_under": 1.82,
+          "player_assists_over": 1.94,
+          "player_assists_under": 1.83,
           "player_points_line": 27.5,
           "player_points_over": 1.9,
           "player_points_under": 1.87,
           "player_rebounds_line": 7.5,
-          "player_rebounds_over": 2.08,
-          "player_rebounds_under": 1.72
+          "player_rebounds_over": 2.02,
+          "player_rebounds_under": 1.77
         },
         {
           "player": "Josh Giddey",
           "player_assists_line": 7.5,
-          "player_assists_over": 2,
-          "player_assists_under": 1.78,
+          "player_assists_over": 2.04,
+          "player_assists_under": 1.76,
           "player_points_line": 10.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.8,
+          "player_points_over": 2,
+          "player_points_under": 1.78,
           "player_rebounds_line": 6.5,
           "player_rebounds_over": 1.96,
           "player_rebounds_under": 1.82
@@ -2141,38 +2114,38 @@
         {
           "player": "Payton Pritchard",
           "player_assists_line": 4.5,
-          "player_assists_over": 1.88,
-          "player_assists_under": 1.88,
+          "player_assists_over": 1.87,
+          "player_assists_under": 1.9,
           "player_points_line": 15.5,
-          "player_points_over": 1.94,
-          "player_points_under": 1.83,
+          "player_points_over": 1.98,
+          "player_points_under": 1.8,
           "player_rebounds_line": 2.5,
           "player_rebounds_over": 1.72,
-          "player_rebounds_under": 2.08
+          "player_rebounds_under": 2.1
         },
         {
           "player": "Neemias Queta",
           "player_assists_line": 2.5,
-          "player_assists_over": 2.44,
+          "player_assists_over": 2.42,
           "player_assists_under": 1.54,
           "player_points_line": 11.5,
-          "player_points_over": 1.83,
-          "player_points_under": 1.94,
+          "player_points_over": 1.82,
+          "player_points_under": 1.96,
           "player_rebounds_line": 7.5,
-          "player_rebounds_over": 1.87,
-          "player_rebounds_under": 1.9
+          "player_rebounds_over": 1.88,
+          "player_rebounds_under": 1.87
         },
         {
           "player": "Derrick White",
           "player_assists_line": 4.5,
-          "player_assists_over": 1.72,
-          "player_assists_under": 2.08,
+          "player_assists_over": 1.68,
+          "player_assists_under": 2.16,
           "player_points_line": 14.5,
           "player_points_over": 2.02,
           "player_points_under": 1.77,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.87,
-          "player_rebounds_under": 1.9
+          "player_rebounds_over": 1.88,
+          "player_rebounds_under": 1.88
         },
         {
           "player": "Baylor Scheierman",
@@ -2180,14 +2153,14 @@
           "player_points_over": 1.9,
           "player_points_under": 1.87,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
+          "player_rebounds_over": 1.87,
+          "player_rebounds_under": 1.9
         },
         {
           "player": "Caleb Wilson",
           "player_points_line": 11.5,
-          "player_points_over": 1.96,
-          "player_points_under": 1.82,
+          "player_points_over": 2,
+          "player_points_under": 1.78,
           "player_rebounds_line": 3.5,
           "player_rebounds_over": 1.76,
           "player_rebounds_under": 2.04
@@ -2195,17 +2168,17 @@
         {
           "player": "Nic Claxton",
           "player_points_line": 9.5,
-          "player_points_over": 2.04,
-          "player_points_under": 1.76,
+          "player_points_over": 2,
+          "player_points_under": 1.78,
           "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
+          "player_rebounds_over": 1.93,
+          "player_rebounds_under": 1.85
         },
         {
           "player": "Norman Powell",
           "player_points_line": 19.5,
-          "player_points_over": 2,
-          "player_points_under": 1.78,
+          "player_points_over": 1.98,
+          "player_points_under": 1.8,
           "player_rebounds_line": 2.5,
           "player_rebounds_over": 2,
           "player_rebounds_under": 1.78
@@ -2216,29 +2189,29 @@
           "player_points_over": 1.87,
           "player_points_under": 1.9,
           "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.67,
-          "player_rebounds_under": 2.18
+          "player_rebounds_over": 1.64,
+          "player_rebounds_under": 2.22
         },
         {
           "player": "Isaac Okoro",
           "player_points_line": 6.5,
-          "player_points_over": 2.04,
-          "player_points_under": 1.76,
+          "player_points_over": 2.06,
+          "player_points_under": 1.74,
           "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.08,
-          "player_rebounds_under": 1.72
+          "player_rebounds_over": 2.06,
+          "player_rebounds_under": 1.74
         },
         {
           "player": "Jordan Walsh",
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.02,
-          "player_rebounds_under": 1.77
+          "player_rebounds_over": 2.04,
+          "player_rebounds_under": 1.76
         },
         {
           "player": "Mitchell Robinson",
           "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.82,
-          "player_rebounds_under": 1.96
+          "player_rebounds_over": 1.8,
+          "player_rebounds_under": 1.98
         }
       ]
     },
@@ -2546,76 +2519,52 @@
       "isSynthetic": false,
       "props": [
         {
-          "player": "Jaylen Brown",
-          "player_assists_line": 3.5,
-          "player_assists_over": 1.72,
-          "player_assists_under": 2.04,
-          "player_points_line": 23.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.69,
-          "player_rebounds_under": 2.08
+          "player": "Miles Bridges",
+          "player_assists_line": 2.5,
+          "player_assists_over": 2.08,
+          "player_assists_under": 1.69,
+          "player_points_line": 16.5,
+          "player_points_over": 1.77,
+          "player_points_under": 1.98,
+          "player_rebounds_line": 6.5,
+          "player_rebounds_over": 2.02,
+          "player_rebounds_under": 1.74
         },
         {
           "player": "Devin Booker",
           "player_assists_line": 4.5,
-          "player_assists_over": 1.69,
-          "player_assists_under": 2.08,
+          "player_assists_over": 1.66,
+          "player_assists_under": 2.14,
           "player_points_line": 29.5,
           "player_points_over": 1.89,
           "player_points_under": 1.85,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.06,
-          "player_rebounds_under": 1.71
-        },
-        {
-          "player": "Tyrese Maxey",
-          "player_assists_line": 5.5,
-          "player_assists_over": 1.88,
-          "player_assists_under": 1.88,
-          "player_points_line": 27.5,
-          "player_points_over": 1.89,
-          "player_points_under": 1.85,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 1.89,
-          "player_rebounds_under": 1.85
-        },
-        {
-          "player": "VJ Edgecombe",
-          "player_assists_line": 4.5,
-          "player_assists_over": 1.88,
-          "player_assists_under": 1.88,
-          "player_points_line": 16.5,
-          "player_points_over": 1.96,
-          "player_points_under": 1.78,
-          "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.94,
-          "player_rebounds_under": 1.8
-        },
-        {
-          "player": "Miles Bridges",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.14,
-          "player_assists_under": 1.66,
-          "player_points_line": 16.5,
-          "player_points_over": 1.76,
-          "player_points_under": 2,
-          "player_rebounds_line": 6.5,
           "player_rebounds_over": 2.04,
           "player_rebounds_under": 1.72
         },
         {
           "player": "Collin Gillespie",
           "player_assists_line": 3.5,
-          "player_assists_over": 1.89,
-          "player_assists_under": 1.85,
+          "player_assists_over": 2.06,
+          "player_assists_under": 1.71,
           "player_points_line": 10.5,
-          "player_points_over": 1.91,
-          "player_points_under": 1.83,
+          "player_points_over": 2.02,
+          "player_points_under": 1.74,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.18,
-          "player_rebounds_under": 1.63
+          "player_rebounds_over": 2.4,
+          "player_rebounds_under": 1.52
+        },
+        {
+          "player": "VJ Edgecombe",
+          "player_assists_line": 4.5,
+          "player_assists_over": 1.88,
+          "player_assists_under": 1.85,
+          "player_points_line": 16.5,
+          "player_points_over": 1.96,
+          "player_points_under": 1.78,
+          "player_rebounds_line": 5.5,
+          "player_rebounds_over": 1.93,
+          "player_rebounds_under": 1.82
         },
         {
           "player": "Dejounte Murray",
@@ -2630,6 +2579,27 @@
           "player_rebounds_under": 2.22
         },
         {
+          "player": "Tyrese Maxey",
+          "player_assists_line": 5.5,
+          "player_assists_over": 1.89,
+          "player_assists_under": 1.85,
+          "player_points_line": 27.5,
+          "player_points_over": 1.89,
+          "player_points_under": 1.85,
+          "player_rebounds_line": 3.5,
+          "player_rebounds_over": 1.91,
+          "player_rebounds_under": 1.83
+        },
+        {
+          "player": "Jaylen Brown",
+          "player_points_line": 23.5,
+          "player_points_over": 1.94,
+          "player_points_under": 1.8,
+          "player_rebounds_line": 5.5,
+          "player_rebounds_over": 1.69,
+          "player_rebounds_under": 2.08
+        },
+        {
           "player": "Anfernee Simons",
           "player_points_line": 8.5,
           "player_points_over": 1.8,
@@ -2638,53 +2608,53 @@
         {
           "player": "Dominick Barlow",
           "player_points_line": 8.5,
-          "player_points_over": 1.78,
-          "player_points_under": 1.96,
+          "player_points_over": 1.96,
+          "player_points_under": 1.8,
+          "player_rebounds_line": 4.5,
+          "player_rebounds_over": 1.8,
+          "player_rebounds_under": 1.94
+        },
+        {
+          "player": "Ryan Dunn",
+          "player_points_line": 5.5,
+          "player_points_over": 1.77,
+          "player_points_under": 1.98,
+          "player_rebounds_line": 4.5,
+          "player_rebounds_over": 1.71,
+          "player_rebounds_under": 2.06
+        },
+        {
+          "player": "Jordan Goodwin",
+          "player_points_line": 8.5,
+          "player_points_over": 1.91,
+          "player_points_under": 1.83,
+          "player_rebounds_line": 4.5,
+          "player_rebounds_over": 1.91,
+          "player_rebounds_under": 1.82
+        },
+        {
+          "player": "Oso Ighodaro",
+          "player_points_line": 5.5,
+          "player_points_over": 1.76,
+          "player_points_under": 2,
           "player_rebounds_line": 4.5,
           "player_rebounds_over": 1.74,
           "player_rebounds_under": 2.02
         },
         {
-          "player": "Ryan Dunn",
-          "player_points_line": 5.5,
-          "player_points_over": 1.76,
-          "player_points_under": 2,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.72,
-          "player_rebounds_under": 2.04
-        },
-        {
-          "player": "Jordan Goodwin",
-          "player_points_line": 8.5,
-          "player_points_over": 1.93,
-          "player_points_under": 1.82,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.91,
-          "player_rebounds_under": 1.83
-        },
-        {
-          "player": "Oso Ighodaro",
-          "player_points_line": 5.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.69,
-          "player_rebounds_under": 2.08
-        },
-        {
           "player": "Khaman Maluach",
           "player_points_line": 8.5,
-          "player_points_over": 2,
-          "player_points_under": 1.76,
+          "player_points_over": 1.89,
+          "player_points_under": 1.85,
           "player_rebounds_line": 7.5,
-          "player_rebounds_over": 2,
-          "player_rebounds_under": 1.76
+          "player_rebounds_over": 1.89,
+          "player_rebounds_under": 1.85
         },
         {
           "player": "Dean Wade",
           "player_rebounds_line": 4.5,
-          "player_rebounds_over": 2,
-          "player_rebounds_under": 1.76
+          "player_rebounds_over": 2.04,
+          "player_rebounds_under": 1.72
         }
       ]
     },
@@ -2695,11 +2665,11 @@
       "awayTeam": "Houston Rockets",
       "commenceTime": "2026-12-31T03:10:00Z",
       "refBook": "Pinnacle",
-      "ml1": 2.43,
-      "ml2": 1.62,
+      "ml1": 2.5,
+      "ml2": 1.58,
       "spreadLine": 4,
-      "spreadOdds1": 1.97,
-      "spreadOdds2": 1.92,
+      "spreadOdds1": 2.02,
+      "spreadOdds2": 1.87,
       "totalLine": 219.5,
       "overOdds": 1.98,
       "underOdds": 1.89,
@@ -2715,11 +2685,11 @@
         {
           "player": "Will Richard",
           "player_assists_line": 1.5,
-          "player_assists_over": 2.16,
-          "player_assists_under": 1.65,
+          "player_assists_over": 2.18,
+          "player_assists_under": 1.63,
           "player_points_line": 6.5,
-          "player_points_over": 1.91,
-          "player_points_under": 1.83,
+          "player_points_over": 1.89,
+          "player_points_under": 1.85,
           "player_rebounds_line": 2.5,
           "player_rebounds_over": 2.18,
           "player_rebounds_under": 1.63
@@ -2727,38 +2697,38 @@
         {
           "player": "Reed Sheppard",
           "player_assists_line": 3.5,
-          "player_assists_over": 2.32,
-          "player_assists_under": 1.56,
+          "player_assists_over": 2.28,
+          "player_assists_under": 1.58,
           "player_points_line": 10.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
+          "player_points_over": 1.77,
+          "player_points_under": 1.98,
           "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.85,
-          "player_rebounds_under": 1.89
+          "player_rebounds_over": 1.83,
+          "player_rebounds_under": 1.91
         },
         {
           "player": "Gui Santos",
           "player_assists_line": 2.5,
-          "player_assists_over": 1.66,
-          "player_assists_under": 2.14,
+          "player_assists_over": 1.68,
+          "player_assists_under": 2.1,
           "player_points_line": 10.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.77,
+          "player_points_over": 1.96,
+          "player_points_under": 1.78,
           "player_rebounds_line": 4.5,
-          "player_rebounds_over": 2.02,
-          "player_rebounds_under": 1.74
+          "player_rebounds_over": 2.06,
+          "player_rebounds_under": 1.71
         },
         {
           "player": "Marcus Smart",
           "player_assists_line": 4.5,
-          "player_assists_over": 2.34,
-          "player_assists_under": 1.56,
+          "player_assists_over": 2.36,
+          "player_assists_under": 1.55,
           "player_points_line": 10.5,
-          "player_points_over": 2,
-          "player_points_under": 1.76,
+          "player_points_over": 2.02,
+          "player_points_under": 1.74,
           "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.76,
-          "player_rebounds_under": 2
+          "player_rebounds_over": 1.72,
+          "player_rebounds_under": 2.04
         },
         {
           "player": "Brandon Williams",
@@ -2766,53 +2736,50 @@
           "player_assists_over": 2.4,
           "player_assists_under": 1.53,
           "player_points_line": 13.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2,
-          "player_rebounds_under": 1.76
+          "player_points_over": 1.76,
+          "player_points_under": 2
         },
         {
           "player": "Yaxel Lendeborg",
           "player_assists_line": 4.5,
-          "player_assists_over": 1.69,
-          "player_assists_under": 2.08,
+          "player_assists_over": 1.68,
+          "player_assists_under": 2.12,
           "player_points_line": 18.5,
           "player_points_over": 1.94,
-          "player_points_under": 1.8,
+          "player_points_under": 1.82,
           "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.83,
-          "player_rebounds_under": 1.91
+          "player_rebounds_over": 1.85,
+          "player_rebounds_under": 1.89
         },
         {
           "player": "Brandin Podziemski",
           "player_assists_line": 4.5,
-          "player_assists_over": 2.02,
-          "player_assists_under": 1.74,
+          "player_assists_over": 2.04,
+          "player_assists_under": 1.72,
           "player_points_line": 16.5,
           "player_points_over": 1.85,
           "player_points_under": 1.89,
           "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.89,
-          "player_rebounds_under": 1.85
+          "player_rebounds_over": 1.93,
+          "player_rebounds_under": 1.82
         },
         {
           "player": "Amen Thompson",
           "player_assists_line": 4.5,
-          "player_assists_over": 1.8,
-          "player_assists_under": 1.94,
+          "player_assists_over": 1.77,
+          "player_assists_under": 1.98,
           "player_points_line": 17.5,
           "player_points_over": 1.85,
           "player_points_under": 1.89,
           "player_rebounds_line": 7.5,
-          "player_rebounds_over": 1.83,
-          "player_rebounds_under": 1.91
+          "player_rebounds_over": 1.8,
+          "player_rebounds_under": 1.94
         },
         {
           "player": "Alperen Sengun",
           "player_assists_line": 7.5,
-          "player_assists_over": 2.1,
-          "player_assists_under": 1.68,
+          "player_assists_over": 2.08,
+          "player_assists_under": 1.69,
           "player_points_line": 22.5,
           "player_points_over": 1.82,
           "player_points_under": 1.93,
@@ -2823,11 +2790,11 @@
         {
           "player": "Jabari Smith Jr",
           "player_points_line": 15.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.89,
+          "player_points_over": 1.83,
+          "player_points_under": 1.91,
           "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.77,
-          "player_rebounds_under": 1.98
+          "player_rebounds_over": 1.8,
+          "player_rebounds_under": 1.94
         },
         {
           "player": "Charles Bassey",
@@ -2835,26 +2802,23 @@
           "player_points_over": 1.93,
           "player_points_under": 1.82,
           "player_rebounds_line": 8.5,
-          "player_rebounds_over": 1.72,
-          "player_rebounds_under": 2.04
+          "player_rebounds_over": 1.74,
+          "player_rebounds_under": 2.02
         },
         {
           "player": "Tari Eason",
           "player_points_line": 11.5,
-          "player_points_over": 1.98,
-          "player_points_under": 1.77,
+          "player_points_over": 2.02,
+          "player_points_under": 1.74,
           "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.74,
-          "player_rebounds_under": 2.02
+          "player_rebounds_over": 1.65,
+          "player_rebounds_under": 2.16
         },
         {
           "player": "Georges Niang",
           "player_points_line": 7.5,
           "player_points_over": 2.04,
-          "player_points_under": 1.72,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.89,
-          "player_rebounds_under": 1.85
+          "player_points_under": 1.72
         }
       ]
     },
