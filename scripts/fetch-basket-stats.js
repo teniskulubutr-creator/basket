@@ -74,6 +74,34 @@ const resolveLeague = (rawLeague, homeTeam, awayTeam) => {
   return rawLeague;
 };
 
+const calibrateStats = (stats, leagueName = '') => {
+  if (!stats) return null;
+  const lg = String(leagueName || '').toLowerCase();
+
+  // Sadece statik Avrupa verilerini güncel 2026-27 temposuna kalibre et
+  if (stats.source && !stats.source.startsWith('static')) return stats;
+
+  if (lg.includes('euroleague') && !lg.includes('women') && !lg.includes('kadin')) {
+    return {
+      ...stats,
+      ortg: Number((stats.ortg + 3.5).toFixed(1)),
+      drtg: Number((stats.drtg + 3.5).toFixed(1)),
+      pace: Number((stats.pace + 3.8).toFixed(1))
+    };
+  }
+
+  if (lg.includes('eurocup')) {
+    return {
+      ...stats,
+      ortg: Number((stats.ortg + 2.5).toFixed(1)),
+      drtg: Number((stats.drtg + 2.5).toFixed(1)),
+      pace: Number((stats.pace + 2.5).toFixed(1))
+    };
+  }
+
+  return stats;
+};
+
 const TEAM_STATS = {
   // --- NBL (Avustralya) — 2026-27 Gerçek Veriler (Pace: 82.9) ---
   "sydneykings": { ortg: 115.5, drtg: 105.9, pace: 82.9 },
@@ -386,10 +414,10 @@ function findTeamStats(rawName, standingsMap = {}, apiBasketMap = {}, leagueKey 
     }
   }
 
-  if (TEAM_STATS[n]) return { ...TEAM_STATS[n], source: 'static' };
+  if (TEAM_STATS[n]) return calibrateStats({ ...TEAM_STATS[n], source: 'static' }, leagueKey);
   for (const [k, v] of Object.entries(TEAM_STATS)) {
     if (Math.min(n.length, k.length) >= 5 && (n.includes(k) || k.includes(n))) {
-      return { ...v, source: 'static_fuzzy' };
+      return calibrateStats({ ...v, source: 'static_fuzzy' }, leagueKey);
     }
   }
 
