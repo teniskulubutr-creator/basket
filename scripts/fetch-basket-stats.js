@@ -9,6 +9,11 @@ const NBA_AVG_PACE = 99.2;
 const MAX_AB_ODDS_CALLS = Number(process.env.MAX_AB_ODDS_CALLS || 35); // Günlük API-Basketball kotasını koruma limiti
 const MAX_NBA_PROPS_CALLS = Number(process.env.MAX_NBA_PROPS_CALLS || 10); // The Odds API kredi tasarrufu
 
+const NCAA_DEFAULTS = {
+  basketball_ncaab: { ortg: 104.5, drtg: 104.5, pace: 68.5, source: 'ncaa_default' },
+  basketball_wncaab: { ortg: 96.0, drtg: 96.0, pace: 67.5, source: 'wncaa_default' }
+};
+
 const normName = s => String(s || '')
   .toLowerCase()
   .replace(/ı/g, 'i')
@@ -391,6 +396,11 @@ function findTeamStats(rawName, standingsMap = {}, apiBasketMap = {}, leagueKey 
       return { ...v, source: 'static_fuzzy' };
     }
   }
+
+  if (NCAA_DEFAULTS[leagueKey]) {
+    return { ...NCAA_DEFAULTS[leagueKey] };
+  }
+
   return null;
 }
 
@@ -642,7 +652,7 @@ async function fetchOdds(standingsMap, apiBasketMap) {
       let nbaPropsCalls = 0;
 
       for (const sp of toFetch) {
-        const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=eu&markets=h2h,spreads,totals&oddsFormat=decimal`;
+        const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=eu,uk&markets=h2h,spreads,totals&oddsFormat=decimal`;
         const res = await fetch(url);
         if (!res.ok) {
           console.warn(`The Odds API ${sp.key} HTTP ${res.status}`);
@@ -693,9 +703,13 @@ async function fetchOdds(standingsMap, apiBasketMap) {
             }
           }
 
+          const isNcaaDefault = hs.source === 'ncaa_default' || hs.source === 'wncaa_default';
           const fixedLeague = resolveLeague(sp.title, ev.home_team, ev.away_team);
-          teams[canonicalKey(ev.home_team)] = { name: ev.home_team, league: fixedLeague, ...hs };
-          teams[canonicalKey(ev.away_team)] = { name: ev.away_team, league: fixedLeague, ...as };
+
+          if (!isNcaaDefault) {
+            teams[canonicalKey(ev.home_team)] = { name: ev.home_team, league: fixedLeague, ...hs };
+            teams[canonicalKey(ev.away_team)] = { name: ev.away_team, league: fixedLeague, ...as };
+          }
 
           const props = (sp.key === 'basketball_nba' && nbaPropsCalls < MAX_NBA_PROPS_CALLS)
             ? (nbaPropsCalls++, await fetchPlayerProps(sp.key, ev.id))
@@ -721,8 +735,8 @@ async function fetchOdds(standingsMap, apiBasketMap) {
             awayOrtg: as.ortg,
             awayDrtg: as.drtg,
             awayPace: as.pace,
-            hasStats: true,
-            isSynthetic: false,
+            hasStats: !isNcaaDefault,
+            isSynthetic: isNcaaDefault,
             props
           });
         }
@@ -740,7 +754,7 @@ async function fetchOdds(standingsMap, apiBasketMap) {
 
   matches.sort((a, b) => new Date(a.commenceTime || 0) - new Date(b.commenceTime || 0));
 
-  const matchedCount = matches.length;
+  const matchedCount = matches.filter(m => m.hasStats).length;
   const oddsMatchedCount = matches.filter(m => m.ml1 || (m.totalLine !== null && m.totalLine > 100)).length;
   const unmatchedList = Array.from(unmatched).sort();
 
