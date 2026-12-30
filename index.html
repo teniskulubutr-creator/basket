@@ -443,11 +443,11 @@ function renderClvSummary() {
 // ==================== 1. LİG PROFİLLERİ ====================
 const LEAGUES = {
   NBA: { code: "NBA", name: "National Basketball Association (ABD)", periodType: "quarter", numPeriods: 4, periodMinutes: 12, avgPace: 99.2, avgOrtg: 115.3, hca: 2.4, periodWeights: [0.254, 0.252, 0.250, 0.244], baseStd: 17.5, otBaseProb: 0.062, avgOtPts: 21.5, b2bOrtg: -1.8, b2bDrtg: 1.1, injurySens: 1.00 },
-  EUROLEAGUE: { code: "EUROLEAGUE", name: "Turkish Airlines EuroLeague", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 71.2, avgOrtg: 113.5, hca: 3.3, periodWeights: [0.246, 0.248, 0.251, 0.255], baseStd: 13.5, otBaseProb: 0.058, avgOtPts: 18.2, b2bOrtg: -2.0, b2bDrtg: 1.3, injurySens: 1.15 },
+  EUROLEAGUE: { code: "EUROLEAGUE", name: "Turkish Airlines EuroLeague", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 74.8, avgOrtg: 116.5, hca: 3.3, periodWeights: [0.246, 0.248, 0.251, 0.255], baseStd: 13.5, otBaseProb: 0.058, avgOtPts: 18.2, b2bOrtg: -2.0, b2bDrtg: 1.3, injurySens: 1.15 },
   EL_WOMEN: { code: "EL_WOMEN", name: "EuroLeague Kadınlar", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 70.5, avgOrtg: 101.5, hca: 2.8, periodWeights: [0.248, 0.250, 0.252, 0.250], baseStd: 13.8, otBaseProb: 0.050, avgOtPts: 17.0, b2bOrtg: -2.1, b2bDrtg: 1.4, injurySens: 1.35 },
-  BSL: { code: "BSL", name: "Türkiye Sigorta Basketbol Süper Ligi", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 73.8, avgOrtg: 111.0, hca: 3.2, periodWeights: [0.248, 0.250, 0.250, 0.252], baseStd: 14.5, otBaseProb: 0.050, avgOtPts: 18.0, b2bOrtg: -1.7, b2bDrtg: 1.1, injurySens: 1.25 },
+  BSL: { code: "BSL", name: "Türkiye Sigorta Basketbol Süper Ligi", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 74.5, avgOrtg: 112.5, hca: 3.2, periodWeights: [0.248, 0.250, 0.250, 0.252], baseStd: 14.5, otBaseProb: 0.050, avgOtPts: 18.0, b2bOrtg: -1.7, b2bDrtg: 1.1, injurySens: 1.25 },
   WNBA: { code: "WNBA", name: "WNBA (ABD Kadınlar)", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 79.5, avgOrtg: 102.8, hca: 2.1, periodWeights: [0.253, 0.249, 0.251, 0.247], baseStd: 14.2, otBaseProb: 0.055, avgOtPts: 17.8, b2bOrtg: -2.2, b2bDrtg: 1.4, injurySens: 1.35 },
-  EUROCUP: { code: "EUROCUP", name: "BKT EuroCup", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 73.0, avgOrtg: 110.2, hca: 3.1, periodWeights: [0.247, 0.249, 0.251, 0.253], baseStd: 14.0, otBaseProb: 0.054, avgOtPts: 18.0, b2bOrtg: -1.9, b2bDrtg: 1.2, injurySens: 1.20 },
+  EUROCUP: { code: "EUROCUP", name: "BKT EuroCup", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 75.5, avgOrtg: 112.7, hca: 3.1, periodWeights: [0.247, 0.249, 0.251, 0.253], baseStd: 14.0, otBaseProb: 0.054, avgOtPts: 18.0, b2bOrtg: -1.9, b2bDrtg: 1.2, injurySens: 1.20 },
   ACB: { code: "ACB", name: "Liga Endesa (İspanya)", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 74.5, avgOrtg: 112.4, hca: 2.9, periodWeights: [0.245, 0.251, 0.250, 0.254], baseStd: 14.3, otBaseProb: 0.052, avgOtPts: 18.3, b2bOrtg: -1.7, b2bDrtg: 1.1, injurySens: 1.15 },
   BBL: { code: "BBL", name: "easyCredit BBL (Almanya)", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 74.0, avgOrtg: 111.5, hca: 2.9, periodWeights: [0.248, 0.250, 0.250, 0.252], baseStd: 14.4, otBaseProb: 0.052, avgOtPts: 18.2, b2bOrtg: -1.8, b2bDrtg: 1.1, injurySens: 1.20 },
   LBA: { code: "LBA", name: "Lega Basket Serie A (İtalya)", periodType: "quarter", numPeriods: 4, periodMinutes: 10, avgPace: 72.5, avgOrtg: 111.0, hca: 3.1, periodWeights: [0.246, 0.250, 0.251, 0.253], baseStd: 14.0, otBaseProb: 0.053, avgOtPts: 18.0, b2bOrtg: -1.8, b2bDrtg: 1.2, injurySens: 1.20 },
@@ -524,11 +524,11 @@ function calcFatigueDelta(team, isAway, league) {
   return { ortg, drtg, pace, notes };
 }
 
-function predictMatchOutcome(leagueCode, home, away, markets, isSynthetic = false) {
+function predictMatchOutcome(leagueCode, home, away, markets, isSynthetic = false, matchId = null) {
   const league = LEAGUES[leagueCode] || LEAGUES.NBA;
   const expPace = (ewma(home.seasonPace, home.recentPace) * ewma(away.seasonPace, away.recentPace)) / league.avgPace;
   const expTotal = (expPace / 100) * (ewma(home.seasonOrtg, home.recentOrtg) + ewma(away.seasonOrtg, away.recentOrtg));
-  return { league, homeName: home.name, awayName: away.name, isSynthetic, homeWinProb: 50, awayWinProb: 50, spread: league.hca, expPace, expH: expTotal / 2, expA: expTotal / 2, expTotal, otProb: 5, periodsExp: { FULL_TOTAL: expTotal }, notes: [], recs: [], simFull: [expTotal], fullLine: expTotal };
+  return { matchId, league, homeName: home.name, awayName: away.name, isSynthetic, homeWinProb: 50, awayWinProb: 50, spread: league.hca, expPace, expH: expTotal / 2, expA: expTotal / 2, expTotal, otProb: 5, periodsExp: { FULL_TOTAL: expTotal }, notes: [], recs: [], simFull: [expTotal], fullLine: expTotal };
 }
 
 // ==================== 5. ARAYÜZ RENDER & ETKİLEŞİMLER ====================
@@ -669,7 +669,7 @@ function renderMatchList() {
     const matched = isMatchStatsMatched(m);
     const clvObj = clvStore[m.id];
     return `
-      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2.5">
+      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2.5" data-card-match-id="${m.id}">
         <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span class="font-semibold text-orange-400">${m.time}</span>
           <div class="flex gap-1.5 flex-wrap justify-end">
@@ -731,7 +731,7 @@ function renderMatchList() {
           ...state.customInjuries.filter(x => x.team === "away")
         ]
       };
-      const res = predictMatchOutcome(m.league, hWithInj, aWithInj, m.markets, !!m.isSynthetic);
+      const res = predictMatchOutcome(m.league, hWithInj, aWithInj, m.markets, !!m.isSynthetic, m.id);
       renderAnalysisResult(res);
     });
   });
@@ -974,7 +974,6 @@ async function fetchEspnNbaStats() {
           const pFor = ppg > 150 ? ppg / gp : ppg;
           const pAg = oppg > 150 ? oppg / gp : oppg;
           const estTotal = pFor + pAg;
-          // YENİ: Sabit 99.2 yerine takımın hücum+savunma toplamına göre dinamik tempo
           const leagueAvgTotal = (l.avgPace / 100) * (l.avgOrtg * 2);
           const dynPace = Number((l.avgPace * Math.max(0.90, Math.min(1.12, estTotal / leagueAvgTotal))).toFixed(1));
           const scale = 100 / dynPace;
@@ -1045,7 +1044,7 @@ async function fetchLiveEspnScoreboard() {
           const lineGuess = (m.totalLine != null && Number(m.totalLine) > 100) ? Number(m.totalLine) : null;
           const ts = m.commenceTime ? Date.parse(m.commenceTime) : null;
           return {
-            id: m.id || `stat-${idx}`, league: state.activeLeague, ts,
+            id: m.id || `stat-${state.activeLeague}-${idx}`, league: state.activeLeague, ts,
             time: ts ? new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
             hasStats: hasReal, isSynthetic: !hasReal && !!m.isSynthetic, homeScore: m.homeScore ?? null, awayScore: m.awayScore ?? null,
             props: Array.isArray(m.props) ? m.props : [],
@@ -1066,7 +1065,7 @@ async function fetchLiveEspnScoreboard() {
               seasonPace: aPace, recentPace: aRecPace,
               seasonOrtg: aO, recentOrtg: Number(m.awayRecentOrtg ?? aJson?.recentOrtg ?? aO),
               seasonDrtg: aD, recentDrtg: Number(m.awayRecentDrtg ?? aJson?.recentDrtg ?? aD),
-              efg: Number(m.awayEfg ?? aJson?.efg ?? 0.52), oppEfg: Number(m.awayOppEfg ?? hJson?.oppEfg ?? 0.52),
+              efg: Number(m.awayEfg ?? aJson?.efg ?? 0.52), oppEfg: Number(m.awayOppEfg ?? aJson?.oppEfg ?? 0.52),
               tov: Number(m.awayTov ?? aJson?.tov ?? 0.14), oppTov: Number(m.awayOppTov ?? aJson?.oppTov ?? 0.14),
               orb: Number(m.awayOrb ?? aJson?.orb ?? 0.25), drb: Number(m.awayDrb ?? aJson?.drb ?? 0.75),
               ftr: Number(m.awayFtr ?? aJson?.ftr ?? 0.25), oppFtr: Number(m.awayOppFtr ?? aJson?.oppFtr ?? 0.25),
@@ -1074,6 +1073,7 @@ async function fetchLiveEspnScoreboard() {
               injuries: Array.isArray(m.awayInjuries) ? m.awayInjuries : []
             },
             markets: [
+              ...(Number(m.ml1) > 1 && Number(m.ml2) > 1 ? [{ type: "ML", home: Number(m.ml1), away: Number(m.ml2) }] : []),
               { type: "FULL_TOTAL", line: lineGuess, over: hasRealOdds ? Number(m.overOdds) : null, under: hasRealOdds ? Number(m.underOdds) : null, real: hasRealOdds },
               { type: "1H_TOTAL", line: lineGuess != null ? Math.round(lineGuess * 0.5) + 0.5 : null, over: null, under: null, real: false }
             ]
@@ -1326,7 +1326,7 @@ window.addEventListener("DOMContentLoaded", () => {
     state.activeLeague = lCode;
     renderLeaguePills();
     renderLeagueHeader();
-    const res = predictMatchOutcome(lCode, home, away, markets, false);
+    const res = predictMatchOutcome(lCode, home, away, markets, false, null);
     switchTab("matches");
     renderAnalysisResult(res);
     showToast("Bilimsel maç tahmini oluşturuldu!");
@@ -1391,7 +1391,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   state.activeLeague = 'NBA';
 
-  predictMatchOutcome = (code, home, away, markets = [], synthetic = false) => {
+  predictMatchOutcome = (code, home, away, markets = [], synthetic = false, matchId = null) => {
     const l = LEAGUES[code] || LEAGUES.NBA;
     const regress = (val, mean, weight = 0.82) => mean + (val - mean) * weight;
 
@@ -1451,7 +1451,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const ml = markets.find(m => m.type === 'ML' && m.home > 1 && m.away > 1);
     const full = markets.find(m => m.type === 'FULL_TOTAL');
-    const marketWeight = synthetic ? 0.90 : 0.60;
+    const marketWeight = synthetic ? 0.90 : 0.65;
 
     if (ml) {
       const [pm] = devigTwoWay(ml.home, ml.away);
@@ -1460,18 +1460,18 @@ window.addEventListener("DOMContentLoaded", () => {
       spread = marketWeight * inv(pm) * sigM + (1 - marketWeight) * spread;
     }
 
-    // YENİ: Adaptif Hibrit Ağırlık Kalibrasyonu (±3.5 ve ±5.0 sayı sapmalarında ham modele daha fazla ağırlık)
+    // DÜZELTİLDİ: Sapma büyüdüğünde kendi eksik/statik tahminine değil, büroya daha fazla güven (sahte Alt/Üst sinyallerini engelle)
     if (full && full.real !== false && full.line > 0) {
-      const diffLine = total - full.line; // Pozitif = Model > Büro (Üst yönlü)
+      const diffLine = total - full.line;
       const absDiff = Math.abs(diffLine);
       let totMarketW = marketWeight;
       if (!synthetic) {
         if (absDiff >= 5.0) {
-          totMarketW = 0.45;
-          notes.push(`🔥 Çok Yüksek Sapma (${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı): Büro ağırlığı %45'e düşürüldü`);
+          totMarketW = 0.78;
+          notes.push(`⚠️ Yüksek Sapma (${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı): Büro ağırlığı %78'e çıkarıldı (eksik/statik veri koruması)`);
         } else if (absDiff >= 3.5) {
-          totMarketW = 0.52;
-          notes.push(`⚡ Yüksek Güvenli Sapma (${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı): Büro ağırlığı %52'ye düşürüldü`);
+          totMarketW = 0.72;
+          notes.push(`⚡ Orta-Yüksek Sapma (${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı): Büro ağırlığı %72'ye çıkarıldı`);
         } else if (absDiff >= 2.0) {
           notes.push(`Büro baremi (${full.line}) ile ham model (${total.toFixed(1)}) farkı: ${diffLine > 0 ? '+' : ''}${diffLine.toFixed(1)} sayı`);
         }
@@ -1481,7 +1481,6 @@ window.addEventListener("DOMContentLoaded", () => {
       notes.push('Takım verisi ve büro oranı yok: barem lig ortalaması + saha avantajıyla üretildi.');
     }
 
-    // YENİ: NCAA (2 devreli lig) için ayrı İlk Yarı (1Y) kartı üretmeden tek net 1. Devre / 2. Devre gösterimi
     const share = { FULL_TOTAL: [1.0, 1.0] };
     if (l.periodType !== 'half') {
       share['1H_TOTAL'] = [0.495, 0.70];
@@ -1528,6 +1527,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const pH = Phi(spread / sigM) * 100;
     return {
+      matchId,
       league: l,
       homeName: home.name,
       awayName: away.name,
@@ -1581,8 +1581,9 @@ window.addEventListener("DOMContentLoaded", () => {
   renderMatchList = () => {
     baseRender();
     document.querySelectorAll('.btn-analyze-match').forEach(btn => {
-      const card = btn.closest('.rounded-2xl');
+      const card = btn.closest('[data-card-match-id]');
       if (!card || card.querySelector('[data-ek-odds-btn]')) return;
+      const matchId = card.dataset.cardMatchId;
       const b = document.createElement('button');
       b.dataset.ekOddsBtn = '1';
       b.className = 'w-full py-2 rounded-xl border border-emerald-500/40 text-emerald-300 text-xs font-bold mt-1.5';
@@ -1592,14 +1593,14 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!v) return;
         const [h, a, line, over, under] = v.trim().split(/\s+/).map(num);
         if (!(h > 1 && a > 1)) return showToast('Oranlar okunamadı.');
-        const m = state.matches.find(x => x.id === btn.dataset.matchId);
-        if (!m) return showToast('Maç bulunamadı.');
+        const m = state.matches.find(x => x.id === matchId);
+        if (!m) return showToast('Maç bulunamadı (liste yenilenmiş olabilir).');
         m.markets = [{ type: 'ML', home: h, away: a }];
         if (line > 0 && over > 1 && under > 1) {
           m.markets.push({ type: 'FULL_TOTAL', line, over, under, real: true });
         }
         renderMatchList();
-        renderAnalysisResult(predictMatchOutcome(m.league, m.home, m.away, m.markets, m.isSynthetic));
+        renderAnalysisResult(predictMatchOutcome(m.league, m.home, m.away, m.markets, m.isSynthetic, m.id));
       };
       card.appendChild(b);
     });
@@ -1775,7 +1776,6 @@ window.addEventListener("DOMContentLoaded", () => {
         reasons.push('Yüksek faul sayısı (serbest atıştan ek sayı)');
       }
 
-      // YENİ: 2. Yarı Şut Regresyonu vs. İkinci Şans Baskısı Kontrolü
       const extremeShooting = (h3p >= 45 || a3p >= 45 || hFg >= 54 || aFg >= 54);
       const totalOrb = (hOrb || 0) + (aOrb || 0);
       const totalFouls = (hFoul || 0) + (aFoul || 0);
@@ -1973,9 +1973,10 @@ window.addEventListener("DOMContentLoaded", () => {
     const minEv = parseFloat(document.getElementById("inMinEv")?.value || "0.03");
     const isTrMode = minEv < 0;
 
-    const m = (state.matches || []).find(
-      x => x.home?.name === res.homeName && x.away?.name === res.awayName
-    );
+    // DÜZELTİLDİ: İsim yerine doğrudan matchId ile eşleştirme
+    const m = res.matchId
+      ? (state.matches || []).find(x => x.id === res.matchId)
+      : (state.matches || []).find(x => x.home?.name === res.homeName && x.away?.name === res.awayName);
     const ml = m?.markets?.find(x => x.type === "ML" && x.home > 1 && x.away > 1);
     const full = m?.markets?.find(x => x.type === "FULL_TOTAL" && x.real && x.over > 1 && x.under > 1);
 
