@@ -3,7 +3,7 @@ name: Basketbol Stats & Fixtures Guncelle
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '0 */4 * * *'
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
       - name: Node.js kur
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22'
 
       - name: Veriyi guncelle (stats.json)
         env:
