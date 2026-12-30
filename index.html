@@ -333,7 +333,7 @@
         </div>
         <div class="flex items-center gap-2">
           <div class="flex-1"><label class="text-[11px] text-slate-400">Toplam Kasa (TL / Birim)</label><input id="inBankroll" type="number" value="10000" step="500" class="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white" /></div>
-          <div class="w-32"><label class="text-[11px] text-slate-400">Min. EV Eşiği</label><select id="inMinEv" class="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-sm font-bold text-white"><option value="0.02">%2.0</option><option value="0.03" selected>%3.0</option><option value="0.05">%5.0</option></select></div>
+          <div class="w-40"><label class="text-[11px] text-slate-400">Min. EV Eşiği</label><select id="inMinEv" class="w-full mt-1 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-sm font-bold text-white"><option value="0.02">%2.0</option><option value="0.03" selected>%3.0</option><option value="0.05">%5.0</option><option value="-0.15">TR Modu (En İyi 1)</option></select></div>
         </div>
       </div>
       <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
@@ -1929,6 +1929,74 @@ window.addEventListener("DOMContentLoaded", () => {
   } else {
     init();
   }
+})();
+</script>
+<script>
+// ==================== 9. TR MODU & BÜRO MARJI GÖSTERGESİ ====================
+(() => {
+  const _origRender = window.renderAnalysisResult;
+  window.renderAnalysisResult = function(res) {
+    if (typeof _origRender === "function") _origRender(res);
+    const vb = document.getElementById("resValueBets");
+    if (!vb || !res || res.isSynthetic) return;
+
+    const minEv = parseFloat(document.getElementById("inMinEv")?.value || "0.03");
+    const isTrMode = minEv < 0;
+
+    const m = (state.matches || []).find(
+      x => x.home?.name === res.homeName && x.away?.name === res.awayName
+    );
+    const ml = m?.markets?.find(x => x.type === "ML" && x.home > 1 && x.away > 1);
+    const full = m?.markets?.find(x => x.type === "FULL_TOTAL" && x.real && x.over > 1 && x.under > 1);
+
+    let marginHtml = "";
+    if (ml) {
+      const mlMargin = ((1 / ml.home + 1 / ml.away) - 1) * 100;
+      marginHtml += `<span>MS Marjı: <strong class="${mlMargin > 8 ? 'text-rose-400' : 'text-amber-300'}">%${mlMargin.toFixed(1)}</strong></span>`;
+    }
+    if (full) {
+      const totMargin = ((1 / full.over + 1 / full.under) - 1) * 100;
+      marginHtml += `<span>Ü/A Marjı: <strong class="${totMargin > 8 ? 'text-rose-400' : 'text-amber-300'}">%${totMargin.toFixed(1)}</strong></span>`;
+    }
+
+    if (marginHtml) {
+      const bar = document.createElement("div");
+      bar.className = "flex items-center justify-between text-[11px] bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-1.5 mb-2 text-slate-300";
+      bar.innerHTML = `<span>📊 Büro Kesintisi:</span><div class="flex gap-3">${marginHtml}</div>`;
+      vb.prepend(bar);
+    }
+
+    if (isTrMode && (!res.recs || res.recs.length === 0)) {
+      const candidates = [];
+      const pH = res.homeWinProb / 100;
+      const pA = res.awayWinProb / 100;
+      if (ml) {
+        candidates.push({ label: `MS 1 (${res.homeName})`, odds: ml.home, prob: pH, ev: (pH * ml.home - 1) * 100 });
+        candidates.push({ label: `MS 2 (${res.awayName})`, odds: ml.away, prob: pA, ev: (pA * ml.away - 1) * 100 });
+      }
+      if (full && Array.isArray(res.simFull) && res.simFull.length > 0) {
+        const pOver = res.simFull.filter(v => v > full.line).length / res.simFull.length;
+        const pUnder = 1 - pOver;
+        candidates.push({ label: `${full.line} ÜST`, odds: full.over, prob: pOver, ev: (pOver * full.over - 1) * 100 });
+        candidates.push({ label: `${full.line} ALT`, odds: full.under, prob: pUnder, ev: (pUnder * full.under - 1) * 100 });
+      }
+      if (candidates.length > 0) {
+        candidates.sort((a, b) => b.ev - a.ev);
+        const best = candidates[0];
+        const card = document.createElement("div");
+        card.className = "rounded-xl bg-amber-500/15 border border-amber-500/40 p-3 mt-2 space-y-1";
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-amber-300">🇹🇷 TR Modu • En Mantıklı Seçim</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-slate-300">Sabit %1 Kasa</span>
+          </div>
+          <div class="text-xs text-white font-bold">${best.label} <span class="text-amber-300">@ ${best.odds.toFixed(2)}</span></div>
+          <div class="text-[11px] text-slate-300">Olasılık: <b>%${(best.prob * 100).toFixed(1)}</b> • Gerçek EV: <strong class="${best.ev >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${best.ev >= 0 ? '+' : ''}${best.ev.toFixed(1)}%</strong></div>
+        `;
+        vb.appendChild(card);
+      }
+    }
+  };
 })();
 </script>
 </body>
