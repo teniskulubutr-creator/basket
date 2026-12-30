@@ -7,6 +7,7 @@ const OUT_FILE = 'stats.json';
 const LIVE_FILE = 'live.json';
 const NBA_AVG_PACE = 99.2;
 const MAX_AB_ODDS_CALLS = Number(process.env.MAX_AB_ODDS_CALLS || 35); // Günlük API-Basketball kotasını koruma limiti
+const MAX_NBA_PROPS_CALLS = Number(process.env.MAX_NBA_PROPS_CALLS || 10); // The Odds API kredi tasarrufu
 
 const normName = s => String(s || '')
   .toLowerCase()
@@ -522,7 +523,7 @@ async function fetchPlayerProps(sportKey, eventId) {
   }
 }
 
-async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs) {
+async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs, unmatched) {
   const fixtures = [];
   if (!BASKET_API_KEY) return fixtures;
 
@@ -556,7 +557,11 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPa
 
           const hs = findTeamStats(homeName, standingsMap, apiBasketMap, lg.name);
           const as = findTeamStats(awayName, standingsMap, apiBasketMap, lg.name);
-          if (!(hs && as)) continue;
+          if (!(hs && as)) {
+            if (!hs) unmatched.add(`ab-${lg.name}: ${homeName}`);
+            if (!as) unmatched.add(`ab-${lg.name}: ${awayName}`);
+            continue;
+          }
 
           let abOdds = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
           if (oddsCalls < MAX_AB_ODDS_CALLS && g?.id) {
@@ -610,6 +615,7 @@ async function fetchOdds(standingsMap, apiBasketMap) {
   }
 
   let matches = [];
+  const unmatched = new Set();
 
   if (API_KEY) {
     console.log('Aktif basketbol ligleri aliniyor...');
@@ -633,6 +639,8 @@ async function fetchOdds(standingsMap, apiBasketMap) {
       });
       const toFetch = (selected.length ? selected : basketSports).slice(0, 25);
 
+      let nbaPropsCalls = 0;
+
       for (const sp of toFetch) {
         const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(API_KEY)}&regions=eu&markets=h2h,spreads,totals&oddsFormat=decimal`;
         const res = await fetch(url);
@@ -645,7 +653,11 @@ async function fetchOdds(standingsMap, apiBasketMap) {
         for (const ev of events.slice(0, 15)) {
           const hs = findTeamStats(ev.home_team, standingsMap, apiBasketMap, sp.key);
           const as = findTeamStats(ev.away_team, standingsMap, apiBasketMap, sp.key);
-          if (!(hs && as)) continue;
+          if (!(hs && as)) {
+            if (!hs) unmatched.add(`${sp.key}: ${ev.home_team}`);
+            if (!as) unmatched.add(`${sp.key}: ${ev.away_team}`);
+            continue;
+          }
 
           const bm = (ev.bookmakers && ev.bookmakers[0]) || null;
           let ml1 = null, ml2 = null;
@@ -685,7 +697,9 @@ async function fetchOdds(standingsMap, apiBasketMap) {
           teams[canonicalKey(ev.home_team)] = { name: ev.home_team, league: fixedLeague, ...hs };
           teams[canonicalKey(ev.away_team)] = { name: ev.away_team, league: fixedLeague, ...as };
 
-          const props = sp.key === 'basketball_nba' ? await fetchPlayerProps(sp.key, ev.id) : [];
+          const props = (sp.key === 'basketball_nba' && nbaPropsCalls < MAX_NBA_PROPS_CALLS)
+            ? (nbaPropsCalls++, await fetchPlayerProps(sp.key, ev.id))
+            : [];
 
           matches.push({
             id: `auto-${ev.id}`,
@@ -721,23 +735,30 @@ async function fetchOdds(standingsMap, apiBasketMap) {
   }
 
   const existingPairs = new Set(matches.map(m => `${canonicalKey(m.homeTeam)}-${canonicalKey(m.awayTeam)}`));
-  const abFixtures = await fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs);
+  const abFixtures = await fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPairs, unmatched);
   matches.push(...abFixtures);
 
   matches.sort((a, b) => new Date(a.commenceTime || 0) - new Date(b.commenceTime || 0));
 
   const matchedCount = matches.length;
   const oddsMatchedCount = matches.filter(m => m.ml1 || (m.totalLine !== null && m.totalLine > 100)).length;
+  const unmatchedList = Array.from(unmatched).sort();
+
+  if (unmatchedList.length) {
+    console.log(`Eslesmeyen takimlar (${unmatchedList.length}):`, unmatchedList.slice(0, 20).join(' | '));
+  }
 
   fs.writeFileSync(OUT_FILE, JSON.stringify({
     updatedAt: new Date().toISOString(),
     count: matches.length,
     matchedCount,
     oddsMatchedCount,
+    unmatchedCount: unmatchedList.length,
+    unmatched: unmatchedList,
     teams,
     matches
   }, null, 2));
-  console.log(`Toplam ${matches.length} mac (${matchedCount} ist. eslesen, ${oddsMatchedCount} oranli) ${OUT_FILE} dosyasina yazildi.`);
+  console.log(`Toplam ${matches.length} mac (${matchedCount} ist. eslesen, ${oddsMatchedCount} oranli, ${unmatchedList.length} eslesmeyen) ${OUT_FILE} dosyasina yazildi.`);
 }
 
 async function main() {
