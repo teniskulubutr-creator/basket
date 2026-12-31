@@ -24,6 +24,9 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           API_BASKETBALL_KEY: ${{ secrets.API_BASKETBALL_KEY }}
+          ENABLE_API_BASKETBALL: 'true'
+          MAX_AB_ODDS_CALLS: '80'
+          MAX_NBA_PROPS_CALLS: '10'
         run: node scripts/fetch-basket-stats.js
 
       - name: stats.json commit & push
@@ -32,4 +35,4 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           [ -f stats.json ] && git add stats.json
           [ -f live.json ] && git add live.json
-          git diff --cached --quiet || (git commit -m "chore: update basket stats.json" && git push)
+          git diff --cached --quiet || (git commit -m "chore: update basket stats.json" && git pull --rebase && git push)
