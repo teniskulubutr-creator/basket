@@ -1,73 +1,73 @@
 {
-  "updatedAt": "2026-12-31T19:27:40.575Z",
+  "updatedAt": "2026-12-31T20:29:17.793Z",
   "events": [
     {
       "id": "401910226",
       "league": "NBA",
-      "state": "in",
-      "detail": "10:02 - 3rd",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Charlotte Hornets",
       "awayTeam": "San Antonio Spurs",
       "homeOrtg": 106.5,
       "homeDrtg": 109,
       "awayOrtg": 116.5,
       "awayDrtg": 105.8,
-      "scoreH": 60,
-      "scoreA": 55,
-      "period": 3,
-      "remMin": 10,
+      "scoreH": 93,
+      "scoreA": 115,
+      "period": 4,
+      "remMin": 12,
       "totalLine": 224.5
     },
     {
       "id": "401910227",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/31 - 3:00 PM EST",
+      "state": "in",
+      "detail": "3:44 - 1st",
       "homeTeam": "Atlanta Hawks",
       "awayTeam": "Milwaukee Bucks",
       "homeOrtg": 114.3,
       "homeDrtg": 113,
       "awayOrtg": 109.4,
       "awayDrtg": 120.5,
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 20,
+      "scoreA": 17,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 229.5
+      "remMin": 3.7,
+      "totalLine": 224.5
     },
     {
       "id": "401910228",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/31 - 3:00 PM EST",
+      "state": "in",
+      "detail": "3:35 - 1st",
       "homeTeam": "Cleveland Cavaliers",
       "awayTeam": "LA Clippers",
       "homeOrtg": 116.6,
       "homeDrtg": 117.9,
       "awayOrtg": 109.5,
       "awayDrtg": 117.2,
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 26,
+      "scoreA": 18,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 229.5
+      "remMin": 3.6,
+      "totalLine": 224.5
     },
     {
       "id": "401910229",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/31 - 3:00 PM EST",
+      "state": "in",
+      "detail": "3:52 - 1st",
       "homeTeam": "Indiana Pacers",
       "awayTeam": "Orlando Magic",
       "homeOrtg": 114.6,
       "homeDrtg": 114.2,
       "awayOrtg": 109.1,
       "awayDrtg": 108.6,
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 12,
+      "scoreA": 20,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 216.5
+      "remMin": 3.9,
+      "totalLine": 224.5
     },
     {
       "id": "401910230",
@@ -84,7 +84,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 230.5
+      "totalLine": 229.5
     },
     {
       "id": "401910231",
@@ -152,7 +152,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 213.5
+      "totalLine": 212.5
     }
   ]
 }
