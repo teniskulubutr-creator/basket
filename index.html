@@ -1071,7 +1071,7 @@ async function fetchLiveEspnScoreboard() {
           const ts = m.commenceTime ? Date.parse(m.commenceTime) : null;
           return {
             id: m.id || `stat-${state.activeLeague}-${idx}`, league: state.activeLeague, ts,
-            refBook: m.refBook || null,
+            refBook: m.refBook || (String(m.id || '').startsWith('ab-') ? 'API-Basketball' : null),
             time: ts ? new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
             hasStats: hasReal, isSynthetic: !hasReal && !!m.isSynthetic, homeScore: m.homeScore ?? null, awayScore: m.awayScore ?? null,
             props: Array.isArray(m.props) ? m.props : [],
@@ -1371,7 +1371,7 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script>
-// ==================== 8. COURTSCI EK MODÜLÜ (SHARP DE-VIG, BLOWOUT SÖNÜMLEME, ADAPTİF AĞIRLIK & CANLI REGRESYON) ====================
+// ==================== 8. COURTSCI EK MODÜLÜ (API-BASKETBALL + THE ODDS API, SHARP DE-VIG & CANLI REGRESYON) ====================
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -1632,29 +1632,132 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  const KEYS = {
+  // The Odds API'nin kesin desteklediği ligler (404 almamak için)
+  const ODDS_API_KEYS = {
     NBA: 'basketball_nba',
     EUROLEAGUE: 'basketball_euroleague',
-    EUROCUP: 'basketball_eurocup',
-    BSL: 'basketball_turkey_bsl',
-    ACB: 'basketball_spain_acb',
-    BBL: 'basketball_germany_bbl',
-    LBA: 'basketball_italy_lega_a',
-    LNB: 'basketball_france_lnb',
     NBL: 'basketball_nbl',
-    KBL: 'basketball_south_korea_kbl',
-    CBA: 'basketball_china_cba',
     WNBA: 'basketball_wnba',
-    NCAA_M: 'basketball_ncaab'
+    NCAA_M: 'basketball_ncaab',
+    ACB: 'basketball_spain_acb',
+    LBA: 'basketball_italy_lega_a'
   };
+
+  // API-Basketball (API-Sports) Lig ID'leri (Ücretli plan ile tümü güncel)
+  const API_BASKET_LEAGUES = {
+    NBA: 12,
+    EUROLEAGUE: 120,
+    EUROCUP: 194,
+    BSL: 104,
+    ACB: 117,
+    BBL: 40,
+    LBA: 52,
+    LNB: 2,
+    ABA: 198,
+    KBL: 23,
+    NBL: 1,
+    CBA: 19,
+    WNBA: 13
+  };
+
+  async function fetchOddsFromApiBasketball(L, apiKey) {
+    const leagueId = API_BASKET_LEAGUES[L];
+    if (!leagueId) throw new Error(`${L} için API-Basketball ID tanımlı değil`);
+
+    const l = LEAGUES[L] || LEAGUES.NBA;
+    const today = new Date().toISOString().slice(0, 10);
+    const url = `https://v1.basketball.api-sports.io/games?league=${leagueId}&date=${today}&timezone=Europe/Istanbul`;
+
+    const res = await fetch(url, {
+      headers: { 'x-apisports-key': apiKey },
+      cache: 'no-store'
+    });
+    if (!res.ok) throw new Error(`API-Basketball HTTP ${res.status}`);
+    const json = await res.json();
+    const games = json.response || [];
+    if (!games.length) throw new Error(`${L} için bugün API-Basketball'da maç yok`);
+
+    const oddsMap = {};
+    await Promise.all(games.slice(0, 10).map(async g => {
+      try {
+        const oRes = await fetch(`https://v1.basketball.api-sports.io/odds?game=${g.id}`, {
+          headers: { 'x-apisports-key': apiKey },
+          cache: 'no-store'
+        });
+        if (!oRes.ok) return;
+        const oJson = await oRes.json();
+        const bmList = oJson.response?.[0]?.bookmakers || [];
+        const bm = bmList.find(b => /pinnacle|bet365|unibet/i.test(b.name)) || bmList[0];
+        if (!bm) return;
+        const bets = bm.bets || [];
+        const mlBet = bets.find(b => /home\/away|moneyline|winner/i.test(b.name));
+        const totBet = bets.find(b => /over\/under/i.test(b.name));
+        const parsed = { refBook: bm.name };
+        if (mlBet?.values) {
+          const hVal = mlBet.values.find(v => /^home$/i.test(v.value));
+          const aVal = mlBet.values.find(v => /^away$/i.test(v.value));
+          if (hVal && aVal) { parsed.ml1 = Number(hVal.odd); parsed.ml2 = Number(aVal.odd); }
+        }
+        if (totBet?.values) {
+          const overV = totBet.values.find(v => /^over\s+/i.test(v.value));
+          if (overV) {
+            const lineMatch = overV.value.match(/[\d.]+/);
+            const line = lineMatch ? Number(lineMatch[0]) : null;
+            const underV = totBet.values.find(v => v.value === `Under ${line}`);
+            if (line && underV) {
+              parsed.line = line;
+              parsed.over = Number(overV.odd);
+              parsed.under = Number(underV.odd);
+            }
+          }
+        }
+        oddsMap[g.id] = parsed;
+      } catch (e) {}
+    }));
+
+    return games.filter(g => isUpcomingTs(g.timestamp)).map(g => {
+      const hName = g.teams?.home?.name || 'Ev Sahibi';
+      const aName = g.teams?.away?.name || 'Deplasman';
+      const stH = findBasketTeam(hName);
+      const stA = findBasketTeam(aName);
+      const hasRealStats = !!(stH && stA);
+      const od = oddsMap[g.id] || {};
+      const markets = [];
+      if (od.ml1 > 1 && od.ml2 > 1) markets.push({ type: 'ML', home: od.ml1, away: od.ml2 });
+      if (od.line > 100 && od.over > 1 && od.under > 1) {
+        markets.push({ type: 'FULL_TOTAL', line: od.line, over: od.over, under: od.under, real: true });
+      }
+      return {
+        id: `ab-${g.id}`,
+        league: L,
+        ts: g.timestamp ? g.timestamp * 1000 : null,
+        refBook: od.refBook || 'API-Basketball',
+        hasStats: hasRealStats,
+        isSynthetic: !hasRealStats,
+        markets,
+        props: [],
+        home: stH ? { ...team(hName, L), seasonPace: Number(stH.pace ?? l.avgPace), recentPace: Number(stH.recentPace ?? stH.pace ?? l.avgPace), seasonOrtg: Number(stH.ortg ?? l.avgOrtg), recentOrtg: Number(stH.recentOrtg ?? stH.ortg ?? l.avgOrtg), seasonDrtg: Number(stH.drtg ?? l.avgOrtg), recentDrtg: Number(stH.recentDrtg ?? stH.drtg ?? l.avgOrtg) } : team(hName, L),
+        away: stA ? { ...team(aName, L), seasonPace: Number(stA.pace ?? l.avgPace), recentPace: Number(stA.recentPace ?? stA.pace ?? l.avgPace), seasonOrtg: Number(stA.ortg ?? l.avgOrtg), recentOrtg: Number(stA.recentOrtg ?? stA.ortg ?? l.avgOrtg), seasonDrtg: Number(stA.drtg ?? l.avgOrtg), recentDrtg: Number(stA.recentDrtg ?? stA.drtg ?? l.avgOrtg) } : team(aName, L),
+        time: new Date((g.timestamp || 0) * 1000).toLocaleString('tr-TR', {
+          day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'
+        }) + ' TSİ'
+      };
+    });
+  }
 
   async function fetchOdds() {
     const L = state.activeLeague;
+    const provider = $('ekProvider')?.value || 'apibasketball';
     const key = $('ekKey')?.value.trim();
-    if (!KEYS[L]) return showToast('Bu lig için otomatik oran yok; karttan elle gir.');
-    if (!key) return showToast('API anahtarını gir.');
+
+    if (!key) {
+      showToast('API anahtarı girilmedi; stats.json yükleniyor...');
+      return fetchLiveEspnScoreboard();
+    }
+
     try {
       localStorage.setItem('ek_key', key);
+      localStorage.setItem('ek_provider', provider);
 
       if (Object.keys(JSON_BASKET_TEAMS).length === 0) {
         try {
@@ -1666,7 +1769,17 @@ window.addEventListener("DOMContentLoaded", () => {
         } catch (e) {}
       }
 
-      const r = await fetch(`https://api.the-odds-api.com/v4/sports/${KEYS[L]}/odds/?apiKey=${encodeURIComponent(key)}&regions=eu&markets=h2h,spreads,totals`, { cache: 'no-store' });
+      if (provider === 'apibasketball' || !ODDS_API_KEYS[L]) {
+        showToast(`${L} oranları API-Basketball'dan çekiliyor...`);
+        const list = await fetchOddsFromApiBasketball(L, key);
+        state.matches = [...list, ...state.matches.filter(m => m.league !== L)];
+        renderMatchList();
+        const withOdds = list.filter(m => m.markets.length > 0).length;
+        return showToast(`${list.length} maç yüklendi (${withOdds} maçta oran var).`);
+      }
+
+      showToast(`${L} oranları The Odds API'den çekiliyor...`);
+      const r = await fetch(`https://api.the-odds-api.com/v4/sports/${ODDS_API_KEYS[L]}/odds/?apiKey=${encodeURIComponent(key)}&regions=eu&markets=h2h,spreads,totals`, { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
       const l = LEAGUES[L] || LEAGUES.NBA;
@@ -1961,7 +2074,11 @@ window.addEventListener("DOMContentLoaded", () => {
       </div>
       <details class="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-xs space-y-2">
         <summary class="font-bold text-emerald-300">Canlı olasılık &amp; gerçek oran</summary>
-        <input id="ekKey" placeholder="The Odds API anahtarı" class="${c}">
+        <select id="ekProvider" class="${c}">
+          <option value="apibasketball">API-Basketball (API-Sports • Ücretli Anahtar)</option>
+          <option value="oddsapi">The Odds API (Sadece NBA/EL/NBL/ACB/LBA)</option>
+        </select>
+        <input id="ekKey" placeholder="Seçili servisin API anahtarını girin" class="${c}">
         <button id="ekOdds" class="${c}">Bu ligin oranlarını çek</button>
         <button id="ekList" class="${c}">ESPN canlı maçları getir</button>
         <select id="ekSel" class="${c}"></select>
@@ -1969,7 +2086,10 @@ window.addEventListener("DOMContentLoaded", () => {
         <div id="ekOut" class="text-sm"></div>
         <div id="ekStats" class="text-slate-400"></div>
       </details>`);
-    try { $('ekKey').value = localStorage.getItem('ek_key') || ''; } catch (e) {}
+    try {
+      $('ekKey').value = localStorage.getItem('ek_key') || '';
+      $('ekProvider').value = localStorage.getItem('ek_provider') || 'apibasketball';
+    } catch (e) {}
     $('ekOnlyMatched').onclick = () => {
       ONLY_MATCHED_STATS = !ONLY_MATCHED_STATS;
       $('ekOnlyMatched').textContent = ONLY_MATCHED_STATS ? 'Sadece Eşleşen' : 'Tümü';
