@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-31T18:35:58.994Z",
+  "updatedAt": "2026-12-31T19:27:40.575Z",
   "events": [
     {
       "id": "401910226",
       "league": "NBA",
       "state": "in",
-      "detail": "5.6 - 1st",
+      "detail": "10:02 - 3rd",
       "homeTeam": "Charlotte Hornets",
       "awayTeam": "San Antonio Spurs",
       "homeOrtg": 106.5,
       "homeDrtg": 109,
       "awayOrtg": 116.5,
       "awayDrtg": 105.8,
-      "scoreH": 28,
-      "scoreA": 24,
-      "period": 1,
-      "remMin": 12,
+      "scoreH": 60,
+      "scoreA": 55,
+      "period": 3,
+      "remMin": 10,
       "totalLine": 224.5
     },
     {
@@ -67,7 +67,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 217.5
+      "totalLine": 216.5
     },
     {
       "id": "401910230",
@@ -118,7 +118,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 226.5
+      "totalLine": 225.5
     },
     {
       "id": "401910233",
@@ -135,7 +135,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 227.5
+      "totalLine": 226.5
     },
     {
       "id": "401910234",
