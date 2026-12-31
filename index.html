@@ -595,6 +595,7 @@ function renderLeaguePills() {
 
 function renderLeagueHeader() {
   const l = LEAGUES[state.activeLeague];
+  if (!l) return;
   document.getElementById("leagueBadge").textContent = l.code;
   document.getElementById("leagueFullName").textContent = l.name;
   document.getElementById("leagueMeta").textContent =
@@ -1033,7 +1034,7 @@ async function fetchLiveEspnScoreboard() {
         if (!sRes.ok) throw new Error("stats.json okunamadı");
         const sData = await sRes.json();
         JSON_BASKET_TEAMS = sData.teams || {};
-        const l = LEAGUES[state.activeLeague];
+        const l = LEAGUES[state.activeLeague] || LEAGUES.NBA;
         const keyAliases = {
           EUROLEAGUE: ["euroleague", "euro league", "el"],
           EUROCUP: ["eurocup", "euro cup"],
@@ -1205,7 +1206,9 @@ async function fetchLiveEspnScoreboard() {
   } finally {
     isFetchingLive = false;
   }
-}// ==================== 7. BAŞLATMA VE OLAY DİNLEYİCİLERİ ====================
+}
+
+// ==================== 7. BAŞLATMA VE OLAY DİNLEYİCİLERİ ====================
 window.addEventListener("DOMContentLoaded", () => {
   const simSel = document.getElementById("simLeagueSelect");
   simSel.innerHTML = Object.keys(LEAGUES).map(c => `<option value="${c}">${c} — ${LEAGUES[c].name}</option>`).join("");
@@ -1257,7 +1260,7 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("btnNewCustomMatch").addEventListener("click", () => {
-    document.getElementById("simLeagueSelect").value = state.activeLeague;
+    document.getElementById("simLeagueSelect").value = state.activeLeague === 'ALL' ? 'NBA' : state.activeLeague;
     switchTab("simulator");
   });
 
@@ -1632,7 +1635,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // The Odds API'nin kesin desteklediği ligler (404 almamak için)
   const ODDS_API_KEYS = {
     NBA: 'basketball_nba',
     EUROLEAGUE: 'basketball_euroleague',
@@ -1643,7 +1645,6 @@ window.addEventListener("DOMContentLoaded", () => {
     LBA: 'basketball_italy_lega_a'
   };
 
-  // API-Basketball (API-Sports) Lig ID'leri (Ücretli plan ile tümü güncel)
   const API_BASKET_LEAGUES = {
     NBA: 12,
     EUROLEAGUE: 120,
@@ -1669,7 +1670,6 @@ window.addEventListener("DOMContentLoaded", () => {
     const dTom = new Date(dToday.getTime() + 86400000);
     const fmtDate = d => d.toISOString().slice(0, 10);
 
-    // İki yıla yayılan liglerde sezon formatı: '2026-2027' (Ekim–Haziran arası)
     const y = dToday.getUTCFullYear();
     const season = (dToday.getUTCMonth() + 1 >= 7) ? `${y}-${y + 1}` : `${y - 1}-${y}`;
 
@@ -1683,7 +1683,6 @@ window.addEventListener("DOMContentLoaded", () => {
     const j1 = r1.ok ? await r1.json() : { response: [] };
     const j2 = r2.ok ? await r2.json() : { response: [] };
 
-    // API-Sports HTTP 200 dönse bile hatayı errors objesinde gönderir
     const errObj = (j1.errors && Object.keys(j1.errors).length ? j1.errors : null) ||
                    (j2.errors && Object.keys(j2.errors).length ? j2.errors : null);
     if (errObj) {
@@ -1770,6 +1769,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   async function fetchOdds() {
     const L = state.activeLeague;
+    if (L === 'ALL') return showToast('Toplu çekim için yeşil "Tüm Ligleri Çek" butonunu kullanın.');
     const provider = $('ekProvider')?.value || 'apibasketball';
     const key = $('ekKey')?.value.trim();
 
@@ -2200,6 +2200,203 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     }
   };
+})();
+</script>
+<script>
+// ==================== 10. TOPLU ÇEKİM (TÜM LİGLER) & KREDİ TASARRUF MODU ====================
+(() => {
+  const CACHE_KEY = 'courtsci_all_odds_cache_v1';
+  const CACHE_TTL_MS = 15 * 60 * 1000; // 15 dakika boyunca tekrar kredi harcamaz
+
+  const API_ID_TO_CODE = {
+    12: 'NBA', 120: 'EUROLEAGUE', 194: 'EUROCUP', 104: 'BSL',
+    117: 'ACB', 40: 'BBL', 52: 'LBA', 2: 'LNB',
+    198: 'ABA', 23: 'KBL', 1: 'NBL', 19: 'CBA', 13: 'WNBA'
+  };
+
+  // Lig şeridine "TÜMÜ" butonunu ekle
+  const origRenderPills = renderLeaguePills;
+  renderLeaguePills = () => {
+    origRenderPills();
+    const c = document.getElementById('leaguePills');
+    if (!c || c.querySelector('[data-league="ALL"]')) return;
+    const active = state.activeLeague === 'ALL';
+    const btn = document.createElement('button');
+    btn.dataset.league = 'ALL';
+    btn.className = `league-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition ${
+      active ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20' : 'bg-slate-800 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700'
+    }`;
+    btn.textContent = '🌐 TÜMÜ';
+    btn.onclick = () => {
+      state.activeLeague = 'ALL';
+      document.getElementById('analysisResultPanel')?.classList.add('hidden');
+      renderLeaguePills();
+      document.getElementById('leagueBadge').textContent = 'TÜMÜ';
+      document.getElementById('leagueFullName').textContent = 'Bugün & Yarın Tüm Ligler (Ortak Akış)';
+      document.getElementById('leagueMeta').textContent = 'Saat sırasına göre • Kredi Tasarruflu Önbellek';
+      renderMatchList();
+    };
+    c.prepend(btn);
+  };
+
+  // "TÜMÜ" seçiliyken tüm ligleri saat sırasına göre tek listede göster
+  const origRenderMatches = renderMatchList;
+  renderMatchList = () => {
+    if (state.activeLeague !== 'ALL') return origRenderMatches();
+    const list = document.getElementById('matchList');
+    const filtered = state.matches
+      .filter(m => isUpcomingTs(m.ts) && (!ONLY_MATCHED_STATS || isMatchStatsMatched(m)))
+      .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+    if (!filtered.length) {
+      list.innerHTML = `<div class="rounded-2xl bg-slate-900/70 border border-dashed border-slate-700 p-6 text-center text-xs text-slate-400">Ortak listede maç yok. Yukarıdaki panelden <b>"🌐 Tüm Ligleri Çek (4 Kredi)"</b> butonuna bas.</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(m => {
+      const fullM = m.markets.find(x => x.type === 'FULL_TOTAL');
+      const matched = isMatchStatsMatched(m);
+      return `
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2" data-card-match-id="${m.id}">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-emerald-400">${m.league} • <span class="text-orange-400">${m.time}</span></span>
+            <span class="px-1.5 py-0.5 rounded ${matched ? 'bg-sky-500/15 text-sky-300' : 'bg-slate-800 text-slate-400'} font-semibold">${matched ? '📐 İst. Var' : 'İst. Yok'}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-sm font-bold text-white truncate">
+              <div>${m.home.name}</div>
+              <div class="text-slate-300">${m.away.name}</div>
+            </div>
+            <div class="text-right text-xs shrink-0 pl-2 border-l border-slate-800">
+              <div class="text-slate-400">Barem: <strong class="text-white">${fullM?.line ?? '-'}</strong></div>
+              <div class="text-[10px]">Ü: <strong class="text-emerald-400">${fullM?.over ? Number(fullM.over).toFixed(2) : '-'}</strong> • A: <strong class="text-rose-400">${fullM?.under ? Number(fullM.under).toFixed(2) : '-'}</strong></div>
+            </div>
+          </div>
+          <button data-all-analyze-id="${m.id}" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-orange-500 text-white font-bold text-xs transition border border-slate-700">🎯 Tahmin Al</button>
+        </div>`;
+    }).join('');
+
+    list.querySelectorAll('[data-all-analyze-id]').forEach(btn => {
+      btn.onclick = () => {
+        const m = state.matches.find(x => x.id === btn.dataset.allAnalyzeId);
+        if (!m) return;
+        const res = predictMatchOutcome(m.league, m.home, m.away, m.markets, !!m.isSynthetic, m.id);
+        renderAnalysisResult(res);
+      };
+    });
+  };
+
+  // Tek seferde SADECE 4 istek (2 /games + 2 /odds) ile tüm ligleri çek
+  async function fetchAllLeaguesLowCredit(forceRefresh = false) {
+    const key = document.getElementById('ekKey')?.value.trim();
+    if (!key) return showToast('Önce API-Basketball anahtarını girin.');
+
+    if (!forceRefresh) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && (Date.now() - cached.ts) < CACHE_TTL_MS && Array.isArray(cached.matches)) {
+          state.matches = cached.matches;
+          state.activeLeague = 'ALL';
+          renderLeaguePills();
+          renderMatchList();
+          const minsLeft = Math.ceil((CACHE_TTL_MS - (Date.now() - cached.ts)) / 60000);
+          return showToast(`Önbellekten yüklendi (0 kredi harcandı • ${minsLeft} dk geçerli).`);
+        }
+      } catch (e) {}
+    }
+
+    showToast('Tüm ligler tek seferde çekiliyor (toplam 4 istek)...');
+    const d1 = new Date();
+    const d2 = new Date(d1.getTime() + 86400000);
+    const fmt = d => d.toISOString().slice(0, 10);
+    const hdr = { headers: { 'x-apisports-key': key }, cache: 'no-store' };
+
+    try {
+      const [g1, g2, o1, o2] = await Promise.all([
+        fetch(`https://v1.basketball.api-sports.io/games?date=${fmt(d1)}&timezone=Europe/Istanbul`, hdr).then(r => r.json()),
+        fetch(`https://v1.basketball.api-sports.io/games?date=${fmt(d2)}&timezone=Europe/Istanbul`, hdr).then(r => r.json()),
+        fetch(`https://v1.basketball.api-sports.io/odds?date=${fmt(d1)}&timezone=Europe/Istanbul`, hdr).then(r => r.json()).catch(() => ({ response: [] })),
+        fetch(`https://v1.basketball.api-sports.io/odds?date=${fmt(d2)}&timezone=Europe/Istanbul`, hdr).then(r => r.json()).catch(() => ({ response: [] }))
+      ]);
+
+      const errObj = [g1.errors, g2.errors].find(e => e && Object.keys(e).length);
+      if (errObj) throw new Error(Object.values(errObj)[0]);
+
+      const oddsByGame = {};
+      for (const item of [...(o1.response || []), ...(o2.response || [])]) {
+        const gid = item?.game?.id;
+        if (!gid) continue;
+        const bmList = item.bookmakers || [];
+        const bm = bmList.find(b => /pinnacle|bet365|unibet/i.test(b.name)) || bmList[0];
+        if (!bm) continue;
+        const parsed = { refBook: bm.name };
+        const mlBet = (bm.bets || []).find(b => /home\/away|moneyline|winner/i.test(b.name));
+        const totBet = (bm.bets || []).find(b => /over\/under/i.test(b.name));
+        if (mlBet?.values) {
+          const hV = mlBet.values.find(v => /^home$/i.test(v.value));
+          const aV = mlBet.values.find(v => /^away$/i.test(v.value));
+          if (hV && aV) { parsed.ml1 = Number(hV.odd); parsed.ml2 = Number(aV.odd); }
+        }
+        if (totBet?.values) {
+          const overV = totBet.values.find(v => /^over\s+/i.test(v.value));
+          const line = overV ? Number((overV.value.match(/[\d.]+/) || [])[0]) : null;
+          const underV = line ? totBet.values.find(v => v.value === `Under ${line}`) : null;
+          if (line && underV) { parsed.line = line; parsed.over = Number(overV.odd); parsed.under = Number(underV.odd); }
+        }
+        oddsByGame[gid] = parsed;
+      }
+
+      const seen = new Set();
+      const allMatches = [];
+      for (const g of [...(g1.response || []), ...(g2.response || [])]) {
+        const L = API_ID_TO_CODE[g?.league?.id];
+        if (!L || !g?.id || seen.has(g.id) || !isUpcomingTs(g.timestamp)) continue;
+        seen.add(g.id);
+        const l = LEAGUES[L] || LEAGUES.NBA;
+        const hName = g.teams?.home?.name || 'Ev';
+        const aName = g.teams?.away?.name || 'Dep';
+        const stH = findBasketTeam(hName), stA = findBasketTeam(aName);
+        const od = oddsByGame[g.id] || {};
+        const markets = [];
+        if (od.ml1 > 1 && od.ml2 > 1) markets.push({ type: 'ML', home: od.ml1, away: od.ml2 });
+        if (od.line > 100 && od.over > 1 && od.under > 1) markets.push({ type: 'FULL_TOTAL', line: od.line, over: od.over, under: od.under, real: true });
+
+        allMatches.push({
+          id: `ab-${g.id}`, league: L, ts: g.timestamp * 1000,
+          refBook: od.refBook || 'API-Basketball',
+          hasStats: !!(stH && stA), isSynthetic: !(stH && stA), markets, props: [],
+          home: { name: hName, seasonPace: Number(stH?.pace ?? l.avgPace), recentPace: Number(stH?.recentPace ?? stH?.pace ?? l.avgPace), seasonOrtg: Number(stH?.ortg ?? l.avgOrtg), recentOrtg: Number(stH?.recentOrtg ?? stH?.ortg ?? l.avgOrtg), seasonDrtg: Number(stH?.drtg ?? l.avgOrtg), recentDrtg: Number(stH?.recentDrtg ?? stH?.drtg ?? l.avgOrtg), rest: 2, g4: 1, tz: 0, alt: 0, injuries: [] },
+          away: { name: aName, seasonPace: Number(stA?.pace ?? l.avgPace), recentPace: Number(stA?.recentPace ?? stA?.pace ?? l.avgPace), seasonOrtg: Number(stA?.ortg ?? l.avgOrtg), recentOrtg: Number(stA?.recentOrtg ?? stA?.ortg ?? l.avgOrtg), seasonDrtg: Number(stA?.drtg ?? l.avgOrtg), recentDrtg: Number(stA?.recentDrtg ?? stA?.drtg ?? l.avgOrtg), rest: 2, g4: 1, tz: 0, alt: 0, injuries: [] },
+          time: new Date(g.timestamp * 1000).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }) + ' TSİ'
+        });
+      }
+
+      state.matches = allMatches;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), matches: allMatches })); } catch (e) {}
+      state.activeLeague = 'ALL';
+      renderLeaguePills();
+      document.getElementById('leagueBadge').textContent = 'TÜMÜ';
+      document.getElementById('leagueFullName').textContent = 'Bugün & Yarın Tüm Ligler (Ortak Akış)';
+      document.getElementById('leagueMeta').textContent = 'Saat sırasına göre • Kredi Tasarruflu Önbellek';
+      renderMatchList();
+      showToast(`${allMatches.length} maç tek seferde yüklendi (sadece 4 kredi harcandı).`);
+    } catch (err) {
+      showToast(`Toplu çekim hatası: ${err.message}`);
+    }
+  }
+
+  setTimeout(() => {
+    const btnOdds = document.getElementById('ekOdds');
+    if (btnOdds && !document.getElementById('ekOddsAll')) {
+      const b = document.createElement('button');
+      b.id = 'ekOddsAll';
+      b.className = 'w-full py-2 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs mt-1';
+      b.textContent = '🌐 Tüm Ligleri Çek (Bugün+Yarın • 4 Kredi)';
+      b.onclick = () => fetchAllLeaguesLowCredit(false);
+      btnOdds.insertAdjacentElement('beforebegin', b);
+    }
+    renderLeaguePills();
+  }, 400);
 })();
 </script>
 </body>
