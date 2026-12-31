@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-30T21:52:44.042Z",
+  "updatedAt": "2026-12-31T00:34:32.314Z",
   "events": [
     {
       "id": "401910220",
       "league": "NBA",
-      "state": "pre",
-      "detail": "12/30 - 7:00 PM EST",
+      "state": "in",
+      "detail": "2:41 - 1st",
       "homeTeam": "Detroit Pistons",
       "awayTeam": "New Orleans Pelicans",
       "homeOrtg": 112.1,
       "homeDrtg": 108.8,
       "awayOrtg": 112.7,
       "awayDrtg": 119.1,
-      "scoreH": 0,
-      "scoreA": 0,
+      "scoreH": 24,
+      "scoreA": 16,
       "period": 1,
-      "remMin": 12,
-      "totalLine": 217.5
+      "remMin": 2.7,
+      "totalLine": 224.5
     },
     {
       "id": "401910221",
@@ -33,7 +33,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 217.5
+      "totalLine": 218.5
     },
     {
       "id": "401910222",
@@ -101,7 +101,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 219.5
+      "totalLine": 220.5
     }
   ]
 }
