@@ -25,6 +25,7 @@ const normName = s => String(s || '')
   .replace(/[^a-z0-9]/g, '');
 
 const TEAM_ALIASES = {
+  "losangelesclippers": "laclippers",
   "semelbournephoenix": "southeastmelbournephoenix",
   "southeastmelbourne": "southeastmelbournephoenix",
   "virtussegafredobologna": "virtusbologna",
@@ -250,53 +251,62 @@ async function fetchApiBasketballStandings() {
     return map;
   }
 
-  const season = '2026-2027';
-  console.log(`API-Basketball standings cekiliyor (${season})...`);
+  const candidateSeasons = ['2026-2027', '2026'];
+  console.log('API-Basketball standings cekiliyor (2026-2027 / 2026 fallback)...');
 
   for (const lg of API_BASKETBALL_LEAGUES) {
-    try {
-      const url = `https://v1.basketball.api-sports.io/standings?league=${lg.id}&season=${season}`;
-      const res = await fetch(url, {
-        headers: { 'x-apisports-key': BASKET_API_KEY }
-      });
-      if (!res.ok) {
-        console.warn(`API-Basketball ${lg.name} HTTP ${res.status}`);
-        continue;
-      }
-      const data = await res.json();
-      if (data.errors && Object.keys(data.errors).length > 0) {
-        console.warn(`API-Basketball standings hata (${lg.name}):`, JSON.stringify(data.errors));
-      }
-      const groups = data.response || [];
-      let count = 0;
+    let count = 0;
+    let usedSeason = '';
 
-      for (const grp of groups) {
-        const rows = Array.isArray(grp) ? grp : [grp];
-        for (const row of rows) {
-          const teamName = row?.team?.name;
-          const gp = Number(row?.games?.played || 0);
-          const ptsFor = Number(row?.points?.for || 0);
-          const ptsAg = Number(row?.points?.against || 0);
-          if (!teamName || gp < 1 || ptsFor <= 0 || ptsAg <= 0) continue;
-
-          const pFor = ptsFor / gp;
-          const pAg = ptsAg / gp;
-          const scale = 100 / lg.pace;
-          map[canonicalKey(teamName)] = {
-            name: teamName,
-            ortg: Number((pFor * scale).toFixed(1)),
-            drtg: Number((pAg * scale).toFixed(1)),
-            pace: lg.pace,
-            gp,
-            source: 'api_basketball'
-          };
-          count++;
+    for (const season of candidateSeasons) {
+      try {
+        const url = `https://v1.basketball.api-sports.io/standings?league=${lg.id}&season=${season}`;
+        const res = await fetch(url, {
+          headers: { 'x-apisports-key': BASKET_API_KEY }
+        });
+        if (!res.ok) {
+          console.warn(`API-Basketball ${lg.name} (${season}) HTTP ${res.status}`);
+          continue;
         }
+        const data = await res.json();
+        if (data.errors && Object.keys(data.errors).length > 0) {
+          console.warn(`API-Basketball standings hata (${lg.name} ${season}):`, JSON.stringify(data.errors));
+        }
+        const groups = data.response || [];
+
+        for (const grp of groups) {
+          const rows = Array.isArray(grp) ? grp : [grp];
+          for (const row of rows) {
+            const teamName = row?.team?.name;
+            const gp = Number(row?.games?.played || 0);
+            const ptsFor = Number(row?.points?.for || 0);
+            const ptsAg = Number(row?.points?.against || 0);
+            if (!teamName || gp < 1 || ptsFor <= 0 || ptsAg <= 0) continue;
+
+            const pFor = ptsFor / gp;
+            const pAg = ptsAg / gp;
+            const scale = 100 / lg.pace;
+            map[canonicalKey(teamName)] = {
+              name: teamName,
+              ortg: Number((pFor * scale).toFixed(1)),
+              drtg: Number((pAg * scale).toFixed(1)),
+              pace: lg.pace,
+              gp,
+              source: 'api_basketball'
+            };
+            count++;
+          }
+        }
+
+        if (count > 0) {
+          usedSeason = season;
+          break;
+        }
+      } catch (err) {
+        console.error(`API-Basketball ${lg.name} (${season}) hatasi:`, err.message);
       }
-      console.log(`API-Basketball ${lg.name}: ${count} takim guncellendi.`);
-    } catch (err) {
-      console.error(`API-Basketball ${lg.name} hatasi:`, err.message);
     }
+    console.log(`API-Basketball ${lg.name}: ${count} takim guncellendi${usedSeason ? ` (sezon: ${usedSeason})` : ''}.`);
   }
   return map;
 }
@@ -533,70 +543,75 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPa
   if (!BASKET_API_KEY || !ENABLE_API_BASKETBALL) return fixtures;
 
   const dates = [getDateStr(0), getDateStr(1)];
+  const candidateSeasons = ['2026-2027', '2026'];
   let oddsCalls = 0;
 
   for (const lg of API_BASKETBALL_LEAGUES) {
     for (const date of dates) {
-      try {
-        const url = `https://v1.basketball.api-sports.io/games?league=${lg.id}&season=2026-2027&date=${date}`;
-        const res = await fetch(url, {
-          headers: { 'x-apisports-key': BASKET_API_KEY }
-        });
-        if (!res.ok) {
-          console.warn(`API-Basketball fikstur HTTP ${res.status} (${lg.name} ${date})`);
-          continue;
-        }
-        const data = await res.json();
-        if (data.errors && Object.keys(data.errors).length > 0) {
-          console.warn(`API-Basketball fikstur hata (${lg.name} ${date}):`, JSON.stringify(data.errors));
-        }
-        const games = data.response || [];
-
-        for (const g of games) {
-          const homeName = g?.teams?.home?.name;
-          const awayName = g?.teams?.away?.name;
-          if (!homeName || !awayName) continue;
-
-          const pairKey = `${canonicalKey(homeName)}-${canonicalKey(awayName)}`;
-          if (existingPairs.has(pairKey)) continue;
-
-          const hs = findTeamStats(homeName, standingsMap, apiBasketMap, lg.name);
-          const as = findTeamStats(awayName, standingsMap, apiBasketMap, lg.name);
-          if (!(hs && as)) {
-            if (!hs) unmatched.add(`ab-${lg.name}: ${homeName}`);
-            if (!as) unmatched.add(`ab-${lg.name}: ${awayName}`);
+      for (const season of candidateSeasons) {
+        try {
+          const url = `https://v1.basketball.api-sports.io/games?league=${lg.id}&season=${season}&date=${date}`;
+          const res = await fetch(url, {
+            headers: { 'x-apisports-key': BASKET_API_KEY }
+          });
+          if (!res.ok) {
+            console.warn(`API-Basketball fikstur HTTP ${res.status} (${lg.name} ${season} ${date})`);
             continue;
           }
-
-          let abOdds = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
-          if (oddsCalls < MAX_AB_ODDS_CALLS && g?.id) {
-            abOdds = await fetchApiBasketballOddsForGame(g.id);
-            oddsCalls++;
+          const data = await res.json();
+          if (data.errors && Object.keys(data.errors).length > 0) {
+            console.warn(`API-Basketball fikstur hata (${lg.name} ${season} ${date}):`, JSON.stringify(data.errors));
           }
+          const games = data.response || [];
+          if (!games.length) continue;
 
-          fixtures.push({
-            id: `ab-${g.id}`,
-            league: resolveLeague(lg.name, homeName, awayName),
-            homeTeam: homeName,
-            awayTeam: awayName,
-            commenceTime: g.date,
-            homeScore: g?.scores?.home?.total ?? null,
-            awayScore: g?.scores?.away?.total ?? null,
-            ...abOdds,
-            homeOrtg: hs.ortg,
-            homeDrtg: hs.drtg,
-            homePace: hs.pace ?? lg.pace,
-            awayOrtg: as.ortg,
-            awayDrtg: as.drtg,
-            awayPace: as.pace ?? lg.pace,
-            hasStats: true,
-            isSynthetic: false,
-            props: []
-          });
-          existingPairs.add(pairKey);
+          for (const g of games) {
+            const homeName = g?.teams?.home?.name;
+            const awayName = g?.teams?.away?.name;
+            if (!homeName || !awayName) continue;
+
+            const pairKey = `${canonicalKey(homeName)}-${canonicalKey(awayName)}`;
+            if (existingPairs.has(pairKey)) continue;
+
+            const hs = findTeamStats(homeName, standingsMap, apiBasketMap, lg.name);
+            const as = findTeamStats(awayName, standingsMap, apiBasketMap, lg.name);
+            if (!(hs && as)) {
+              if (!hs) unmatched.add(`ab-${lg.name}: ${homeName}`);
+              if (!as) unmatched.add(`ab-${lg.name}: ${awayName}`);
+              continue;
+            }
+
+            let abOdds = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
+            if (oddsCalls < MAX_AB_ODDS_CALLS && g?.id) {
+              abOdds = await fetchApiBasketballOddsForGame(g.id);
+              oddsCalls++;
+            }
+
+            fixtures.push({
+              id: `ab-${g.id}`,
+              league: resolveLeague(lg.name, homeName, awayName),
+              homeTeam: homeName,
+              awayTeam: awayName,
+              commenceTime: g.date,
+              homeScore: g?.scores?.home?.total ?? null,
+              awayScore: g?.scores?.away?.total ?? null,
+              ...abOdds,
+              homeOrtg: hs.ortg,
+              homeDrtg: hs.drtg,
+              homePace: hs.pace ?? lg.pace,
+              awayOrtg: as.ortg,
+              awayDrtg: as.drtg,
+              awayPace: as.pace ?? lg.pace,
+              hasStats: true,
+              isSynthetic: false,
+              props: []
+            });
+            existingPairs.add(pairKey);
+          }
+          break; // Bu tarihte mac bulunduysa diger sezon etiketini deneme
+        } catch (err) {
+          console.warn(`API-Basketball fixture hatasi (${lg.name} ${season} ${date}):`, err.message);
         }
-      } catch (err) {
-        console.warn(`API-Basketball fixture hatasi (${lg.name} ${date}):`, err.message);
       }
     }
   }
