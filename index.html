@@ -1024,6 +1024,50 @@ async function fetchLiveEspnScoreboard() {
   if (isFetchingLive) return;
   isFetchingLive = true;
   try {
+    if (state.activeLeague === "ALL") {
+      showToast("Tüm ligler stats.json dosyasından güncelleniyor...");
+      try {
+        const sRes = await fetch(`./stats.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!sRes.ok) throw new Error("stats.json okunamadı");
+        const sData = await sRes.json();
+        JSON_BASKET_TEAMS = sData.teams || {};
+        const keyMap = {
+          euroleague: "EUROLEAGUE", eurocup: "EUROCUP", turkey: "BSL", bsl: "BSL",
+          spain: "ACB", acb: "ACB", germany: "BBL", bbl: "BBL", italy: "LBA", lba: "LBA",
+          france: "LNB", lnb: "LNB", korea: "KBL", kbl: "KBL", nbl: "NBL", australia: "NBL",
+          china: "CBA", cba: "CBA", nba: "NBA", wnba: "WNBA", ncaa: "NCAA_M"
+        };
+        const list = (sData.matches || []).filter(m => isUpcomingTs(m.commenceTime)).map((m, idx) => {
+          const lgLow = String(m.league || "").toLowerCase();
+          const code = Object.entries(keyMap).find(([k]) => lgLow.includes(k))?.[1] || "NBA";
+          const l = LEAGUES[code] || LEAGUES.NBA;
+          const hJson = findBasketTeam(m.homeTeam), aJson = findBasketTeam(m.awayTeam);
+          const hasReal = Boolean((m.homeOrtg && m.homeDrtg && m.awayOrtg && m.awayDrtg) || (hJson && aJson));
+          const hasOdds = m.totalLine != null && Number(m.totalLine) > 100 && Number(m.overOdds) > 1 && Number(m.underOdds) > 1;
+          const ts = m.commenceTime ? Date.parse(m.commenceTime) : null;
+          return {
+            id: m.id || `stat-all-${idx}`, league: code, ts, refBook: m.refBook || null,
+            time: ts ? new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) + " TSİ" : "Güncel Maç",
+            hasStats: hasReal, isSynthetic: !hasReal && !!m.isSynthetic,
+            homeScore: m.homeScore ?? null, awayScore: m.awayScore ?? null,
+            props: Array.isArray(m.props) ? m.props : [],
+            home: { name: m.homeTeam, seasonPace: Number(m.homePace ?? hJson?.pace ?? l.avgPace), recentPace: Number(m.homePace ?? hJson?.pace ?? l.avgPace), seasonOrtg: Number(m.homeOrtg ?? hJson?.ortg ?? l.avgOrtg), recentOrtg: Number(m.homeOrtg ?? hJson?.ortg ?? l.avgOrtg), seasonDrtg: Number(m.homeDrtg ?? hJson?.drtg ?? l.avgOrtg), recentDrtg: Number(m.homeDrtg ?? hJson?.drtg ?? l.avgOrtg), rest: 2, g4: 1, tz: 0, alt: 0, injuries: [] },
+            away: { name: m.awayTeam, seasonPace: Number(m.awayPace ?? aJson?.pace ?? l.avgPace), recentPace: Number(m.awayPace ?? aJson?.pace ?? l.avgPace), seasonOrtg: Number(m.awayOrtg ?? aJson?.ortg ?? l.avgOrtg), recentOrtg: Number(m.awayOrtg ?? aJson?.ortg ?? l.avgOrtg), seasonDrtg: Number(m.awayDrtg ?? aJson?.drtg ?? l.avgOrtg), recentDrtg: Number(m.awayDrtg ?? aJson?.drtg ?? l.avgOrtg), rest: 2, g4: 1, tz: 0, alt: 0, injuries: [] },
+            markets: [
+              ...(Number(m.ml1) > 1 && Number(m.ml2) > 1 ? [{ type: "ML", home: Number(m.ml1), away: Number(m.ml2) }] : []),
+              { type: "FULL_TOTAL", line: hasOdds ? Number(m.totalLine) : null, over: hasOdds ? Number(m.overOdds) : null, under: hasOdds ? Number(m.underOdds) : null, real: hasOdds }
+            ]
+          };
+        });
+        state.matches = list;
+        renderMatchList();
+        showToast(`${list.length} maç stats.json'dan ortak akışa yüklendi.`);
+      } catch (err) {
+        showToast(`stats.json hatası (${err.message}).`);
+      }
+      return;
+    }
+
     const slugMap = { NBA: "nba", WNBA: "wnba", NCAA_M: "mens-college-basketball", NCAA_W: "womens-college-basketball" };
     const slug = slugMap[state.activeLeague];
 
@@ -1718,7 +1762,10 @@ window.addEventListener("DOMContentLoaded", () => {
         if (mlBet?.values) {
           const hVal = mlBet.values.find(v => /^home$/i.test(v.value));
           const aVal = mlBet.values.find(v => /^away$/i.test(v.value));
-          if (hVal && aVal) { parsed.ml1 = Number(hVal.odd); parsed.ml2 = Number(aVal.odd); }
+          const o1 = Number(hVal?.odd), o2 = Number(aVal?.odd);
+          if (o1 > 1 && o2 > 1 && ((1 / o1 + 1 / o2 - 1) * 100) <= 12) {
+            parsed.ml1 = o1; parsed.ml2 = o2;
+          }
         }
         if (totBet?.values) {
           const overV = totBet.values.find(v => /^over\s+/i.test(v.value));
@@ -1726,10 +1773,9 @@ window.addEventListener("DOMContentLoaded", () => {
             const lineMatch = overV.value.match(/[\d.]+/);
             const line = lineMatch ? Number(lineMatch[0]) : null;
             const underV = totBet.values.find(v => v.value === `Under ${line}`);
-            if (line && underV) {
-              parsed.line = line;
-              parsed.over = Number(overV.odd);
-              parsed.under = Number(underV.odd);
+            const oo = Number(overV?.odd), uu = Number(underV?.odd);
+            if (line && oo > 1 && uu > 1 && ((1 / oo + 1 / uu - 1) * 100) <= 12) {
+              parsed.line = line; parsed.over = oo; parsed.under = uu;
             }
           }
         }
@@ -2206,7 +2252,7 @@ window.addEventListener("DOMContentLoaded", () => {
 // ==================== 10. TOPLU ÇEKİM (TÜM LİGLER) & KREDİ TASARRUF MODU ====================
 (() => {
   const CACHE_KEY = 'courtsci_all_odds_cache_v1';
-  const CACHE_TTL_MS = 15 * 60 * 1000; // 15 dakika boyunca tekrar kredi harcamaz
+  const CACHE_TTL_MS = 15 * 60 * 1000;
 
   const API_ID_TO_CODE = {
     12: 'NBA', 120: 'EUROLEAGUE', 194: 'EUROCUP', 104: 'BSL',
@@ -2214,7 +2260,6 @@ window.addEventListener("DOMContentLoaded", () => {
     198: 'ABA', 23: 'KBL', 1: 'NBL', 19: 'CBA', 13: 'WNBA'
   };
 
-  // Lig şeridine "TÜMÜ" butonunu ekle
   const origRenderPills = renderLeaguePills;
   renderLeaguePills = () => {
     origRenderPills();
@@ -2239,7 +2284,6 @@ window.addEventListener("DOMContentLoaded", () => {
     c.prepend(btn);
   };
 
-  // "TÜMÜ" seçiliyken tüm ligleri saat sırasına göre tek listede göster
   const origRenderMatches = renderMatchList;
   renderMatchList = () => {
     if (state.activeLeague !== 'ALL') return origRenderMatches();
@@ -2260,7 +2304,10 @@ window.addEventListener("DOMContentLoaded", () => {
         <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2" data-card-match-id="${m.id}">
           <div class="flex items-center justify-between text-[11px]">
             <span class="font-bold text-emerald-400">${m.league} • <span class="text-orange-400">${m.time}</span></span>
-            <span class="px-1.5 py-0.5 rounded ${matched ? 'bg-sky-500/15 text-sky-300' : 'bg-slate-800 text-slate-400'} font-semibold">${matched ? '📐 İst. Var' : 'İst. Yok'}</span>
+            <div class="flex gap-1.5">
+              ${m.refBook ? `<span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-semibold">Ref: ${m.refBook}</span>` : ''}
+              <span class="px-1.5 py-0.5 rounded ${matched ? 'bg-sky-500/15 text-sky-300' : 'bg-slate-800 text-slate-400'} font-semibold">${matched ? '📐 İst. Var' : 'İst. Yok'}</span>
+            </div>
           </div>
           <div class="flex items-center justify-between gap-2">
             <div class="text-sm font-bold text-white truncate">
@@ -2272,7 +2319,10 @@ window.addEventListener("DOMContentLoaded", () => {
               <div class="text-[10px]">Ü: <strong class="text-emerald-400">${fullM?.over ? Number(fullM.over).toFixed(2) : '-'}</strong> • A: <strong class="text-rose-400">${fullM?.under ? Number(fullM.under).toFixed(2) : '-'}</strong></div>
             </div>
           </div>
-          <button data-all-analyze-id="${m.id}" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-orange-500 text-white font-bold text-xs transition border border-slate-700">🎯 Tahmin Al</button>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-all-analyze-id="${m.id}" class="col-span-2 py-2 rounded-xl bg-slate-800 hover:bg-orange-500 text-white font-bold text-xs transition border border-slate-700">🎯 Tahmin Al</button>
+            <button data-all-clv-id="${m.id}" class="py-2 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-emerald-300 font-bold text-xs transition border border-emerald-500/30">🔒 CLV</button>
+          </div>
         </div>`;
     }).join('');
 
@@ -2284,9 +2334,22 @@ window.addEventListener("DOMContentLoaded", () => {
         renderAnalysisResult(res);
       };
     });
+
+    list.querySelectorAll('[data-all-clv-id]').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.allClvId;
+        const m = state.matches.find(x => x.id === id);
+        const cur = getBasketClv()[id];
+        ACTIVE_CLV_MATCH_ID = id;
+        document.getElementById('clvModalTitle').textContent = m ? `CLV: ${m.home.name} – ${m.away.name}` : 'Kapanış Oranı (CLV)';
+        document.getElementById('clvSide').value = cur?.side || 'ml1';
+        document.getElementById('clvOpen').value = cur?.open ?? '';
+        document.getElementById('clvClose').value = cur?.close ?? '';
+        document.getElementById('clvModal').classList.remove('hidden');
+      };
+    });
   };
 
-  // Tek seferde SADECE 4 istek (2 /games + 2 /odds) ile tüm ligleri çek
   async function fetchAllLeaguesLowCredit(forceRefresh = false) {
     const key = document.getElementById('ekKey')?.value.trim();
     if (!key) return showToast('Önce API-Basketball anahtarını girin.');
@@ -2335,13 +2398,19 @@ window.addEventListener("DOMContentLoaded", () => {
         if (mlBet?.values) {
           const hV = mlBet.values.find(v => /^home$/i.test(v.value));
           const aV = mlBet.values.find(v => /^away$/i.test(v.value));
-          if (hV && aV) { parsed.ml1 = Number(hV.odd); parsed.ml2 = Number(aV.odd); }
+          const o1 = Number(hV?.odd), o2 = Number(aV?.odd);
+          if (o1 > 1 && o2 > 1 && ((1 / o1 + 1 / o2 - 1) * 100) <= 12) {
+            parsed.ml1 = o1; parsed.ml2 = o2;
+          }
         }
         if (totBet?.values) {
           const overV = totBet.values.find(v => /^over\s+/i.test(v.value));
           const line = overV ? Number((overV.value.match(/[\d.]+/) || [])[0]) : null;
           const underV = line ? totBet.values.find(v => v.value === `Under ${line}`) : null;
-          if (line && underV) { parsed.line = line; parsed.over = Number(overV.odd); parsed.under = Number(underV.odd); }
+          const oo = Number(overV?.odd), uu = Number(underV?.odd);
+          if (line && oo > 1 && uu > 1 && ((1 / oo + 1 / uu - 1) * 100) <= 12) {
+            parsed.line = line; parsed.over = oo; parsed.under = uu;
+          }
         }
         oddsByGame[gid] = parsed;
       }
