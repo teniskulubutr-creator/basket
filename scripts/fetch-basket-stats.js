@@ -69,10 +69,22 @@ const canonicalKey = raw => {
 const resolveLeague = (rawLeague, homeTeam, awayTeam) => {
   const h = canonicalKey(homeTeam);
   const a = canonicalKey(awayTeam);
-  if ((h === 'besiktas' || a === 'besiktas') && String(rawLeague).toLowerCase().includes('euroleague')) {
-    return 'Basketball EuroCup';
+  const rl = String(rawLeague || '');
+  if ((h === 'besiktas' || a === 'besiktas') && rl.toLowerCase().includes('euroleague')) {
+    return 'EuroCup';
   }
-  return rawLeague;
+  return rl;
+};
+
+const pickSharpBookmaker = (bookmakers = []) => {
+  if (!Array.isArray(bookmakers) || !bookmakers.length) return null;
+  return (
+    bookmakers.find(b => /pinnacle/i.test(b.key || b.name || b.title || '')) ||
+    bookmakers.find(b => /betfair/i.test(b.key || b.name || b.title || '')) ||
+    bookmakers.find(b => /unibet/i.test(b.key || b.name || b.title || '')) ||
+    bookmakers.find(b => /bet365/i.test(b.key || b.name || b.title || '')) ||
+    bookmakers[0]
+  );
 };
 
 const TEAM_STATS = {
@@ -312,7 +324,7 @@ async function fetchApiBasketballStandings() {
 }
 
 async function fetchApiBasketballOddsForGame(gameId) {
-  const empty = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
+  const empty = { refBook: null, ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
   if (!BASKET_API_KEY || !ENABLE_API_BASKETBALL || !gameId) return empty;
 
   try {
@@ -322,12 +334,11 @@ async function fetchApiBasketballOddsForGame(gameId) {
 
     const data = await res.json();
     const item = data.response?.[0];
-    const bms = item?.bookmakers || [];
-    if (!bms.length) return empty;
+    const bm = pickSharpBookmaker(item?.bookmakers || []);
+    if (!bm) return empty;
 
-    const bm = bms[0];
     const bets = bm.bets || [];
-    const out = { ...empty };
+    const out = { ...empty, refBook: bm.name || 'API-Basketball' };
 
     for (const bet of bets) {
       const bName = String(bet.name || '').toLowerCase();
@@ -581,7 +592,7 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPa
               continue;
             }
 
-            let abOdds = { ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
+            let abOdds = { refBook: null, ml1: null, ml2: null, spreadLine: null, spreadOdds1: null, spreadOdds2: null, totalLine: null, overOdds: null, underOdds: null };
             if (oddsCalls < MAX_AB_ODDS_CALLS && g?.id) {
               abOdds = await fetchApiBasketballOddsForGame(g.id);
               oddsCalls++;
@@ -608,7 +619,7 @@ async function fetchApiBasketballFixtures(apiBasketMap, standingsMap, existingPa
             });
             existingPairs.add(pairKey);
           }
-          break; // Bu tarihte mac bulunduysa diger sezon etiketini deneme
+          break;
         } catch (err) {
           console.warn(`API-Basketball fixture hatasi (${lg.name} ${season} ${date}):`, err.message);
         }
@@ -680,7 +691,8 @@ async function fetchOdds(standingsMap, apiBasketMap) {
             continue;
           }
 
-          const bm = (ev.bookmakers && ev.bookmakers[0]) || null;
+          const bm = pickSharpBookmaker(ev.bookmakers || []);
+          const refBook = bm?.title || bm?.key || null;
           let ml1 = null, ml2 = null;
           let spreadLine = null, spreadOdds1 = null, spreadOdds2 = null;
           let totalLine = null, overOdds = null, underOdds = null;
@@ -729,6 +741,7 @@ async function fetchOdds(standingsMap, apiBasketMap) {
           matches.push({
             id: `auto-${ev.id}`,
             league: fixedLeague,
+            refBook,
             homeTeam: ev.home_team,
             awayTeam: ev.away_team,
             commenceTime: ev.commence_time,
