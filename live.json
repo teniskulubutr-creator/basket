@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T04:45:51.279Z",
+  "updatedAt": "2026-12-31T08:43:45.345Z",
   "events": [
     {
       "id": "401910220",
@@ -72,16 +72,16 @@
     {
       "id": "401910224",
       "league": "NBA",
-      "state": "in",
-      "detail": "5.9 - 4th",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Utah Jazz",
       "awayTeam": "New York Knicks",
-      "homeOrtg": 112.7,
-      "homeDrtg": 118.3,
-      "awayOrtg": 109.7,
-      "awayDrtg": 107.6,
-      "scoreH": 108,
-      "scoreA": 111,
+      "homeOrtg": 112.6,
+      "homeDrtg": 118.2,
+      "awayOrtg": 109.9,
+      "awayDrtg": 107.8,
+      "scoreH": 111,
+      "scoreA": 115,
       "period": 4,
       "remMin": 12,
       "totalLine": 224.5
@@ -89,18 +89,18 @@
     {
       "id": "401910225",
       "league": "NBA",
-      "state": "in",
-      "detail": "2:30 - 3rd",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Golden State Warriors",
       "awayTeam": "Houston Rockets",
-      "homeOrtg": 113.5,
-      "homeDrtg": 114.3,
-      "awayOrtg": 118.5,
-      "awayDrtg": 110.9,
-      "scoreH": 75,
-      "scoreA": 82,
-      "period": 3,
-      "remMin": 2.5,
+      "homeOrtg": 113.3,
+      "homeDrtg": 114.1,
+      "awayOrtg": 118.1,
+      "awayDrtg": 110.8,
+      "scoreH": 106,
+      "scoreA": 105,
+      "period": 4,
+      "remMin": 12,
       "totalLine": 224.5
     }
   ]
