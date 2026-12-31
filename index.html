@@ -370,6 +370,7 @@ const normName = s => String(s || '')
   .replace(/[^a-z0-9]/g, '');
 
 const TEAM_ALIASES = {
+  "losangelesclippers": "laclippers",
   "semelbournephoenix": "southeastmelbournephoenix",
   "southeastmelbourne": "southeastmelbournephoenix",
   "virtussegafredobologna": "virtusbologna",
@@ -392,7 +393,17 @@ const TEAM_ALIASES = {
   "basquetgirona": "girona",
   "leymabasquet": "leymacoruna",
   "unicajamalaga": "unicaja",
-  "dubaibasketball": "dubai"
+  "dubaibasketball": "dubai",
+  "venezia": "reyervenezia",
+  "tortona": "derthona",
+  "germani": "brescia",
+  "jlbourg": "bourg",
+  "skknights": "seoulskknights",
+  "hyundaimobis": "ulsanhyundaimobis",
+  "lgsakers": "changwonlgsakers",
+  "ktsonicboom": "suwonktsonicboom",
+  "kccegis": "busankcc",
+  "dbpromy": "wonjudbpromy"
 };
 
 const canonicalKey = raw => {
@@ -1172,6 +1183,7 @@ async function fetchLiveEspnScoreboard() {
       const hPace = hasRealStats ? (hs.pace || l.avgPace) : l.avgPace, aPace = hasRealStats ? (as.pace || l.avgPace) : l.avgPace;
       const oddsLine = Number(comp?.odds?.[0]?.overUnder || ev.totalLine || ev.line);
       const lineGuess = (Number.isFinite(oddsLine) && oddsLine > 100) ? oddsLine : Math.round(((hPace + aPace) / 200) * ((hOrtg + aDrtg) / 2 + (aOrtg + hDrtg) / 2)) + 0.5;
+      const hasOddsPrices = Number(ev.overOdds) > 1 && Number(ev.underOdds) > 1;
       const rawDate = ev.date || ev.commenceTime || null;
       return {
         id: `live-${ev.id || idx}`, league: ev.league || state.activeLeague,
@@ -1181,7 +1193,7 @@ async function fetchLiveEspnScoreboard() {
         props: nbaPropsMap[`${canonicalKey(hName)}-${canonicalKey(aName)}`] || [],
         home: { name: hName, seasonPace: hPace, recentPace: hPace, seasonOrtg: hOrtg, recentOrtg: hOrtg, seasonDrtg: hDrtg, recentDrtg: hDrtg, efg: 0.53, oppEfg: 0.52, tov: 0.135, oppTov: 0.138, orb: 0.25, drb: 0.75, ftr: 0.25, oppFtr: 0.24, rest: 2, g4: 2, tz: 0, alt: 0, injuries: [] },
         away: { name: aName, seasonPace: aPace, recentPace: aPace, seasonOrtg: aOrtg, recentOrtg: aOrtg, seasonDrtg: aDrtg, recentDrtg: aDrtg, efg: 0.52, oppEfg: 0.53, tov: 0.140, oppTov: 0.136, orb: 0.24, drb: 0.75, ftr: 0.24, oppFtr: 0.25, rest: 1, g4: 2, tz: 0, alt: 0, injuries: [] },
-        markets: [{ type: "FULL_TOTAL", line: lineGuess, over: Number(ev.overOdds || 1.90), under: Number(ev.underOdds || 1.90) }, { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: 1.90, under: 1.90 }]
+        markets: [{ type: "FULL_TOTAL", line: lineGuess, over: hasOddsPrices ? Number(ev.overOdds) : null, under: hasOddsPrices ? Number(ev.underOdds) : null, real: hasOddsPrices }, { type: "1H_TOTAL", line: Math.round(lineGuess * 0.5) + 0.5, over: null, under: null, real: false }]
       };
     });
 
@@ -1193,9 +1205,7 @@ async function fetchLiveEspnScoreboard() {
   } finally {
     isFetchingLive = false;
   }
-}
-
-// ==================== 7. BAŞLATMA VE OLAY DİNLEYİCİLERİ ====================
+}// ==================== 7. BAŞLATMA VE OLAY DİNLEYİCİLERİ ====================
 window.addEventListener("DOMContentLoaded", () => {
   const simSel = document.getElementById("simLeagueSelect");
   simSel.innerHTML = Object.keys(LEAGUES).map(c => `<option value="${c}">${c} — ${LEAGUES[c].name}</option>`).join("");
@@ -1567,29 +1577,30 @@ window.addEventListener("DOMContentLoaded", () => {
   renderAnalysisResult = res => {
     baseRenderAnalysis(res);
     const grid = $('resPeriodsGrid');
-    if (!grid || !res?.periodsExp) return;
-    const isHalf = res.league?.periodType === 'half';
-    const labelMap = {
-      Q1_TOTAL: isHalf ? '1. Devre (İlk Yarı)' : '1. Periyot',
-      Q2_TOTAL: isHalf ? '2. Devre' : '2. Periyot',
-      Q3_TOTAL: '3. Periyot',
-      Q4_TOTAL: '4. Periyot',
-      '1H_TOTAL': 'İlk Yarı (1Y)',
-      FULL_TOTAL: 'Tam Maç'
-    };
-    grid.innerHTML = Object.entries(res.periodsExp).map(([k, v]) => {
-      const margin = k === 'FULL_TOTAL' ? 2.0 : k === '1H_TOTAL' ? 1.5 : 1.0;
-      const lo = half(v - margin).toFixed(1);
-      const hi = half(v + margin).toFixed(1);
-      return `
-        <div class="rounded-xl bg-slate-800/60 p-2 border border-slate-700/50 text-center">
-          <div class="text-[10px] text-slate-400">${labelMap[k] || k}</div>
-          <div class="text-sm font-extrabold text-white mt-0.5">${v.toFixed(1)}</div>
-          <div class="text-[9px] text-slate-300 mt-1 leading-tight">
-            <span class="text-emerald-400">Üst ≤${lo}</span> • <span class="text-rose-400">Alt ≥${hi}</span>
-          </div>
-        </div>`;
-    }).join('');
+    if (grid && res?.periodsExp) {
+      const isHalf = res.league?.periodType === 'half';
+      const labelMap = {
+        Q1_TOTAL: isHalf ? '1. Devre (İlk Yarı)' : '1. Periyot',
+        Q2_TOTAL: isHalf ? '2. Devre' : '2. Periyot',
+        Q3_TOTAL: '3. Periyot',
+        Q4_TOTAL: '4. Periyot',
+        '1H_TOTAL': 'İlk Yarı (1Y)',
+        FULL_TOTAL: 'Tam Maç'
+      };
+      grid.innerHTML = Object.entries(res.periodsExp).map(([k, v]) => {
+        const margin = k === 'FULL_TOTAL' ? 2.0 : k === '1H_TOTAL' ? 1.5 : 1.0;
+        const lo = half(v - margin).toFixed(1);
+        const hi = half(v + margin).toFixed(1);
+        return `
+          <div class="rounded-xl bg-slate-800/60 p-2 border border-slate-700/50 text-center">
+            <div class="text-[10px] text-slate-400">${labelMap[k] || k}</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">${v.toFixed(1)}</div>
+            <div class="text-[9px] text-slate-300 mt-1 leading-tight">
+              <span class="text-emerald-400">Üst ≤${lo}</span> • <span class="text-rose-400">Alt ≥${hi}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
   };
 
   const baseRender = renderMatchList;
@@ -1621,23 +1632,20 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  const baseFetch = fetchLiveEspnScoreboard;
-  fetchLiveEspnScoreboard = async () => {
-    await baseFetch();
-    state.matches.filter(m => m.id.startsWith('live-')).forEach(m => {
-      m.markets.forEach(x => { x.real = false; x.over = x.under = null; });
-    });
-    renderMatchList();
-  };
-
   const KEYS = {
     NBA: 'basketball_nba',
     EUROLEAGUE: 'basketball_euroleague',
-    NBL: 'basketball_nbl',
-    WNBA: 'basketball_wnba',
-    NCAA_M: 'basketball_ncaab',
+    EUROCUP: 'basketball_eurocup',
+    BSL: 'basketball_turkey_bsl',
     ACB: 'basketball_spain_acb',
-    LBA: 'basketball_italy_lega_a'
+    BBL: 'basketball_germany_bbl',
+    LBA: 'basketball_italy_lega_a',
+    LNB: 'basketball_france_lnb',
+    NBL: 'basketball_nbl',
+    KBL: 'basketball_south_korea_kbl',
+    CBA: 'basketball_china_cba',
+    WNBA: 'basketball_wnba',
+    NCAA_M: 'basketball_ncaab'
   };
 
   async function fetchOdds() {
@@ -1681,7 +1689,6 @@ window.addEventListener("DOMContentLoaded", () => {
       };
 
       const list = data.filter(e => e.bookmakers?.length && isUpcomingTs(e.commence_time)).map(e => {
-        // Önce Pinnacle (en düşük marjlı sharp büro), yoksa diğer EU büroları
         const bm =
           e.bookmakers.find(b => b.key === 'pinnacle') ||
           e.bookmakers.find(b => b.key === 'betfair_ex_eu') ||
@@ -1987,8 +1994,8 @@ window.addEventListener("DOMContentLoaded", () => {
 <script>
 // ==================== 9. TR MODU & BÜRO MARJI GÖSTERGESİ ====================
 (() => {
-  const _origRender = window.renderAnalysisResult;
-  window.renderAnalysisResult = function(res) {
+  const _origRender = renderAnalysisResult;
+  renderAnalysisResult = function(res) {
     if (typeof _origRender === "function") _origRender(res);
     const vb = document.getElementById("resValueBets");
     if (!vb || !res || res.isSynthetic) return;
