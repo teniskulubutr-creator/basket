@@ -7,7 +7,7 @@ const ENABLE_API_BASKETBALL = process.env.ENABLE_API_BASKETBALL !== 'false'; // 
 const OUT_FILE = 'stats.json';
 const LIVE_FILE = 'live.json';
 const NBA_AVG_PACE = 99.2;
-const MAX_AB_ODDS_CALLS = Number(process.env.MAX_AB_ODDS_CALLS || 80); // Ücretli plan için artırıldı
+const MAX_AB_ODDS_CALLS = Number(process.env.MAX_AB_ODDS_CALLS || 80);
 const MAX_NBA_PROPS_CALLS = Number(process.env.MAX_NBA_PROPS_CALLS || 10);
 
 const NCAA_DEFAULTS = {
@@ -76,15 +76,26 @@ const resolveLeague = (rawLeague, homeTeam, awayTeam) => {
   return rl;
 };
 
+// İki ihtimalli (ML veya Alt/Üst) piyasa marjını hesaplar (%)
+const calcTwoWayMargin = (o1, o2) => {
+  if (!(o1 > 1 && o2 > 1)) return 999;
+  return ((1 / o1) + (1 / o2) - 1) * 100;
+};
+
+// Öncelik sırasına göre büro sıralar (Pinnacle -> Betfair -> Unibet -> Bet365)
+const rankBookmaker = (bm) => {
+  const n = String(bm?.key || bm?.name || bm?.title || '');
+  if (/pinnacle/i.test(n)) return 0;
+  if (/betfair/i.test(n)) return 1;
+  if (/unibet/i.test(n)) return 2;
+  if (/bet365/i.test(n)) return 3;
+  return 9;
+};
+
 const pickSharpBookmaker = (bookmakers = []) => {
   if (!Array.isArray(bookmakers) || !bookmakers.length) return null;
-  return (
-    bookmakers.find(b => /pinnacle/i.test(b.key || b.name || b.title || '')) ||
-    bookmakers.find(b => /betfair/i.test(b.key || b.name || b.title || '')) ||
-    bookmakers.find(b => /unibet/i.test(b.key || b.name || b.title || '')) ||
-    bookmakers.find(b => /bet365/i.test(b.key || b.name || b.title || '')) ||
-    bookmakers[0]
-  );
+  const sorted = [...bookmakers].sort((a, b) => rankBookmaker(a) - rankBookmaker(b));
+  return sorted[0];
 };
 
 const TEAM_STATS = {
@@ -333,53 +344,64 @@ async function fetchApiBasketballOddsForGame(gameId) {
     if (!res.ok) return empty;
 
     const data = await res.json();
-    const item = data.response?.[0];
-    const bm = pickSharpBookmaker(item?.bookmakers || []);
-    if (!bm) return empty;
+    const bmList = data.response?.[0]?.bookmakers || [];
+    if (!bmList.length) return empty;
 
-    const bets = bm.bets || [];
-    const out = { ...empty, refBook: bm.name || 'API-Basketball' };
+    const sorted = [...bmList].sort((a, b) => rankBookmaker(a) - rankBookmaker(b));
 
-    for (const bet of bets) {
-      const bName = String(bet.name || '').toLowerCase();
-      const vals = bet.values || [];
+    for (const bm of sorted) {
+      const out = { ...empty, refBook: bm.name || 'API-Basketball' };
+      const bets = bm.bets || [];
 
-      if ((bName.includes('home/away') || bName.includes('winner')) && !out.ml1) {
-        const h = vals.find(v => String(v.value).toLowerCase() === 'home');
-        const a = vals.find(v => String(v.value).toLowerCase() === 'away');
-        if (h && Number(h.odd) > 1) out.ml1 = Number(h.odd);
-        if (a && Number(a.odd) > 1) out.ml2 = Number(a.odd);
-      }
+      for (const bet of bets) {
+        const bName = String(bet.name || '').toLowerCase();
+        const vals = bet.values || [];
 
-      if ((bName.includes('asian handicap') || bName.includes('handicap')) && out.spreadLine === null) {
-        const h = vals.find(v => String(v.value).toLowerCase().startsWith('home'));
-        const a = vals.find(v => String(v.value).toLowerCase().startsWith('away'));
-        if (h && Number(h.odd) > 1) {
-          const m = String(h.value).match(/([+-]?\d+(?:\.\d+)?)/);
-          if (m) {
-            out.spreadLine = Number(m[1]);
-            out.spreadOdds1 = Number(h.odd);
+        // Maç Sonucu (ML) - %12 marj sınırı
+        if ((bName.includes('home/away') || bName.includes('winner')) && !out.ml1) {
+          const h = vals.find(v => String(v.value).toLowerCase() === 'home');
+          const a = vals.find(v => String(v.value).toLowerCase() === 'away');
+          const o1 = Number(h?.odd), o2 = Number(a?.odd);
+          if (o1 > 1 && o2 > 1 && calcTwoWayMargin(o1, o2) <= 12) {
+            out.ml1 = o1;
+            out.ml2 = o2;
           }
         }
-        if (a && Number(a.odd) > 1) out.spreadOdds2 = Number(a.odd);
-      }
 
-      if (bName.includes('over/under') && out.totalLine === null) {
-        const ov = vals.find(v => String(v.value).toLowerCase().startsWith('over'));
-        const un = vals.find(v => String(v.value).toLowerCase().startsWith('under'));
-        if (ov && Number(ov.odd) > 1) {
-          const m = String(ov.value).match(/(\d+(?:\.\d+)?)/);
-          if (m && Number(m[1]) > 100) {
-            out.totalLine = Number(m[1]);
-            out.overOdds = Number(ov.odd);
+        // Handikap
+        if ((bName.includes('asian handicap') || bName.includes('handicap')) && out.spreadLine === null) {
+          const h = vals.find(v => String(v.value).toLowerCase().startsWith('home'));
+          const a = vals.find(v => String(v.value).toLowerCase().startsWith('away'));
+          if (h && Number(h.odd) > 1) {
+            const m = String(h.value).match(/([+-]?\d+(?:\.\d+)?)/);
+            if (m) {
+              out.spreadLine = Number(m[1]);
+              out.spreadOdds1 = Number(h.odd);
+            }
+          }
+          if (a && Number(a.odd) > 1) out.spreadOdds2 = Number(a.odd);
+        }
+
+        // Toplam Sayı (Alt/Üst) - %12 marj sınırı
+        if (bName.includes('over/under') && out.totalLine === null) {
+          const ov = vals.find(v => String(v.value).toLowerCase().startsWith('over'));
+          const un = vals.find(v => String(v.value).toLowerCase().startsWith('under'));
+          const oo = Number(ov?.odd), uu = Number(un?.odd);
+          if (ov && un && oo > 1 && uu > 1 && calcTwoWayMargin(oo, uu) <= 12) {
+            const m = String(ov.value).match(/(\d+(?:\.\d+)?)/);
+            if (m && Number(m[1]) > 100) {
+              out.totalLine = Number(m[1]);
+              out.overOdds = oo;
+              out.underOdds = uu;
+            }
           }
         }
-        if (un && Number(un.odd) > 1 && out.totalLine !== null) {
-          out.underOdds = Number(un.odd);
-        }
       }
+
+      if (out.ml1 || out.totalLine !== null) return out;
     }
-    return out;
+
+    return empty;
   } catch (err) {
     console.warn(`API-Basketball odds hatasi (game ${gameId}):`, err.message);
     return empty;
@@ -691,39 +713,59 @@ async function fetchOdds(standingsMap, apiBasketMap) {
             continue;
           }
 
-          const bm = pickSharpBookmaker(ev.bookmakers || []);
-          const refBook = bm?.title || bm?.key || null;
+          const sortedBms = [...(ev.bookmakers || [])].sort((a, b) => rankBookmaker(a) - rankBookmaker(b));
+          let refBook = null;
           let ml1 = null, ml2 = null;
           let spreadLine = null, spreadOdds1 = null, spreadOdds2 = null;
           let totalLine = null, overOdds = null, underOdds = null;
 
-          if (bm && Array.isArray(bm.markets)) {
-            const h2h = bm.markets.find(m => m.key === 'h2h');
-            if (h2h?.outcomes) {
-              const o1 = h2h.outcomes.find(o => o.name === ev.home_team);
-              const o2 = h2h.outcomes.find(o => o.name === ev.away_team);
-              if (o1 && Number(o1.price) > 1) ml1 = Number(o1.price);
-              if (o2 && Number(o2.price) > 1) ml2 = Number(o2.price);
-            }
-            const spM = bm.markets.find(m => m.key === 'spreads');
-            if (spM?.outcomes) {
-              const s1 = spM.outcomes.find(o => o.name === ev.home_team);
-              const s2 = spM.outcomes.find(o => o.name === ev.away_team);
-              if (s1) { spreadLine = Number(s1.point); spreadOdds1 = Number(s1.price); }
-              if (s2) { spreadOdds2 = Number(s2.price); }
-            }
-            const totM = bm.markets.find(m => m.key === 'totals');
-            if (totM?.outcomes) {
-              const ov = totM.outcomes.find(o => String(o.name).toLowerCase() === 'over');
-              const un = totM.outcomes.find(o => String(o.name).toLowerCase() === 'under');
-              if (ov && Number(ov.point) > 100) {
-                totalLine = Number(ov.point);
-                overOdds = Number(ov.price);
-              }
-              if (un && totalLine !== null) {
-                underOdds = Number(un.price);
+          for (const bm of sortedBms) {
+            if (!bm || !Array.isArray(bm.markets)) continue;
+            const candRef = bm.title || bm.key || null;
+
+            if (!ml1) {
+              const h2h = bm.markets.find(m => m.key === 'h2h');
+              if (h2h?.outcomes) {
+                const o1 = h2h.outcomes.find(o => o.name === ev.home_team);
+                const o2 = h2h.outcomes.find(o => o.name === ev.away_team);
+                const p1 = Number(o1?.price), p2 = Number(o2?.price);
+                if (p1 > 1 && p2 > 1 && calcTwoWayMargin(p1, p2) <= 12) {
+                  ml1 = p1; ml2 = p2;
+                  if (!refBook) refBook = candRef;
+                }
               }
             }
+
+            if (spreadLine === null) {
+              const spM = bm.markets.find(m => m.key === 'spreads');
+              if (spM?.outcomes) {
+                const s1 = spM.outcomes.find(o => o.name === ev.home_team);
+                const s2 = spM.outcomes.find(o => o.name === ev.away_team);
+                if (s1 && s2 && Number(s1.price) > 1 && Number(s2.price) > 1) {
+                  spreadLine = Number(s1.point);
+                  spreadOdds1 = Number(s1.price);
+                  spreadOdds2 = Number(s2.price);
+                  if (!refBook) refBook = candRef;
+                }
+              }
+            }
+
+            if (totalLine === null) {
+              const totM = bm.markets.find(m => m.key === 'totals');
+              if (totM?.outcomes) {
+                const ov = totM.outcomes.find(o => String(o.name).toLowerCase() === 'over');
+                const un = totM.outcomes.find(o => String(o.name).toLowerCase() === 'under');
+                const oo = Number(ov?.price), uu = Number(un?.price);
+                if (ov && un && Number(ov.point) > 100 && oo > 1 && uu > 1 && calcTwoWayMargin(oo, uu) <= 12) {
+                  totalLine = Number(ov.point);
+                  overOdds = oo;
+                  underOdds = uu;
+                  if (!refBook) refBook = candRef;
+                }
+              }
+            }
+
+            if (ml1 && totalLine !== null) break;
           }
 
           const isNcaaDefault = hs.source === 'ncaa_default' || hs.source === 'wncaa_default';
