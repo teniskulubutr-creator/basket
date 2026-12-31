@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:40:09.646Z",
+  "updatedAt": "2026-12-31T12:42:08.221Z",
   "count": 30,
   "matchedCount": 15,
   "oddsMatchedCount": 30,
@@ -1842,8 +1842,8 @@
         {
           "player": "Brandon Miller",
           "player_assists_line": 3.5,
-          "player_assists_over": 2.26,
-          "player_assists_under": 1.6,
+          "player_assists_over": 2.28,
+          "player_assists_under": 1.58,
           "player_points_line": 21.5,
           "player_points_over": 1.94,
           "player_points_under": 1.8,
@@ -1893,8 +1893,8 @@
           "player_points_over": 2.02,
           "player_points_under": 1.74,
           "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.58,
-          "player_rebounds_under": 2.28
+          "player_rebounds_over": 1.57,
+          "player_rebounds_under": 2.3
         },
         {
           "player": "Grant Williams",
@@ -1902,8 +1902,8 @@
           "player_points_over": 1.88,
           "player_points_under": 1.88,
           "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.66,
-          "player_rebounds_under": 2.14
+          "player_rebounds_over": 1.65,
+          "player_rebounds_under": 2.16
         }
       ]
     },
