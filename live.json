@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:40:14.979Z",
+  "updatedAt": "2026-12-31T23:52:30.331Z",
   "events": [
     {
       "id": "401910226",
@@ -90,17 +90,17 @@
       "id": "401910231",
       "league": "NBA",
       "state": "in",
-      "detail": "11:20 - 2nd",
+      "detail": "6:19 - 2nd",
       "homeTeam": "Sacramento Kings",
       "awayTeam": "Brooklyn Nets",
       "homeOrtg": 107.3,
       "homeDrtg": 120.1,
       "awayOrtg": 110.9,
       "awayDrtg": 115.5,
-      "scoreH": 31,
-      "scoreA": 27,
+      "scoreH": 43,
+      "scoreA": 41,
       "period": 2,
-      "remMin": 11.3,
+      "remMin": 6.3,
       "totalLine": 224.5
     },
     {
