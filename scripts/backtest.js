@@ -6,10 +6,10 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-// Ayarlar (İstersen GitHub Actions'tan değiştirebilirsin)
+// Ayarlar
 const LEAGUE_ID = Number(process.env.BT_LEAGUE_ID || 12);     // 12 = NBA, 120 = EuroLeague, 104 = BSL
 const SEASON = process.env.BT_SEASON || '2025-2026';         // Geçmiş sezon
-const MAX_GAMES = Number(process.env.BT_MAX_GAMES || 150);   // Kredi tasarrufu için üst sınır
+const MAX_GAMES = Number(process.env.BT_MAX_GAMES || 100);   // Kredi tasarrufu için üst sınır
 const MIN_EV = Number(process.env.BT_MIN_EV || 0.03);        // %3.0 EV eşiği
 const START_BANKROLL = 10000;
 
@@ -54,10 +54,38 @@ async function apiGet(path) {
   return json.response || [];
 }
 
+function extractTotalOdds(oddsResp) {
+  const bmList = oddsResp?.[0]?.bookmakers || [];
+  if (!bmList.length) return null;
+
+  // Önce sharp bürolar, yoksa tüm bürolarda ara
+  const ordered = [
+    ...bmList.filter(b => /pinnacle|bet365|unibet|1xbet/i.test(b.name)),
+    ...bmList.filter(b => !/pinnacle|bet365|unibet|1xbet/i.test(b.name))
+  ];
+
+  for (const bm of ordered) {
+    const bets = bm.bets || [];
+    const totBet = bets.find(b => /over\/under|total|points/i.test(b.name) && !/home|away|team|1st|2nd|3rd|4th|quarter|half/i.test(b.name));
+    if (!totBet?.values?.length) continue;
+
+    const overV = totBet.values.find(v => /^over\s+/i.test(String(v.value)));
+    if (!overV) continue;
+    const lineMatch = String(overV.value).match(/[\d.]+/);
+    const line = lineMatch ? Number(lineMatch[0]) : null;
+    const underV = line ? totBet.values.find(v => String(v.value).toLowerCase() === `under ${line}`) : null;
+    const oo = Number(overV?.odd), uu = Number(underV?.odd);
+
+    if (line > 100 && oo > 1 && uu > 1) {
+      return { book: bm.name, market: totBet.name, line, over: oo, under: uu };
+    }
+  }
+  return null;
+}
+
 async function runBacktest() {
   console.log(`🚀 Backtest Başlıyor: ${L.name} (${SEASON}) | Maks Maç: ${MAX_GAMES} | Min EV: %${(MIN_EV * 100).toFixed(1)}`);
 
-  // 1) Sezonun bitmiş maçlarını çek
   const allGames = await apiGet(`/games?league=${LEAGUE_ID}&season=${encodeURIComponent(SEASON)}`);
   const finished = allGames
     .filter(g => g.status?.short === 'FT' || g.status?.short === 'AOT')
@@ -66,7 +94,6 @@ async function runBacktest() {
 
   console.log(`📦 Toplam bitmiş maç: ${finished.length}`);
 
-  // Takımların kronolojik (leakage-free) ortalama skorlarını tut
   const teamHistory = new Map();
   const getTeamAvg = (teamId) => {
     const hist = teamHistory.get(teamId) || [];
@@ -91,11 +118,16 @@ async function runBacktest() {
     wins: 0,
     losses: 0,
     totalStaked: 0,
-    totalReturn: 0
+    totalReturn: 0,
+    msCorrect: 0,
+    totalAbsErr: 0,
+    spreadAbsErr: 0,
+    totalSqErr: 0
   };
 
   const betLog = [];
   const startIndex = Math.max(0, finished.length - MAX_GAMES);
+  let loggedSample = 0;
 
   for (let i = 0; i < finished.length; i++) {
     const g = finished[i];
@@ -103,8 +135,9 @@ async function runBacktest() {
     const aId = g.teams.away.id;
     const hScore = Number(g.scores.home.total);
     const aScore = Number(g.scores.away.total);
+    const actualTotal = hScore + aScore;
+    const actualSpread = hScore - aScore;
 
-    // Önce mevcut geçmişle tahmin yap (veri sızıntısını önlemek için maç sonucu sonra eklenir)
     if (i >= startIndex) {
       const hAvg = getTeamAvg(hId);
       const aAvg = getTeamAvg(aId);
@@ -113,27 +146,35 @@ async function runBacktest() {
 
       if (hAvg.games >= 3 && aAvg.games >= 3) {
         stats.testedGames++;
-        let bmOdds = null;
 
+        // Oransız model doğruluk metrikleri
+        const predHomeWin = estSpread > 0;
+        const actualHomeWin = actualSpread > 0;
+        if (predHomeWin === actualHomeWin) stats.msCorrect++;
+
+        const tErr = Math.abs(estTotal - actualTotal);
+        stats.totalAbsErr += tErr;
+        stats.totalSqErr += tErr * tErr;
+        stats.spreadAbsErr += Math.abs(estSpread - actualSpread);
+
+        let bmOdds = null;
         try {
           const oddsResp = await apiGet(`/odds?game=${g.id}`);
-          const bmList = oddsResp[0]?.bookmakers || [];
-          const bm = bmList.find(b => /pinnacle|bet365|unibet/i.test(b.name)) || bmList[0];
-          if (bm) {
-            const bets = bm.bets || [];
-            const totBet = bets.find(b => /over\/under/i.test(b.name));
-            if (totBet?.values) {
-              const overV = totBet.values.find(v => /^over\s+/i.test(v.value));
-              const line = overV ? Number((overV.value.match(/[\d.]+/) || [])[0]) : null;
-              const underV = line ? totBet.values.find(v => v.value === `Under ${line}`) : null;
-              const oo = Number(overV?.odd), uu = Number(underV?.odd);
-              if (line > 100 && oo > 1 && uu > 1) {
-                bmOdds = { book: bm.name, line, over: oo, under: uu };
-              }
-            }
+          bmOdds = extractTotalOdds(oddsResp);
+
+          // İlk 2 maçta oran bulunamazsa teşhis için ham yapıyı yazdır
+          if (!bmOdds && loggedSample < 2) {
+            loggedSample++;
+            const sampleBm = oddsResp?.[0]?.bookmakers?.[0];
+            console.log(`🔎 [Teşhis Maç #${g.id}] oddsResp uzunluk: ${oddsResp?.length || 0} | İlk büro: ${sampleBm?.name || 'YOK'} | Marketler: ${(sampleBm?.bets || []).map(b => b.name).join(', ') || 'YOK'}`);
           }
-          await sleep(120); // Rate limit koruması
-        } catch (e) {}
+          await sleep(120);
+        } catch (e) {
+          if (loggedSample < 2) {
+            loggedSample++;
+            console.log(`🔎 [Teşhis Hata Maç #${g.id}]: ${e.message}`);
+          }
+        }
 
         if (bmOdds) {
           stats.gamesWithOdds++;
@@ -147,8 +188,8 @@ async function runBacktest() {
           const evUnder = pUnder * bmOdds.under - 1;
 
           const pick = evOver >= evUnder
-            ? { side: 'ÜST', p: pOver, odds: bmOdds.over, ev: evOver, win: (hScore + aScore) > bmOdds.line }
-            : { side: 'ALT', p: pUnder, odds: bmOdds.under, ev: evUnder, win: (hScore + aScore) < bmOdds.line };
+            ? { side: 'ÜST', p: pOver, odds: bmOdds.over, ev: evOver, win: actualTotal > bmOdds.line }
+            : { side: 'ALT', p: pUnder, odds: bmOdds.under, ev: evUnder, win: actualTotal < bmOdds.line };
 
           if (pick.ev >= MIN_EV && bankroll > 50) {
             const kellyPct = Math.min(0.03, Math.max(0.005, (pick.ev / (pick.odds - 1)) * 0.25));
@@ -168,7 +209,8 @@ async function runBacktest() {
             betLog.push({
               date: g.date?.slice(0, 10),
               match: `${g.teams.home.name} vs ${g.teams.away.name}`,
-              score: `${hScore}-${aScore} (${hScore + aScore})`,
+              book: bmOdds.book,
+              score: `${hScore}-${aScore} (${actualTotal})`,
               pick: `${bmOdds.line} ${pick.side}`,
               odds: pick.odds,
               evPct: +(pick.ev * 100).toFixed(2),
@@ -181,7 +223,6 @@ async function runBacktest() {
       }
     }
 
-    // Maç sonucunu geçmişe ekle
     if (!teamHistory.has(hId)) teamHistory.set(hId, []);
     if (!teamHistory.has(aId)) teamHistory.set(aId, []);
     teamHistory.get(hId).push({ f: hScore, a: aScore });
@@ -191,6 +232,7 @@ async function runBacktest() {
   const netProfit = bankroll - START_BANKROLL;
   const roi = stats.totalStaked > 0 ? (netProfit / stats.totalStaked) * 100 : 0;
   const hitRate = stats.betsPlaced > 0 ? (stats.wins / stats.betsPlaced) * 100 : 0;
+  const n = Math.max(1, stats.testedGames);
 
   const summary = {
     league: L.name,
@@ -198,6 +240,12 @@ async function runBacktest() {
     minEvPct: +(MIN_EV * 100).toFixed(1),
     testedGames: stats.testedGames,
     gamesWithOdds: stats.gamesWithOdds,
+    modelAccuracy: {
+      msHitRatePct: +((stats.msCorrect / n) * 100).toFixed(2),
+      totalMAE: +(stats.totalAbsErr / n).toFixed(2),
+      totalRMSE: +(Math.sqrt(stats.totalSqErr / n)).toFixed(2),
+      spreadMAE: +(stats.spreadAbsErr / n).toFixed(2)
+    },
     betsPlaced: stats.betsPlaced,
     wins: stats.wins,
     losses: stats.losses,
@@ -210,7 +258,7 @@ async function runBacktest() {
   };
 
   console.log('\n================ BACKTEST RAPORU ================');
-  console.log(summary);
+  console.log(JSON.stringify(summary, null, 2));
   console.log('=================================================\n');
 
   fs.writeFileSync('backtest-report.json', JSON.stringify({ summary, betLog }, null, 2));
