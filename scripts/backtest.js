@@ -86,7 +86,7 @@ function extractTotalOdds(oddsResp) {
 const avgField = (arr, k) => arr.reduce((s, x) => s + x[k], 0) / arr.length;
 
 async function runBacktest() {
-  console.log(`🚀 Backtest v3 Başlıyor: ${L.name} (${SEASON}) | Maks Maç: ${MAX_GAMES} | Min EV: %${(MIN_EV * 100).toFixed(1)}`);
+  console.log(`🚀 Backtest v4 (Hibrit) Başlıyor: ${L.name} (${SEASON}) | Maks Maç: ${MAX_GAMES} | Min EV: %${(MIN_EV * 100).toFixed(1)}`);
 
   const allGames = await apiGet(`/games?league=${LEAGUE_ID}&season=${encodeURIComponent(SEASON)}`);
   const finished = allGames
@@ -97,37 +97,46 @@ async function runBacktest() {
   console.log(`📦 Toplam bitmiş maç: ${finished.length}`);
 
   const teamHistory = new Map();
-  const getTeamProfile = (teamId, isHome, currentTs) => {
+
+  // MS / Taraf için v3 profili (%70 isabet veren Ev/Dep + EWMA 72/28 + Regresyon)
+  const getSpreadProfile = (teamId, isHome, currentTs) => {
     const hist = teamHistory.get(teamId) || [];
     if (hist.length < 3) {
-      return { ppg: LEAGUE_AVG_PPG, oppg: LEAGUE_AVG_PPG, games: hist.length, isB2B: false, restDays: 3 };
+      return { ppg: LEAGUE_AVG_PPG, oppg: LEAGUE_AVG_PPG, games: hist.length, isB2B: false };
     }
 
-    // 1) Yumuşatılmış EWMA: 0.72 Sezon + 0.28 Son 8 Maç
     const recent8 = hist.slice(-8);
-    const seasonPpg = avgField(hist, 'f');
-    const seasonOppg = avgField(hist, 'a');
-    let ewmaPpg = 0.72 * seasonPpg + 0.28 * avgField(recent8, 'f');
-    let ewmaOppg = 0.72 * seasonOppg + 0.28 * avgField(recent8, 'a');
+    let ewmaPpg = 0.72 * avgField(hist, 'f') + 0.28 * avgField(recent8, 'f');
+    let ewmaOppg = 0.72 * avgField(hist, 'a') + 0.28 * avgField(recent8, 'a');
 
-    // 2) Ev / Deplasman ayrımı (%35 ağırlık)
     const split = hist.filter(x => x.isHome === isHome);
     if (split.length >= 4) {
       ewmaPpg = 0.65 * ewmaPpg + 0.35 * avgField(split, 'f');
       ewmaOppg = 0.65 * ewmaOppg + 0.35 * avgField(split, 'a');
     }
 
-    // 3) Lig ortalamasına regresyon
     const regPpg = LEAGUE_AVG_PPG + (ewmaPpg - LEAGUE_AVG_PPG) * 0.85;
     const regOppg = LEAGUE_AVG_PPG + (ewmaOppg - LEAGUE_AVG_PPG) * 0.85;
 
-    // 4) Back-to-Back (B2B) / Dinlenme günü hesabı
     const lastTs = hist[hist.length - 1].ts;
     const diffHours = (currentTs - lastTs) / 3600;
     const isB2B = diffHours > 0 && diffHours <= 30;
-    const restDays = Math.max(0, Math.floor(diffHours / 24));
 
-    return { ppg: regPpg, oppg: regOppg, games: hist.length, isB2B, restDays };
+    return { ppg: regPpg, oppg: regOppg, games: hist.length, isB2B };
+  };
+
+  // Toplam Sayı için v1 profili (14.73 MAE veren genel 0.58/0.42 + Son 5 Maç)
+  const getTotalProfile = (teamId) => {
+    const hist = teamHistory.get(teamId) || [];
+    if (hist.length < 3) {
+      return { ppg: LEAGUE_AVG_PPG, oppg: LEAGUE_AVG_PPG, games: hist.length };
+    }
+    const recent5 = hist.slice(-5);
+    return {
+      ppg: 0.58 * avgField(hist, 'f') + 0.42 * avgField(recent5, 'f'),
+      oppg: 0.58 * avgField(hist, 'a') + 0.42 * avgField(recent5, 'a'),
+      games: hist.length
+    };
   };
 
   let bankroll = START_BANKROLL;
@@ -163,28 +172,24 @@ async function runBacktest() {
     const actualSpread = hScore - aScore;
 
     if (i >= startIndex) {
-      const hP = getTeamProfile(hId, true, g.timestamp);
-      const aP = getTeamProfile(aId, false, g.timestamp);
+      const hS = getSpreadProfile(hId, true, g.timestamp);
+      const aS = getSpreadProfile(aId, false, g.timestamp);
+      const hT = getTotalProfile(hId);
+      const aT = getTotalProfile(aId);
 
-      if (hP.games >= 3 && aP.games >= 3) {
+      if (hS.games >= 3 && aS.games >= 3) {
         stats.testedGames++;
-        if (hP.isB2B || aP.isB2B) stats.b2bGames++;
+        if (hS.isB2B || aS.isB2B) stats.b2bGames++;
 
-        // v3: Çift tempo çarpması kaldırıldı (temiz ve dengeli)
-        let expHome = ((hP.ppg + aP.oppg) / 2) + (L.hca / 2);
-        let expAway = ((aP.ppg + hP.oppg) / 2) - (L.hca / 2);
-
-        // B2B dinlenme günü cezası
-        if (hP.isB2B) expHome -= L.b2bDrop;
-        if (aP.isB2B) expAway -= L.b2bDrop;
-
+        // MS / Fark hesabı (v3)
+        let expHome = ((hS.ppg + aS.oppg) / 2) + (L.hca / 2);
+        let expAway = ((aS.ppg + hS.oppg) / 2) - (L.hca / 2);
+        if (hS.isB2B) expHome -= L.b2bDrop;
+        if (aS.isB2B) expAway -= L.b2bDrop;
         const estSpread = expHome - expAway;
-        let estTotal = expHome + expAway;
 
-        // Blowout (fark) sönümlemesi: fark >= 11 ise 4. periyot yedek etkisiyle toplam sayı düşer
-        if (Math.abs(estSpread) >= 11) {
-          estTotal -= Math.min(3.0, (Math.abs(estSpread) - 10) * 0.35);
-        }
+        // Toplam Sayı hesabı (v1)
+        const estTotal = (hT.ppg + aT.oppg + aT.ppg + hT.oppg) / 2;
 
         const predHomeWin = estSpread > 0;
         const actualHomeWin = actualSpread > 0;
@@ -272,7 +277,7 @@ async function runBacktest() {
   const summary = {
     league: L.name,
     season: SEASON,
-    modelVersion: 'v3 (EWMA 72/28 + Home/Away + B2B + Blowout, no double pace)',
+    modelVersion: 'v4 (Hybrid: v3 MS/Spread + v1 Total)',
     minEvPct: +(MIN_EV * 100).toFixed(1),
     testedGames: stats.testedGames,
     b2bGamesDetected: stats.b2bGames,
