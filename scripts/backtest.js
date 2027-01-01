@@ -14,13 +14,14 @@ const MIN_EV = Number(process.env.BT_MIN_EV || 0.03);        // %3.0 EV eşiği
 const START_BANKROLL = 10000;
 
 const LEAGUE_PROFILES = {
-  12:  { name: 'NBA',        avgPace: 99.2, avgOrtg: 115.3, hca: 2.4, baseStd: 17.5 },
-  120: { name: 'EUROLEAGUE', avgPace: 74.8, avgOrtg: 116.5, hca: 3.3, baseStd: 13.5 },
-  104: { name: 'BSL',        avgPace: 74.5, avgOrtg: 112.5, hca: 3.2, baseStd: 14.5 },
-  194: { name: 'EUROCUP',    avgPace: 75.5, avgOrtg: 112.7, hca: 3.1, baseStd: 14.0 }
+  12:  { name: 'NBA',        avgPace: 99.2, avgOrtg: 115.3, hca: 2.4, baseStd: 17.5, b2bDrop: 2.2 },
+  120: { name: 'EUROLEAGUE', avgPace: 74.8, avgOrtg: 116.5, hca: 3.3, baseStd: 13.5, b2bDrop: 2.0 },
+  104: { name: 'BSL',        avgPace: 74.5, avgOrtg: 112.5, hca: 3.2, baseStd: 14.5, b2bDrop: 1.8 },
+  194: { name: 'EUROCUP',    avgPace: 75.5, avgOrtg: 112.7, hca: 3.1, baseStd: 14.0, b2bDrop: 1.9 }
 };
 
 const L = LEAGUE_PROFILES[LEAGUE_ID] || LEAGUE_PROFILES[12];
+const LEAGUE_AVG_PPG = (L.avgPace / 100) * L.avgOrtg;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const Phi = z => {
@@ -58,7 +59,6 @@ function extractTotalOdds(oddsResp) {
   const bmList = oddsResp?.[0]?.bookmakers || [];
   if (!bmList.length) return null;
 
-  // Önce sharp bürolar, yoksa tüm bürolarda ara
   const ordered = [
     ...bmList.filter(b => /pinnacle|bet365|unibet|1xbet/i.test(b.name)),
     ...bmList.filter(b => !/pinnacle|bet365|unibet|1xbet/i.test(b.name))
@@ -83,8 +83,10 @@ function extractTotalOdds(oddsResp) {
   return null;
 }
 
+const avgField = (arr, k) => arr.reduce((s, x) => s + x[k], 0) / arr.length;
+
 async function runBacktest() {
-  console.log(`🚀 Backtest Başlıyor: ${L.name} (${SEASON}) | Maks Maç: ${MAX_GAMES} | Min EV: %${(MIN_EV * 100).toFixed(1)}`);
+  console.log(`🚀 Gelişmiş Backtest Başlıyor: ${L.name} (${SEASON}) | Maks Maç: ${MAX_GAMES} | Min EV: %${(MIN_EV * 100).toFixed(1)}`);
 
   const allGames = await apiGet(`/games?league=${LEAGUE_ID}&season=${encodeURIComponent(SEASON)}`);
   const finished = allGames
@@ -94,17 +96,43 @@ async function runBacktest() {
 
   console.log(`📦 Toplam bitmiş maç: ${finished.length}`);
 
+  // Takım geçmişi: genel + ev/deplasman ayrı + son maç zamanı (B2B hesabı için)
   const teamHistory = new Map();
-  const getTeamAvg = (teamId) => {
+  const getTeamProfile = (teamId, isHome, currentTs) => {
     const hist = teamHistory.get(teamId) || [];
-    if (hist.length < 3) return { ppg: (L.avgPace / 100) * L.avgOrtg, oppg: (L.avgPace / 100) * L.avgOrtg, games: hist.length };
-    const recent = hist.slice(-5);
-    const avg = (arr, k) => arr.reduce((s, x) => s + x[k], 0) / arr.length;
-    return {
-      ppg: 0.58 * avg(hist, 'f') + 0.42 * avg(recent, 'f'),
-      oppg: 0.58 * avg(hist, 'a') + 0.42 * avg(recent, 'a'),
-      games: hist.length
-    };
+    if (hist.length < 3) {
+      return { ppg: LEAGUE_AVG_PPG, oppg: LEAGUE_AVG_PPG, paceMult: 1.0, games: hist.length, isB2B: false, restDays: 3 };
+    }
+
+    // 1) Yumuşatılmış EWMA: 0.72 Sezon + 0.28 Son 8 Maç
+    const recent8 = hist.slice(-8);
+    const seasonPpg = avgField(hist, 'f');
+    const seasonOppg = avgField(hist, 'a');
+    let ewmaPpg = 0.72 * seasonPpg + 0.28 * avgField(recent8, 'f');
+    let ewmaOppg = 0.72 * seasonOppg + 0.28 * avgField(recent8, 'a');
+
+    // 2) Ev / Deplasman ayrımı (yeterli maç varsa %35 ağırlıkla karıştır)
+    const split = hist.filter(x => x.isHome === isHome);
+    if (split.length >= 4) {
+      ewmaPpg = 0.65 * ewmaPpg + 0.35 * avgField(split, 'f');
+      ewmaOppg = 0.65 * ewmaOppg + 0.35 * avgField(split, 'a');
+    }
+
+    // 3) Lig ortalamasına regresyon (aşırı sapmaları sönümle)
+    const regPpg = LEAGUE_AVG_PPG + (ewmaPpg - LEAGUE_AVG_PPG) * 0.85;
+    const regOppg = LEAGUE_AVG_PPG + (ewmaOppg - LEAGUE_AVG_PPG) * 0.85;
+
+    // 4) Tempo çarpanı (takımın oynadığı maçların toplam skor yoğunluğu)
+    const teamMatchAvgTotal = regPpg + regOppg;
+    const paceMult = Math.max(0.88, Math.min(1.12, teamMatchAvgTotal / (LEAGUE_AVG_PPG * 2)));
+
+    // 5) Back-to-Back (B2B) / Dinlenme günü hesabı
+    const lastTs = hist[hist.length - 1].ts;
+    const diffHours = (currentTs - lastTs) / 3600;
+    const isB2B = diffHours > 0 && diffHours <= 30;
+    const restDays = Math.max(0, Math.floor(diffHours / 24));
+
+    return { ppg: regPpg, oppg: regOppg, paceMult, games: hist.length, isB2B, restDays };
   };
 
   let bankroll = START_BANKROLL;
@@ -122,7 +150,8 @@ async function runBacktest() {
     msCorrect: 0,
     totalAbsErr: 0,
     spreadAbsErr: 0,
-    totalSqErr: 0
+    totalSqErr: 0,
+    b2bGames: 0
   };
 
   const betLog = [];
@@ -139,15 +168,30 @@ async function runBacktest() {
     const actualSpread = hScore - aScore;
 
     if (i >= startIndex) {
-      const hAvg = getTeamAvg(hId);
-      const aAvg = getTeamAvg(aId);
-      const estTotal = (hAvg.ppg + aAvg.oppg + aAvg.ppg + hAvg.oppg) / 2;
-      const estSpread = (hAvg.ppg - hAvg.oppg) - (aAvg.ppg - aAvg.oppg) + L.hca;
+      const hP = getTeamProfile(hId, true, g.timestamp);
+      const aP = getTeamProfile(aId, false, g.timestamp);
 
-      if (hAvg.games >= 3 && aAvg.games >= 3) {
+      if (hP.games >= 3 && aP.games >= 3) {
         stats.testedGames++;
+        if (hP.isB2B || aP.isB2B) stats.b2bGames++;
 
-        // Oransız model doğruluk metrikleri
+        // Tempo (pace) tabanlı beklenen skor hesabı
+        const combinedPace = (hP.paceMult * aP.paceMult);
+        let expHome = ((hP.ppg + aP.oppg) / 2) * Math.sqrt(combinedPace) + (L.hca / 2);
+        let expAway = ((aP.ppg + hP.oppg) / 2) * Math.sqrt(combinedPace) - (L.hca / 2);
+
+        // B2B dinlenme günü cezası
+        if (hP.isB2B) expHome -= L.b2bDrop;
+        if (aP.isB2B) expAway -= L.b2bDrop;
+
+        const estSpread = expHome - expAway;
+        let estTotal = expHome + expAway;
+
+        // Blowout (fark) sönümlemesi: fark >= 11 ise 4. periyot yedek etkisiyle toplam sayı düşer
+        if (Math.abs(estSpread) >= 11) {
+          estTotal -= Math.min(3.0, (Math.abs(estSpread) - 10) * 0.35);
+        }
+
         const predHomeWin = estSpread > 0;
         const actualHomeWin = actualSpread > 0;
         if (predHomeWin === actualHomeWin) stats.msCorrect++;
@@ -161,12 +205,10 @@ async function runBacktest() {
         try {
           const oddsResp = await apiGet(`/odds?game=${g.id}`);
           bmOdds = extractTotalOdds(oddsResp);
-
-          // İlk 2 maçta oran bulunamazsa teşhis için ham yapıyı yazdır
           if (!bmOdds && loggedSample < 2) {
             loggedSample++;
             const sampleBm = oddsResp?.[0]?.bookmakers?.[0];
-            console.log(`🔎 [Teşhis Maç #${g.id}] oddsResp uzunluk: ${oddsResp?.length || 0} | İlk büro: ${sampleBm?.name || 'YOK'} | Marketler: ${(sampleBm?.bets || []).map(b => b.name).join(', ') || 'YOK'}`);
+            console.log(`🔎 [Teşhis Maç #${g.id}] oddsResp uzunluk: ${oddsResp?.length || 0} | İlk büro: ${sampleBm?.name || 'YOK'}`);
           }
           await sleep(120);
         } catch (e) {
@@ -178,7 +220,6 @@ async function runBacktest() {
 
         if (bmOdds) {
           stats.gamesWithOdds++;
-          const [impO, impU] = devigTwoWay(bmOdds.over, bmOdds.under);
           const marketWeight = 0.65;
           const blendedTotal = marketWeight * bmOdds.line + (1 - marketWeight) * estTotal;
           const pOver = Phi((blendedTotal - bmOdds.line) / L.baseStd);
@@ -225,8 +266,8 @@ async function runBacktest() {
 
     if (!teamHistory.has(hId)) teamHistory.set(hId, []);
     if (!teamHistory.has(aId)) teamHistory.set(aId, []);
-    teamHistory.get(hId).push({ f: hScore, a: aScore });
-    teamHistory.get(aId).push({ f: aScore, a: hScore });
+    teamHistory.get(hId).push({ f: hScore, a: aScore, isHome: true, ts: g.timestamp });
+    teamHistory.get(aId).push({ f: aScore, a: hScore, isHome: false, ts: g.timestamp });
   }
 
   const netProfit = bankroll - START_BANKROLL;
@@ -237,8 +278,10 @@ async function runBacktest() {
   const summary = {
     league: L.name,
     season: SEASON,
+    modelVersion: 'v2 (EWMA 72/28 + Home/Away + Pace + B2B + Blowout)',
     minEvPct: +(MIN_EV * 100).toFixed(1),
     testedGames: stats.testedGames,
+    b2bGamesDetected: stats.b2bGames,
     gamesWithOdds: stats.gamesWithOdds,
     modelAccuracy: {
       msHitRatePct: +((stats.msCorrect / n) * 100).toFixed(2),
