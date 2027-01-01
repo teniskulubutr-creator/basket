@@ -1,0 +1,43 @@
+name: CourtSci Backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      league_id:
+        description: 'Lig ID (12=NBA, 120=EuroLeague, 104=BSL)'
+        required: true
+        default: '12'
+      season:
+        description: 'Sezon (ör. 2025-2026)'
+        required: true
+        default: '2025-2026'
+      max_games:
+        description: 'Test edilecek maç sayısı (kredi tasarrufu)'
+        required: true
+        default: '100'
+      min_ev:
+        description: 'Minimum EV eşiği (0.03 = %3)'
+        required: true
+        default: '0.03'
+
+jobs:
+  run-backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Backtest
+        env:
+          API_BASKETBALL_KEY: ${{ secrets.API_BASKETBALL_KEY }}
+          BT_LEAGUE_ID: ${{ github.event.inputs.league_id }}
+          BT_SEASON: ${{ github.event.inputs.season }}
+          BT_MAX_GAMES: ${{ github.event.inputs.max_games }}
+          BT_MIN_EV: ${{ github.event.inputs.min_ev }}
+        run: node scripts/backtest.js
+      - name: Upload Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-report
+          path: backtest-report.json
