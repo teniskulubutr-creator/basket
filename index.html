@@ -42,7 +42,7 @@
         </div>
         <div>
           <h1 class="text-base font-extrabold tracking-tight text-white leading-none">CourtSci AI</h1>
-          <p class="text-[11px] text-slate-400 mt-0.5">Gerçek Veri &amp; Sharp Büro Motoru</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Gerçek Veri &amp; Sharp Büro Motoru (v4 Hibrit)</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
@@ -515,10 +515,17 @@ function calcInjuryDelta(injuries, league) {
 function calcFatigueDelta(team, isAway, league) {
   let ortg = 0, drtg = 0, pace = 0;
   const notes = [];
-  if (team.rest === 0) {
+  const isDoubleRoundLeague = league.code === 'EUROLEAGUE' || league.code === 'EUROCUP';
+  const hrs = Number(team.hoursSinceLastGame);
+  const isFatiguedByHours = Number.isFinite(hrs) && hrs > 0 && hrs <= (isDoubleRoundLeague ? 56 : 30);
+
+  if (team.rest === 0 || (isFatiguedByHours && !isDoubleRoundLeague)) {
     ortg += league.b2bOrtg; drtg += league.b2bDrtg; pace -= 1.1;
     if (isAway) { ortg -= 0.7; drtg += 0.5; notes.push("Deplasman Back-to-Back (0 gün dinlenme)"); }
     else notes.push("Ev Sahibi Back-to-Back");
+  } else if (isDoubleRoundLeague && (isFatiguedByHours || team.rest === 1)) {
+    ortg += league.b2bOrtg * 0.85; drtg += league.b2bDrtg * 0.85; pace -= 0.8;
+    notes.push("Çift Maç Haftası Yorgunluğu (≤56 saat)");
   }
   if (team.g4 >= 3) {
     ortg -= 0.9; drtg += 0.6; pace -= 0.6;
@@ -1418,7 +1425,7 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script>
-// ==================== 8. COURTSCI EK MODÜLÜ (API-BASKETBALL + THE ODDS API, SHARP DE-VIG & CANLI REGRESYON) ====================
+// ==================== 8. COURTSCI EK MODÜLÜ (v4 HİBRİT MOTOR, SHARP DE-VIG & CANLI REGRESYON) ====================
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -1466,15 +1473,23 @@ window.addEventListener("DOMContentLoaded", () => {
 
   predictMatchOutcome = (code, home, away, markets = [], synthetic = false, matchId = null) => {
     const l = LEAGUES[code] || LEAGUES.NBA;
-    const regress = (val, mean, weight = 0.82) => mean + (val - mean) * weight;
+    const regress = (val, mean, weight = 0.85) => mean + (val - mean) * weight;
 
-    const buildSide = (t, isAway) => {
+    const buildSide = (t, isAway, mode = 'total') => {
       const inj = calcInjuryDelta(t.injuries || [], l);
       const fat = calcFatigueDelta(t, isAway, l);
 
-      const rawPace = ewma(t.seasonPace || l.avgPace, t.recentPace || t.seasonPace || l.avgPace, 0.42);
-      const rawOrtg = ewma(t.seasonOrtg || l.avgOrtg, t.recentOrtg || t.seasonOrtg || l.avgOrtg, 0.42);
-      const rawDrtg = ewma(t.seasonDrtg || l.avgOrtg, t.recentDrtg || t.seasonDrtg || l.avgOrtg, 0.42);
+      // v4 Hibrit: MS/Handikap için EWMA 72/28 (w=0.28), Toplam Sayı için v1 EWMA 58/42 (w=0.42)
+      const w = mode === 'spread' ? 0.28 : 0.42;
+      const rawPace = ewma(t.seasonPace || l.avgPace, t.recentPace || t.seasonPace || l.avgPace, w);
+      let rawOrtg = ewma(t.seasonOrtg || l.avgOrtg, t.recentOrtg || t.seasonOrtg || l.avgOrtg, w);
+      let rawDrtg = ewma(t.seasonDrtg || l.avgOrtg, t.recentDrtg || t.seasonDrtg || l.avgOrtg, w);
+
+      // Ev / Deplasman ayrımı varsa sadece MS/Handikap (spread) tarafında %35 ağırlıkla karıştır
+      if (mode === 'spread' && t.splitOrtg != null && t.splitDrtg != null) {
+        rawOrtg = 0.65 * rawOrtg + 0.35 * Number(t.splitOrtg);
+        rawDrtg = 0.65 * rawDrtg + 0.35 * Number(t.splitDrtg);
+      }
 
       const efgDiff = ((t.efg ?? 0.52) - (t.oppEfg ?? 0.52)) * 18.0;
       const orbDiff = ((t.orb ?? 0.25) - (1 - (t.drb ?? 0.75))) * 12.0;
@@ -1483,29 +1498,31 @@ window.addEventListener("DOMContentLoaded", () => {
       const ffBonus = Math.max(-4.0, Math.min(4.0, (efgDiff + orbDiff + tovDiff + ftrDiff) * 0.18));
 
       return {
-        p: regress(rawPace, l.avgPace, 0.80) + fat.pace,
-        o: regress(rawOrtg, l.avgOrtg, 0.84) + inj.ortg + fat.ortg + ffBonus,
-        d: regress(rawDrtg, l.avgOrtg, 0.84) + inj.drtg + fat.drtg - ffBonus * 0.5,
+        p: regress(rawPace, l.avgPace, mode === 'spread' ? 0.85 : 0.80) + fat.pace,
+        o: regress(rawOrtg, l.avgOrtg, mode === 'spread' ? 0.85 : 0.84) + inj.ortg + fat.ortg + ffBonus,
+        d: regress(rawDrtg, l.avgOrtg, mode === 'spread' ? 0.85 : 0.84) + inj.drtg + fat.drtg - ffBonus * 0.5,
         varMult: inj.varMult || 1.0,
         notes: [...inj.notes, ...fat.notes].map(n => `${t.name}: ${n}`)
       };
     };
 
-    const h = buildSide(home, false);
-    const a = buildSide(away, true);
+    // MS / Handikap için v3 profili (EWMA 72/28 + Ev/Dep + Regresyon)
+    const hS = buildSide(home, false, 'spread');
+    const aS = buildSide(away, true, 'spread');
+    const expPaceS = Math.max(l.avgPace * 0.85, Math.min(l.avgPace * 1.15, (hS.p * aS.p) / l.avgPace));
+    const regHomeS = (expPaceS / 100) * (hS.o + aS.d - l.avgOrtg) + (l.hca / 2);
+    const regAwayS = (expPaceS / 100) * (aS.o + hS.d - l.avgOrtg) - (l.hca / 2);
+    let spread = regHomeS - regAwayS;
 
-    const expPace = Math.max(
-      l.avgPace * 0.85,
-      Math.min(l.avgPace * 1.15, (h.p * a.p) / l.avgPace)
-    );
+    // Toplam Sayı için v1 profili (EWMA 58/42)
+    const hT = buildSide(home, false, 'total');
+    const aT = buildSide(away, true, 'total');
+    const expPace = Math.max(l.avgPace * 0.85, Math.min(l.avgPace * 1.15, (hT.p * aT.p) / l.avgPace));
+    const regHomeT = (expPace / 100) * (hT.o + aT.d - l.avgOrtg) + (l.hca / 2);
+    const regAwayT = (expPace / 100) * (aT.o + hT.d - l.avgOrtg) - (l.hca / 2);
+    let regTotal = regHomeT + regAwayT;
 
-    const regHome = (expPace / 100) * (h.o + a.d - l.avgOrtg) + (l.hca / 2);
-    const regAway = (expPace / 100) * (a.o + h.d - l.avgOrtg) - (l.hca / 2);
-
-    let spread = regHome - regAway;
-    let regTotal = regHome + regAway;
-
-    const notes = [...h.notes, ...a.notes];
+    const notes = [...hS.notes, ...aS.notes];
 
     let blowoutAdj = 0;
     if (Math.abs(spread) >= 12) {
@@ -1518,7 +1535,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const otExpectedPts = otProbDec * l.avgOtPts;
     let total = regTotal + otExpectedPts;
 
-    const varScale = Math.max(1.0, (h.varMult + a.varMult) / 2);
+    const varScale = Math.max(1.0, (hS.varMult + aS.varMult) / 2);
     const sigM = l.baseStd * 0.75 * varScale;
     const sigT = l.baseStd * varScale;
 
@@ -2488,95 +2505,4 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function injectIddaaButtons() {
     document.querySelectorAll('[data-card-match-id]').forEach(card => {
-      if (card.querySelector('[data-iddaa-cmp-btn]')) return;
-      const matchId = card.dataset.cardMatchId;
-
-      const btn = document.createElement('button');
-      btn.dataset.iddaaCmpBtn = '1';
-      btn.className = 'w-full py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-amber-300 text-xs font-bold mt-1.5 transition';
-      btn.textContent = '⚖️ İddaa ile Kıyasla (Gecikme / Barem)';
-
-      btn.onclick = () => {
-        const m = (state.matches || []).find(x => x.id === matchId);
-        if (!m) return showToast('Maç bulunamadı.');
-
-        const ml = (m.markets || []).find(x => x.type === 'ML' && x.home > 1 && x.away > 1);
-        const tot = (m.markets || []).find(x => x.type === 'FULL_TOTAL' && x.line > 100);
-
-        const raw = prompt(
-          `Global (Pinnacle/Ref) verisi: ${ml ? `MS ${ml.home.toFixed(2)}-${ml.away.toFixed(2)}` : 'MS Yok'} | Barem: ${tot?.line ?? 'Yok'}\n\n` +
-          `İddaa oranlarını sırayla boşlukla girin:\n` +
-          `MS1 MS2 Barem (Opsiyonel)\n` +
-          `Örnek: 1.72 1.80 217.5`
-        );
-        if (!raw) return;
-
-        const parts = raw.trim().split(/\s+/).map(num);
-        const id1 = parts[0], id2 = parts[1], idLine = parts[2] || 0;
-
-        if (!(id1 > 1 || id2 > 1 || idLine > 100)) {
-          return showToast('Geçerli İddaa oranı veya barem girin.');
-        }
-
-        const alerts = [];
-        let badgeCls = 'bg-slate-800/80 border-slate-700 text-slate-300';
-        let title = '⚖️ İddaa Normal / Marjlı (Fırsat Yok)';
-
-        if (ml && id1 > 1 && id2 > 1) {
-          const [p1, p2] = devigTwoWay(ml.home, ml.away);
-          const fair1 = 1 / p1, fair2 = 1 / p2;
-          const ev1 = (p1 * id1 - 1) * 100;
-          const ev2 = (p2 * id2 - 1) * 100;
-          const idMargin = ((1 / id1 + 1 / id2) - 1) * 100;
-
-          alerts.push(`MS1 Adil: <b>${fair1.toFixed(2)}</b> (İddaa: <b>${id1.toFixed(2)}</b> • EV: <b>${ev1 >= 0 ? '+' : ''}${ev1.toFixed(1)}%</b>)`);
-          alerts.push(`MS2 Adil: <b>${fair2.toFixed(2)}</b> (İddaa: <b>${id2.toFixed(2)}</b> • EV: <b>${ev2 >= 0 ? '+' : ''}${ev2.toFixed(1)}%</b>)`);
-          alerts.push(`İddaa MS Marjı: <b>%${idMargin.toFixed(1)}</b>`);
-
-          if (ev1 >= 1.5 || id1 >= fair1) {
-            title = '🚨 İDDAA GERİ KALDI — MS 1 Değerli!';
-            badgeCls = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
-          } else if (ev2 >= 1.5 || id2 >= fair2) {
-            title = '🚨 İDDAA GERİ KALDI — MS 2 Değerli!';
-            badgeCls = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
-          }
-        }
-
-        if (tot?.line > 100 && idLine > 100) {
-          const diff = tot.line - idLine;
-          const absDiff = Math.abs(diff);
-          alerts.push(`Barem: Global <b>${tot.line}</b> vs İddaa <b>${idLine}</b> (Fark: <b>${diff > 0 ? '+' : ''}${diff.toFixed(1)}</b> sayı)`);
-
-          if (absDiff >= 2.5) {
-            title = diff > 0
-              ? `🔥 BAREM KAYMASI (+${absDiff.toFixed(1)}) — İddaa ${idLine} ÜST Değerli!`
-              : `🔥 BAREM KAYMASI (-${absDiff.toFixed(1)}) — İddaa ${idLine} ALT Değerli!`;
-            badgeCls = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
-          }
-        }
-
-        let box = card.querySelector('[data-iddaa-cmp-result]');
-        if (!box) {
-          box = document.createElement('div');
-          box.dataset.iddaaCmpResult = '1';
-          card.appendChild(box);
-        }
-        box.className = `mt-2 rounded-xl border p-2.5 text-[11px] space-y-1 ${badgeCls}`;
-        box.innerHTML = `<div class="font-extrabold">${title}</div><div class="text-slate-200 space-y-0.5">${alerts.map(a => `<div>• ${a}</div>`).join('')}</div>`;
-      };
-
-      card.appendChild(btn);
-    });
-  }
-
-  const _origRenderList = renderMatchList;
-  renderMatchList = function() {
-    if (typeof _origRenderList === 'function') _origRenderList();
-    injectIddaaButtons();
-  };
-
-  setTimeout(injectIddaaButtons, 500);
-})();
-</script>
-</body>
-</html>
+      if (card.querySelector('[data-iddaa-cmp-btn]
