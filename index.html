@@ -2468,5 +2468,115 @@ window.addEventListener("DOMContentLoaded", () => {
   }, 400);
 })();
 </script>
+<script>
+// ==================== 11. İDDAA GECİKME & BAREM KAYMASI KARŞILAŞTIRICI ====================
+(() => {
+  const num = v => Number(String(v ?? '').replace(',', '.')) || 0;
+
+  function devigTwoWay(o1, o2) {
+    const q1 = 1 / o1, q2 = 1 / o2;
+    let lo = 1.0, hi = 2.0;
+    for (let i = 0; i < 28; i++) {
+      const k = (lo + hi) / 2;
+      if (Math.pow(q1, k) + Math.pow(q2, k) > 1) lo = k;
+      else hi = k;
+    }
+    const k = (lo + hi) / 2;
+    const p1 = Math.pow(q1, k);
+    return [p1, 1 - p1];
+  }
+
+  function injectIddaaButtons() {
+    document.querySelectorAll('[data-card-match-id]').forEach(card => {
+      if (card.querySelector('[data-iddaa-cmp-btn]')) return;
+      const matchId = card.dataset.cardMatchId;
+
+      const btn = document.createElement('button');
+      btn.dataset.iddaaCmpBtn = '1';
+      btn.className = 'w-full py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-amber-300 text-xs font-bold mt-1.5 transition';
+      btn.textContent = '⚖️ İddaa ile Kıyasla (Gecikme / Barem)';
+
+      btn.onclick = () => {
+        const m = (state.matches || []).find(x => x.id === matchId);
+        if (!m) return showToast('Maç bulunamadı.');
+
+        const ml = (m.markets || []).find(x => x.type === 'ML' && x.home > 1 && x.away > 1);
+        const tot = (m.markets || []).find(x => x.type === 'FULL_TOTAL' && x.line > 100);
+
+        const raw = prompt(
+          `Global (Pinnacle/Ref) verisi: ${ml ? `MS ${ml.home.toFixed(2)}-${ml.away.toFixed(2)}` : 'MS Yok'} | Barem: ${tot?.line ?? 'Yok'}\n\n` +
+          `İddaa oranlarını sırayla boşlukla girin:\n` +
+          `MS1 MS2 Barem (Opsiyonel)\n` +
+          `Örnek: 1.72 1.80 217.5`
+        );
+        if (!raw) return;
+
+        const parts = raw.trim().split(/\s+/).map(num);
+        const id1 = parts[0], id2 = parts[1], idLine = parts[2] || 0;
+
+        if (!(id1 > 1 || id2 > 1 || idLine > 100)) {
+          return showToast('Geçerli İddaa oranı veya barem girin.');
+        }
+
+        const alerts = [];
+        let badgeCls = 'bg-slate-800/80 border-slate-700 text-slate-300';
+        let title = '⚖️ İddaa Normal / Marjlı (Fırsat Yok)';
+
+        if (ml && id1 > 1 && id2 > 1) {
+          const [p1, p2] = devigTwoWay(ml.home, ml.away);
+          const fair1 = 1 / p1, fair2 = 1 / p2;
+          const ev1 = (p1 * id1 - 1) * 100;
+          const ev2 = (p2 * id2 - 1) * 100;
+          const idMargin = ((1 / id1 + 1 / id2) - 1) * 100;
+
+          alerts.push(`MS1 Adil: <b>${fair1.toFixed(2)}</b> (İddaa: <b>${id1.toFixed(2)}</b> • EV: <b>${ev1 >= 0 ? '+' : ''}${ev1.toFixed(1)}%</b>)`);
+          alerts.push(`MS2 Adil: <b>${fair2.toFixed(2)}</b> (İddaa: <b>${id2.toFixed(2)}</b> • EV: <b>${ev2 >= 0 ? '+' : ''}${ev2.toFixed(1)}%</b>)`);
+          alerts.push(`İddaa MS Marjı: <b>%${idMargin.toFixed(1)}</b>`);
+
+          if (ev1 >= 1.5 || id1 >= fair1) {
+            title = '🚨 İDDAA GERİ KALDI — MS 1 Değerli!';
+            badgeCls = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+          } else if (ev2 >= 1.5 || id2 >= fair2) {
+            title = '🚨 İDDAA GERİ KALDI — MS 2 Değerli!';
+            badgeCls = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+          }
+        }
+
+        if (tot?.line > 100 && idLine > 100) {
+          const diff = tot.line - idLine;
+          const absDiff = Math.abs(diff);
+          alerts.push(`Barem: Global <b>${tot.line}</b> vs İddaa <b>${idLine}</b> (Fark: <b>${diff > 0 ? '+' : ''}${diff.toFixed(1)}</b> sayı)`);
+
+          if (absDiff >= 2.5) {
+            title = diff > 0
+              ? `🔥 BAREM KAYMASI (+${absDiff.toFixed(1)}) — İddaa ${idLine} ÜST Değerli!`
+              : `🔥 BAREM KAYMASI (-${absDiff.toFixed(1)}) — İddaa ${idLine} ALT Değerli!`;
+            badgeCls = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+          }
+        }
+
+        let box = card.querySelector('[data-iddaa-cmp-result]');
+        if (!box) {
+          box = document.createElement('div');
+          box.dataset.iddaaCmpResult = '1';
+          card.appendChild(box);
+        }
+        box.className = `mt-2 rounded-xl border p-2.5 text-[11px] space-y-1 ${badgeCls}`;
+        box.innerHTML = `<div class="font-extrabold">${title}</div><div class="text-slate-200 space-y-0.5">${alerts.map(a => `<div>• ${a}</div>`).join('')}</div>`;
+      };
+
+      card.appendChild(btn);
+    });
+  }
+
+  const _origRenderList = renderMatchList;
+  renderMatchList = function() {
+    if (typeof _origRenderList === 'function') _origRenderList();
+    injectIddaaButtons();
+  };
+
+  setTimeout(injectIddaaButtons, 500);
+})();
+</script>
 </body>
 </html>
