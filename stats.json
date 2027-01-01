@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T12:37:19.546Z",
+  "updatedAt": "2027-01-01T12:40:21.762Z",
   "count": 45,
   "matchedCount": 29,
   "oddsMatchedCount": 44,
@@ -1647,11 +1647,11 @@
       "homeTeam": "Purdue Boilermakers",
       "awayTeam": "Michigan Wolverines",
       "commenceTime": "2027-01-01T17:00:00Z",
-      "ml1": null,
-      "ml2": null,
-      "spreadLine": null,
-      "spreadOdds1": null,
-      "spreadOdds2": null,
+      "ml1": 15,
+      "ml2": 1.02,
+      "spreadLine": 20.5,
+      "spreadOdds1": 1.83,
+      "spreadOdds2": 1.83,
       "totalLine": 143.5,
       "overOdds": 1.8,
       "underOdds": 1.95,
@@ -1747,14 +1747,14 @@
       "homeTeam": "Sacred Heart Pioneers",
       "awayTeam": "Niagara Purple Eagles",
       "commenceTime": "2027-01-01T19:00:00Z",
-      "ml1": 1.46,
-      "ml2": 2.82,
+      "ml1": 1.47,
+      "ml2": 2.81,
       "spreadLine": -5.5,
       "spreadOdds1": 1.95,
       "spreadOdds2": 1.9,
-      "totalLine": 152.5,
-      "overOdds": 1.86,
-      "underOdds": 1.95,
+      "totalLine": 154,
+      "overOdds": 1.92,
+      "underOdds": 1.9,
       "homeOrtg": 104.5,
       "homeDrtg": 104.5,
       "homePace": 68.5,
@@ -1822,8 +1822,8 @@
       "homeTeam": "Michigan St Spartans",
       "awayTeam": "Iowa Hawkeyes",
       "commenceTime": "2027-01-01T19:00:00Z",
-      "ml1": 3.22,
-      "ml2": 1.33,
+      "ml1": 3.06,
+      "ml2": 1.36,
       "spreadLine": 6.5,
       "spreadOdds1": 1.83,
       "spreadOdds2": 1.91,
@@ -1922,8 +1922,8 @@
       "homeTeam": "Penn State Nittany Lions",
       "awayTeam": "Oregon Ducks",
       "commenceTime": "2027-01-01T21:00:00Z",
-      "ml1": null,
-      "ml2": null,
+      "ml1": 7.5,
+      "ml2": 1.07,
       "spreadLine": 14.5,
       "spreadOdds1": 1.95,
       "spreadOdds2": 1.8,
@@ -1993,18 +1993,18 @@
     {
       "id": "auto-6aaf2faa33b42f9639075b084d480ddb",
       "league": "NBA",
-      "refBook": "Betfair",
+      "refBook": "Pinnacle",
       "homeTeam": "Washington Wizards",
       "awayTeam": "San Antonio Spurs",
       "commenceTime": "2027-01-01T22:10:00Z",
-      "ml1": 7.2,
+      "ml1": 5.85,
       "ml2": 1.15,
-      "spreadLine": 12.5,
-      "spreadOdds1": 1.92,
-      "spreadOdds2": 1.88,
-      "totalLine": 218.5,
-      "overOdds": 1.92,
-      "underOdds": 1.88,
+      "spreadLine": 13,
+      "spreadOdds1": 1.97,
+      "spreadOdds2": 1.92,
+      "totalLine": 218,
+      "overOdds": 1.93,
+      "underOdds": 1.93,
       "homeOrtg": 109.8,
       "homeDrtg": 116.1,
       "homePace": 99.2,
@@ -2173,18 +2173,18 @@
     {
       "id": "auto-fd7f1e2627194d4c3aac56e52b2313f2",
       "league": "NBA",
-      "refBook": "Betfair",
+      "refBook": "Pinnacle",
       "homeTeam": "Detroit Pistons",
       "awayTeam": "Orlando Magic",
       "commenceTime": "2027-01-02T00:40:00Z",
-      "ml1": 1.43,
-      "ml2": 3.25,
-      "spreadLine": -6.5,
-      "spreadOdds1": 1.91,
-      "spreadOdds2": 1.88,
+      "ml1": 1.38,
+      "ml2": 3.24,
+      "spreadLine": -7,
+      "spreadOdds1": 1.92,
+      "spreadOdds2": 1.97,
       "totalLine": 210.5,
-      "overOdds": 1.91,
-      "underOdds": 1.89,
+      "overOdds": 1.93,
+      "underOdds": 1.93,
       "homeOrtg": 112.2,
       "homeDrtg": 108.4,
       "homePace": 99.2,
@@ -2194,18 +2194,6 @@
       "hasStats": true,
       "isSynthetic": false,
       "props": [
-        {
-          "player": "Jalen Suggs",
-          "player_assists_line": 5.5,
-          "player_assists_over": 2.14,
-          "player_assists_under": 1.66,
-          "player_points_line": 13.5,
-          "player_points_over": 1.78,
-          "player_points_under": 1.96,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 1.88,
-          "player_rebounds_under": 1.88
-        },
         {
           "player": "Ausar Thompson",
           "player_assists_line": 5.5,
@@ -2217,6 +2205,78 @@
           "player_rebounds_line": 7.5,
           "player_rebounds_over": 2.02,
           "player_rebounds_under": 1.74
+        },
+        {
+          "player": "Anthony Black",
+          "player_assists_line": 4.5,
+          "player_assists_over": 2.22,
+          "player_assists_under": 1.62,
+          "player_points_line": 12.5,
+          "player_points_over": 1.88,
+          "player_points_under": 1.88,
+          "player_rebounds_line": 4.5,
+          "player_rebounds_over": 2.34,
+          "player_rebounds_under": 1.56
+        },
+        {
+          "player": "Kevin Huerter",
+          "player_assists_line": 3.5,
+          "player_assists_over": 2.28,
+          "player_assists_under": 1.58,
+          "player_points_line": 8.5,
+          "player_points_over": 1.77,
+          "player_points_under": 1.98,
+          "player_rebounds_line": 2.5,
+          "player_rebounds_over": 1.62,
+          "player_rebounds_under": 2.2
+        },
+        {
+          "player": "Nikola Vucevic",
+          "player_assists_line": 2.5,
+          "player_assists_over": 2.16,
+          "player_assists_under": 1.65,
+          "player_points_line": 8.5,
+          "player_points_over": 1.82,
+          "player_points_under": 1.93,
+          "player_rebounds_line": 7.5,
+          "player_rebounds_over": 2.22,
+          "player_rebounds_under": 1.62
+        },
+        {
+          "player": "Duncan Robinson",
+          "player_assists_line": 2.5,
+          "player_assists_over": 2.52,
+          "player_assists_under": 1.49,
+          "player_points_line": 13.5,
+          "player_points_over": 2.04,
+          "player_points_under": 1.72,
+          "player_rebounds_line": 2.5,
+          "player_rebounds_over": 2.16,
+          "player_rebounds_under": 1.65
+        },
+        {
+          "player": "Jalen Suggs",
+          "player_assists_line": 5.5,
+          "player_assists_over": 2.14,
+          "player_assists_under": 1.66,
+          "player_points_line": 13.5,
+          "player_points_over": 1.77,
+          "player_points_under": 1.98,
+          "player_rebounds_line": 4.5,
+          "player_rebounds_over": 1.78,
+          "player_rebounds_under": 1.96
+        },
+        {
+          "player": "Isaiah Joe",
+          "player_assists_line": 2.5,
+          "player_assists_over": 1.66,
+          "player_assists_under": 2.14,
+          "player_points_line": 15.5,
+          "player_points_over": 1.96,
+          "player_points_under": 1.78,
+          "player_rebounds_line": 2.5,
+          "player_rebounds_over": 1.66,
+          "player_rebounds_under": 2.14
         },
         {
           "player": "Kevin Porter Jr.",
@@ -2236,23 +2296,11 @@
           "player_assists_over": 1.83,
           "player_assists_under": 1.91,
           "player_points_line": 13.5,
-          "player_points_over": 1.8,
-          "player_points_under": 1.94,
-          "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.44,
-          "player_rebounds_under": 1.52
-        },
-        {
-          "player": "Nikola Vucevic",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.16,
-          "player_assists_under": 1.65,
-          "player_points_line": 8.5,
           "player_points_over": 1.82,
           "player_points_under": 1.93,
-          "player_rebounds_line": 7.5,
-          "player_rebounds_over": 2.2,
-          "player_rebounds_under": 1.62
+          "player_rebounds_line": 3.5,
+          "player_rebounds_over": 2.46,
+          "player_rebounds_under": 1.51
         },
         {
           "player": "Desmond Bane",
@@ -2267,61 +2315,13 @@
           "player_rebounds_under": 1.72
         },
         {
-          "player": "Duncan Robinson",
-          "player_assists_line": 2.5,
-          "player_assists_over": 2.52,
-          "player_assists_under": 1.49,
-          "player_points_line": 13.5,
-          "player_points_over": 2.04,
-          "player_points_under": 1.72,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.16,
-          "player_rebounds_under": 1.65
-        },
-        {
-          "player": "Anthony Black",
-          "player_assists_line": 4.5,
-          "player_assists_over": 2.22,
-          "player_assists_under": 1.62,
-          "player_points_line": 12.5,
-          "player_points_over": 1.88,
-          "player_points_under": 1.88,
-          "player_rebounds_line": 4.5,
-          "player_rebounds_over": 2.34,
-          "player_rebounds_under": 1.56
-        },
-        {
-          "player": "Isaiah Joe",
-          "player_assists_line": 2.5,
-          "player_assists_over": 1.66,
-          "player_assists_under": 2.14,
-          "player_points_line": 15.5,
-          "player_points_over": 1.96,
-          "player_points_under": 1.78,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.66,
-          "player_rebounds_under": 2.14
-        },
-        {
-          "player": "Kevin Huerter",
-          "player_assists_line": 3.5,
-          "player_assists_over": 2.28,
-          "player_assists_under": 1.58,
-          "player_points_line": 8.5,
-          "player_points_over": 1.77,
-          "player_points_under": 1.98,
-          "player_rebounds_line": 2.5,
-          "player_rebounds_over": 1.62,
-          "player_rebounds_under": 2.2
-        },
-        {
           "player": "Wendell Carter Jr",
           "player_points_line": 10.5,
-          "player_points_over": 2,
-          "player_points_under": 1.76,
+          "player_points_over": 2.02,
+          "player_points_under": 1.74,
           "player_rebounds_line": 7.5,
-          "player_rebounds_over": 1.98,
-          "player_rebounds_under": 1.77
+          "player_rebounds_over": 2,
+          "player_rebounds_under": 1.76
         },
         {
           "player": "Paul Reed Jr",
@@ -2329,14 +2329,14 @@
           "player_points_over": 1.89,
           "player_points_under": 1.85,
           "player_rebounds_line": 5.5,
-          "player_rebounds_over": 1.82,
-          "player_rebounds_under": 1.93
+          "player_rebounds_over": 1.83,
+          "player_rebounds_under": 1.91
         },
         {
           "player": "Tristan da Silva",
           "player_points_line": 12.5,
-          "player_points_over": 1.89,
-          "player_points_under": 1.85,
+          "player_points_over": 1.88,
+          "player_points_under": 1.88,
           "player_rebounds_line": 3.5,
           "player_rebounds_over": 1.65,
           "player_rebounds_under": 2.16
@@ -2344,8 +2344,8 @@
         {
           "player": "Jalen Duren",
           "player_points_line": 11.5,
-          "player_points_over": 1.85,
-          "player_points_under": 1.89,
+          "player_points_over": 1.83,
+          "player_points_under": 1.91,
           "player_rebounds_line": 7.5,
           "player_rebounds_over": 2.12,
           "player_rebounds_under": 1.68
@@ -2355,18 +2355,18 @@
     {
       "id": "auto-4bf3ad85e25b0ca7e0a5a6931312fc6c",
       "league": "NBA",
-      "refBook": "Betfair",
+      "refBook": "Pinnacle",
       "homeTeam": "Toronto Raptors",
       "awayTeam": "Los Angeles Clippers",
       "commenceTime": "2027-01-02T00:40:00Z",
-      "ml1": 1.32,
-      "ml2": 3.9,
-      "spreadLine": -8.5,
-      "spreadOdds1": 1.92,
-      "spreadOdds2": 1.88,
+      "ml1": 1.29,
+      "ml2": 3.84,
+      "spreadLine": -9,
+      "spreadOdds1": 1.95,
+      "spreadOdds2": 1.93,
       "totalLine": 217.5,
-      "overOdds": 1.92,
-      "underOdds": 1.88,
+      "overOdds": 1.93,
+      "underOdds": 1.93,
       "homeOrtg": 111.3,
       "homeDrtg": 111.8,
       "homePace": 99.2,
@@ -2480,18 +2480,18 @@
     {
       "id": "auto-8e77ce35933c6111ecd32e5cfd7bf93f",
       "league": "NBA",
-      "refBook": "Betfair Sportsbook",
+      "refBook": "Pinnacle",
       "homeTeam": "Milwaukee Bucks",
       "awayTeam": "Philadelphia 76ers",
       "commenceTime": "2027-01-02T01:10:00Z",
-      "ml1": 5,
-      "ml2": 1.17,
-      "spreadLine": 10.5,
-      "spreadOdds1": 1.94,
-      "spreadOdds2": 1.85,
+      "ml1": 5.21,
+      "ml2": 1.18,
+      "spreadLine": 11.5,
+      "spreadOdds1": 1.98,
+      "spreadOdds2": 1.91,
       "totalLine": 226.5,
-      "overOdds": 1.92,
-      "underOdds": 1.88,
+      "overOdds": 1.93,
+      "underOdds": 1.93,
       "homeOrtg": 109.5,
       "homeDrtg": 120.8,
       "homePace": 99.2,
@@ -2629,8 +2629,8 @@
           "player_points_over": 1.88,
           "player_points_under": 1.88,
           "player_rebounds_line": 2.5,
-          "player_rebounds_over": 2.24,
-          "player_rebounds_under": 1.6
+          "player_rebounds_over": 2.22,
+          "player_rebounds_under": 1.62
         },
         {
           "player": "Naji Marshall",
@@ -2641,8 +2641,8 @@
           "player_points_over": 1.89,
           "player_points_under": 1.85,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2,
-          "player_rebounds_under": 1.76
+          "player_rebounds_over": 1.98,
+          "player_rebounds_under": 1.77
         },
         {
           "player": "Morez Johnson Jr.",
@@ -2654,7 +2654,7 @@
           "player_points_under": 1.91,
           "player_rebounds_line": 7.5,
           "player_rebounds_over": 2.04,
-          "player_rebounds_under": 1.72
+          "player_rebounds_under": 1.74
         },
         {
           "player": "Santi Aldama",
@@ -2665,8 +2665,8 @@
           "player_points_over": 1.98,
           "player_points_under": 1.77,
           "player_rebounds_line": 6.5,
-          "player_rebounds_over": 2.04,
-          "player_rebounds_under": 1.72
+          "player_rebounds_over": 2.08,
+          "player_rebounds_under": 1.69
         },
         {
           "player": "Amen Thompson",
@@ -2677,8 +2677,8 @@
           "player_points_over": 1.85,
           "player_points_under": 1.89,
           "player_rebounds_line": 6.5,
-          "player_rebounds_over": 1.71,
-          "player_rebounds_under": 2.06
+          "player_rebounds_over": 1.72,
+          "player_rebounds_under": 2.04
         },
         {
           "player": "Kevin Durant",
@@ -2701,8 +2701,8 @@
           "player_points_over": 1.96,
           "player_points_under": 1.78,
           "player_rebounds_line": 8.5,
-          "player_rebounds_over": 1.8,
-          "player_rebounds_under": 1.94
+          "player_rebounds_over": 1.82,
+          "player_rebounds_under": 1.93
         },
         {
           "player": "Jabari Smith Jr",
@@ -2719,8 +2719,8 @@
           "player_points_over": 1.83,
           "player_points_under": 1.91,
           "player_rebounds_line": 5.5,
-          "player_rebounds_over": 2.16,
-          "player_rebounds_under": 1.65
+          "player_rebounds_over": 2.18,
+          "player_rebounds_under": 1.63
         },
         {
           "player": "Max Christie",
@@ -2728,8 +2728,8 @@
           "player_points_over": 2.02,
           "player_points_under": 1.74,
           "player_rebounds_line": 3.5,
-          "player_rebounds_over": 2.04,
-          "player_rebounds_under": 1.72
+          "player_rebounds_over": 2.02,
+          "player_rebounds_under": 1.74
         },
         {
           "player": "Zaccharie Risacher",
@@ -2737,8 +2737,8 @@
           "player_points_over": 1.82,
           "player_points_under": 1.93,
           "player_rebounds_line": 5.5,
-          "player_rebounds_over": 2.24,
-          "player_rebounds_under": 1.6
+          "player_rebounds_over": 2.2,
+          "player_rebounds_under": 1.62
         }
       ]
     },
