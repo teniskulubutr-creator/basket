@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T04:37:37.654Z",
+  "updatedAt": "2027-01-02T05:18:20.001Z",
   "events": [
     {
       "id": "401910235",
@@ -89,18 +89,18 @@
     {
       "id": "401910240",
       "league": "NBA",
-      "state": "in",
-      "detail": "8:15 - 4th",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Utah Jazz",
       "awayTeam": "Boston Celtics",
-      "homeOrtg": 112.6,
-      "homeDrtg": 118.2,
-      "awayOrtg": 115.7,
-      "awayDrtg": 105.1,
-      "scoreH": 90,
-      "scoreA": 109,
+      "homeOrtg": 112.5,
+      "homeDrtg": 118.3,
+      "awayOrtg": 115.9,
+      "awayDrtg": 105.2,
+      "scoreH": 107,
+      "scoreA": 121,
       "period": 4,
-      "remMin": 8.3,
+      "remMin": 12,
       "totalLine": 224.5
     }
   ]
