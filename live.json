@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2027-01-01T20:28:07.689Z",
+  "updatedAt": "2027-01-02T00:34:52.514Z",
   "events": [
     {
       "id": "401910235",
       "league": "NBA",
-      "state": "pre",
-      "detail": "1/1 - 5:00 PM EST",
+      "state": "post",
+      "detail": "Final",
       "homeTeam": "Washington Wizards",
       "awayTeam": "San Antonio Spurs",
-      "homeOrtg": 109.8,
-      "homeDrtg": 116.1,
-      "awayOrtg": 116.5,
-      "awayDrtg": 105.4,
-      "scoreH": 0,
-      "scoreA": 0,
-      "period": 1,
+      "homeOrtg": 109.6,
+      "homeDrtg": 116.2,
+      "awayOrtg": 116.6,
+      "awayDrtg": 105.3,
+      "scoreH": 101,
+      "scoreA": 120,
+      "period": 4,
       "remMin": 12,
-      "totalLine": 216.5
+      "totalLine": 224.5
     },
     {
       "id": "401910236",
@@ -50,7 +50,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 217.5
+      "totalLine": 219.5
     },
     {
       "id": "401910238",
@@ -101,7 +101,7 @@
       "scoreA": 0,
       "period": 1,
       "remMin": 12,
-      "totalLine": 224.5
+      "totalLine": 223.5
     }
   ]
 }
